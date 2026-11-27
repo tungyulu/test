@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0F1012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F2F3F5" media="(prefers-color-scheme: light)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GTA VI 攻略">
+<meta name="description" content="GTA VI 攻略清單：稀有車、幫派據點、收集品、武器、賺錢與任務，每筆附來源，可勾選進度、寫備註。">
+<link rel="icon" href="data:,">
+<title>GTA VI 攻略清單</title>
+<style>
+  :root {
+    --bg: #0F1012;
+    --surface: #18191D;
+    --surface-2: #212329;
+    --rule: #2C2F36;
+    --rule-2: #3B3F48;
+    --ink: #EEEDEA;
+    --ink-2: #BAB8B2;
+    --ink-3: #9A978F;
+    --accent: #FF7A6B;
+    --accent-bg: rgba(255, 122, 107, .14);
+    --on-accent: #1A0D0A;
+    --ok: #4CC9B0;
+    --ok-bg: rgba(76, 201, 176, .13);
+    --warn: #EBB44E;
+    --warn-bg: rgba(235, 180, 78, .13);
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.22);
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --r: 14px;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #F2F3F5; --surface: #FFFFFF; --surface-2: #ECEEF1; --rule: #DDE0E5; --rule-2: #C6CBD3;
+      --ink: #1B1C1F; --ink-2: #44464C; --ink-3: #5F6168;
+      --accent: #A8341F; --accent-bg: rgba(168, 52, 31, .09); --on-accent: #FFFFFF;
+      --ok: #08604F; --ok-bg: rgba(8, 96, 79, .09);
+      --warn: #855600; --warn-bg: rgba(133, 86, 0, .09);
+      --shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.06);
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #F2F3F5; --surface: #FFFFFF; --surface-2: #ECEEF1; --rule: #DDE0E5; --rule-2: #C6CBD3;
+    --ink: #1B1C1F; --ink-2: #44464C; --ink-3: #5F6168;
+    --accent: #A8341F; --accent-bg: rgba(168, 52, 31, .09); --on-accent: #FFFFFF;
+    --ok: #08604F; --ok-bg: rgba(8, 96, 79, .09);
+    --warn: #855600; --warn-bg: rgba(133, 86, 0, .09);
+    --shadow: 0 1px 2px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.06);
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 116px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .seg { display: inline-block; }
+  .n { font-variant-numeric: tabular-nums; }
+  .ic { width: 20px; height: 20px; flex: none; }
+  [hidden] { display: none !important; }
+
+  /* ---------- header ---------- */
+  header.top { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); }
+  .back { display: inline-block; padding: 10px 0; color: var(--ink-2); text-decoration: none; font-size: 15px; }
+  .back:hover { color: var(--ink); }
+  h1 { margin: 6px 0 6px; font-size: 32px; line-height: 1.2; font-weight: 800; letter-spacing: -.01em; }
+  h1 .vi { color: var(--accent); }
+  .lede { margin: 0 0 16px; color: var(--ink-2); max-width: 60ch; }
+  .overall { display: flex; align-items: center; gap: 12px; }
+  .overall .num { font-size: 22px; font-weight: 800; }
+  .overall .num small { font-size: 15px; color: var(--ink-3); font-weight: 600; }
+  .track { flex: 1; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  .track i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: 4px; transform-origin: left; transform: scaleX(0); transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .pct { color: var(--ink-2); font-weight: 700; min-width: 3.2em; text-align: right; }
+  .store { margin: 10px 0 0; font-size: 14px; color: var(--ink-2); }
+  .store.warn { color: var(--warn); font-weight: 600; }
+  .tip { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface); border: 1px solid var(--rule); font-size: 14px; color: var(--ink-2); display: flex; gap: 12px; align-items: flex-start; }
+  .tip b { color: var(--ink); }
+
+  /* ---------- sticky category bar ---------- */
+  .bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 16px; max-width: 760px; margin: 0 auto; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .chip .c { color: var(--ink-3); font-weight: 600; font-size: 13px; }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .chip[aria-pressed="true"] .c { color: var(--on-accent); opacity: .85; }
+
+  /* ---------- tools ---------- */
+  .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px 0 6px; }
+  .search { grid-column: 1 / -1; position: relative; }
+  .search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--ink-3); }
+  input[type="search"], select, textarea, .cnt input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--rule-2); border-radius: 10px; }
+  input[type="search"] { width: 100%; min-height: 46px; padding: 0 12px 0 38px; }
+  input[type="search"]::placeholder, textarea::placeholder { color: var(--ink-3); }
+  select { width: 100%; min-height: 46px; padding: 0 10px; }
+  .tools label.fld { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); font-weight: 600; }
+  .switch { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; color: var(--ink-2); cursor: pointer; }
+  .switch input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .maps { margin: 4px 0 0; font-size: 14px; color: var(--ink-2); }
+  .maps a { display: inline-block; padding: 8px 0; margin-right: 14px; }
+
+  /* ---------- list ---------- */
+  section.cat { padding-top: 22px; }
+  section.cat > h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 24px; font-weight: 800; }
+  section.cat > h2 .ic { width: 24px; height: 24px; color: var(--accent); }
+  section.cat > h2 .c { margin-left: auto; font-size: 15px; color: var(--ink-3); font-weight: 700; }
+  .cat-note { margin: 0 0 8px; color: var(--ink-2); font-size: 14px; max-width: 62ch; }
+  h3.sub { margin: 20px 0 8px; font-size: 15px; font-weight: 700; color: var(--ink-2); letter-spacing: .02em; }
+  h3.sub .c { color: var(--ink-3); font-weight: 600; margin-left: 6px; }
+
+  .it { display: grid; grid-template-columns: 44px 1fr; gap: 4px 10px; padding: 12px 14px 12px 8px; margin-bottom: 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); box-shadow: var(--shadow); }
+  .it.is-done { background: var(--surface-2); box-shadow: none; }
+  .it.is-done .t .zh { text-decoration: line-through; text-decoration-color: var(--ink-3); text-decoration-thickness: 2px; color: var(--ink-2); }
+  .it.is-later { background: transparent; box-shadow: none; border-style: dashed; border-color: var(--rule-2); }
+  .ck { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+  .ck input { appearance: none; -webkit-appearance: none; margin: 0; width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--rule-2); background: var(--bg); display: grid; place-items: center; cursor: pointer; transition: background .15s, border-color .15s; }
+  .ck input::after { content: ""; width: 12px; height: 7px; border: 3px solid var(--on-accent); border-top: 0; border-right: 0; rotate: -45deg; translate: 0 -2px; opacity: 0; }
+  .ck input:checked { background: var(--accent); border-color: var(--accent); }
+  .ck input:checked::after { opacity: 1; }
+  .body { min-width: 0; padding-top: 6px; }
+  .t { margin: 0; font-size: 17px; line-height: 1.4; font-weight: 700; }
+  .t .en { display: inline-block; font-size: 14px; font-weight: 600; color: var(--ink-3); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 2px; align-items: center; }
+  .bd { display: inline-flex; align-items: center; min-height: 24px; padding: 0 8px; border-radius: 6px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .bd.ok { color: var(--ok); background: var(--ok-bg); }
+  .bd.warn { color: var(--warn); background: var(--warn-bg); border: 1px dashed currentColor; }
+  .bd.ch { color: var(--ink-2); background: var(--surface-2); }
+  .bd.later { color: var(--accent); background: var(--accent-bg); }
+  .where { font-size: 14px; color: var(--ink-2); }
+  .row { margin: 4px 0 0; font-size: 15px; color: var(--ink); }
+  .row b { display: inline-block; min-width: 3em; color: var(--ink-3); font-weight: 700; font-size: 13px; margin-right: 6px; }
+  .row.note { color: var(--warn); font-size: 14px; }
+  .row.note b { color: var(--warn); }
+  .srcs { margin: 6px 0 0; font-size: 13px; color: var(--ink-3); }
+  .srcs a { display: inline-block; padding: 4px 0; margin-right: 10px; }
+
+  .cnt { display: flex; align-items: center; gap: 6px; margin: 8px 0 2px; }
+  .cnt button { width: 44px; height: 40px; border-radius: 10px; border: 1px solid var(--rule-2); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 20px; font-weight: 700; cursor: pointer; }
+  .cnt input { width: 72px; height: 40px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cnt .of { color: var(--ink-2); font-weight: 600; }
+  .cnt .mini { flex: 1; max-width: 160px; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin-left: 6px; }
+  .cnt .mini i { display: block; height: 100%; background: var(--accent); }
+
+  details.sets { margin-top: 4px; font-size: 14px; color: var(--ink-2); }
+  details.sets summary { min-height: 40px; display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; list-style: none; }
+  details.sets summary::-webkit-details-marker { display: none; }
+  details.sets summary::before { content: ""; width: 7px; height: 7px; border: 2px solid currentColor; border-top: 0; border-left: 0; rotate: -45deg; transition: rotate .15s; margin: 0 4px 0 2px; }
+  details.sets[open] summary::before { rotate: 45deg; }
+  details.sets ul { margin: 0 0 4px; padding-left: 1.2em; }
+  details.chap { margin: 4px 0 8px; padding: 4px 14px 10px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r); }
+  details.chap summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 700; }
+  details.chap ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  details.chap li b { display: block; color: var(--ink); }
+  details.chap li span { color: var(--ink-2); font-size: 15px; }
+  details.mine { margin-top: 6px; }
+  details.mine summary { display: flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; color: var(--ink-2); font-size: 14px; font-weight: 600; list-style: none; }
+  details.mine summary::-webkit-details-marker { display: none; }
+  details.mine summary::before { content: ""; width: 7px; height: 7px; border: 2px solid currentColor; border-top: 0; border-left: 0; rotate: -45deg; transition: rotate .15s; margin: 0 4px 0 2px; }
+  details.mine[open] summary::before { rotate: 45deg; }
+  details.mine summary .pv { color: var(--ink); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  details.mine textarea { width: 100%; min-height: 76px; padding: 10px 12px; resize: vertical; line-height: 1.5; }
+
+  .empty { padding: 40px 0; text-align: center; color: var(--ink-2); }
+
+  /* ---------- footer ---------- */
+  footer { margin: 36px 0 0; padding: 22px 0 calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 14px; }
+  footer h2.fh { margin: 18px 0 6px; color: var(--ink); font-size: 15px; font-weight: 700; }
+  footer ul { margin: 0; padding-left: 1.2em; }
+  footer li { margin: 2px 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn { min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--rule-2); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.danger { color: var(--accent); }
+
+  dialog { width: min(560px, calc(100vw - 32px)); border: 1px solid var(--rule-2); border-radius: 16px; background: var(--surface); color: var(--ink); padding: 18px; }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  dialog h2 { margin: 0 0 6px; font-size: 18px; }
+  dialog p { margin: 0 0 10px; color: var(--ink-2); font-size: 14px; }
+  dialog textarea { width: 100%; height: 160px; padding: 10px; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  dialog .rowb { display: flex; gap: 8px; align-items: center; margin-top: 10px; }
+  dialog .msg { flex: 1; color: var(--warn); font-size: 14px; }
+
+  @media (min-width: 640px) {
+    h1 { font-size: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-veh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15v-3l2.2-4.4A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.1L21 12v3a1 1 0 0 1-1 1h-1"/><path d="M5 16H4a1 1 0 0 1-1-1"/><path d="M3.5 12h17"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/><path d="M9.5 16.5h5"/></symbol>
+    <symbol id="i-gang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M8.5 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-col" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9Z"/></symbol>
+    <symbol id="i-wpn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="i-money" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html">← 回小工具首頁</a>
+    <h1>GTA <span class="vi">VI</span> 攻略清單</h1>
+    <p class="lede"><span class="seg">稀有車、</span><span class="seg">幫派據點、</span><span class="seg">收集品、</span><span class="seg">武器、</span><span class="seg">賺錢與任務。</span><span class="seg">每筆附來源：</span><span class="seg">兩個網站寫法一致的</span><span class="seg">標「兩站一致」，</span><span class="seg">只有一個來源的</span><span class="seg">標「待確認」。</span></p>
+    <div class="overall">
+      <span class="num n" id="allNum">0<small> / 0</small></span>
+      <span class="track"><i id="allBar"></i></span>
+      <span class="pct n" id="allPct">0%</span>
+    </div>
+    <p class="store" id="store" role="status"></p>
+    <p class="tip" id="homeTip" hidden>
+      <span>iPhone 建議按 Safari 的<b>分享 →「加入主畫面」</b>，以後從主畫面打開：Safari 會清掉 7 天沒開的網站資料，主畫面版不會。主畫面版的進度和 Safari 分開，已經勾過的先用頁尾「匯出進度」再到主畫面版「匯入進度」。</span>
+      <button class="btn" type="button" id="tipClose">知道了</button>
+    </p>
+  </div>
+</header>
+
+<div class="bar">
+  <nav class="chips" id="chips" aria-label="分類"></nav>
+</div>
+
+<div class="wrap">
+  <div class="tools">
+    <label class="search">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <input type="search" id="q" placeholder="搜尋名稱、地點、戰利品…" aria-label="搜尋" autocomplete="off">
+    </label>
+    <label class="fld">地區<select id="region"></select></label>
+    <label class="fld">我目前在<select id="chapter"></select></label>
+    <label class="switch"><input type="checkbox" id="hide"> 只看還沒完成的</label>
+  </div>
+  <p class="maps" id="maps"></p>
+
+  <main id="list"></main>
+
+  <footer>
+    <div class="actions">
+      <button class="btn" type="button" id="exportBtn">匯出進度</button>
+      <button class="btn" type="button" id="importBtn">匯入進度</button>
+      <button class="btn danger" type="button" id="resetBtn">全部清除</button>
+    </div>
+    <h2 class="fh">資料怎麼來的</h2>
+    <p id="asof"></p>
+    <p>地名是台灣媒體的譯名，不是遊戲內的官方翻譯；遊戲畫面上的名稱可能不同。</p>
+    <h2 class="fh">資料來源</h2>
+    <ul id="sources"></ul>
+  </footer>
+</div>
+
+<dialog id="io">
+  <h2 id="ioTitle">匯出進度</h2>
+  <p id="ioHelp"></p>
+  <textarea id="ioText" spellcheck="false"></textarea>
+  <div class="rowb">
+    <span class="msg" id="ioMsg" role="status"></span>
+    <button class="btn" type="button" id="ioClose">關閉</button>
+    <button class="btn primary" type="button" id="ioApply">匯入</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /*DATA-BEGIN*/
+  const ASOF = "資料整理於 2026-11-27（發售後第 8 天），之後各攻略站還會再補。";
+  const CATS = [{"id":"veh","name":"稀有車","icon":"veh","note":"Randy 願望清單的車數各站寫法不同（15、16、18 台），位置兩站對得上的才標兩站一致。280 台出眾載具沒有位置資料，只列總數。"},{"id":"gang","name":"幫派據點","icon":"gang","note":"9 個幫派、39 個非法據點。清完會不會重生，各站說法不一，已寫在各筆注意欄。有些據點只有一個網站寫到位置，找到實際位置可以記在「我的備註」。"},{"id":"col","name":"收集品","icon":"col","note":"每類一列：用 − / + 記已經拿到幾個，地點請看來源連結裡的位置攻略或上方互動地圖。100% 完成度通常不必全部收齊，各類的門檻寫在「得到」。"},{"id":"wpn","name":"武器","icon":"wpn","note":"槍店位置、要解鎖的高價武器，以及地圖上拿得到的特殊武器。"},{"id":"money","name":"賺錢與任務","icon":"money","note":"照章節排：前面的章節錢少，第 1 章結束時身上現金會被清空。"}];
+  const REGIONS = [{"key":"vice","zh":"罪惡市","en":"Vice City"},{"key":"keys","zh":"雷歐奈達礁島","en":"Leonida Keys"},{"key":"grass","zh":"綠茵河區","en":"Grassrivers"},{"key":"gell","zh":"蓋爾霍恩港","en":"Port Gellhorn"},{"key":"ambr","zh":"安柏希亞","en":"Ambrosia"},{"key":"kala","zh":"卡拉加山","en":"Mount Kalaga National Park"}];
+  const CHAPTERS = [{"n":1,"name_zh":"","name_en":"Just Like Paradise","unlocks":"序章算在本章（PowerPyx 把序章另外列）。Gear Up：第一次去 Ammu-Nation。Lab Fees：可以找 Brian、Donnie 銷贓。Island Dreams：Kenton 尋寶潛水。Buck Me：BuckMe 銀行開戶。Save for the Future：家庭儲蓄。Tourist Trap 是不可回頭點。章末會清空身上現金。"},{"n":2,"name_zh":"","name_en":"Paradise Lost","unlocks":"Moses：賣沒有追蹤器的贓車。可選任務 Hit Avery Pawn、Hit Kingpin Bowling（後者在 Coffee Break 之後）。Veteran Hunted：Bret 的狩獵線（限 Jason）。Checking Out：搬到 Vice City。"},{"n":3,"name_zh":"","name_en":"Tits Ass Drug Money","unlocks":"Yasmani's Jewelry Jobs：珠寶店搶案與開鎖槍，Yasmani 成為銷贓商。章初：Pay 'n' Spray 收有追蹤器的車。Clonin' Keys, Makin' GS：鑰匙複製器與 Randy 的願望清單。Credit Check 前後：發薪日貸款店與小銀行。章末 The Cartel Heist，自動入帳 $120,000。"},{"n":4,"name_zh":"","name_en":"Vice City, Baby","unlocks":"VCIA Takedown 搶案線（機場）。章末可選任務 That's Where The Money Is…：開放銀行金庫（最高 $205,000，4 星通緝），Yasmani 的運鈔車情報 $10,000。"},{"n":5,"name_zh":"","name_en":"Top of the World, Ma","unlocks":"最終章，最後一個任務是 The End of the Road／Endings。破關後解鎖秘技（包括 $250,000 金錢秘技），可以繼續搶金庫。"}];
+  const MAPS = [{"n":"op.gg GTA6 互動地圖（繁中）","u":"https://op.gg/zh-tw/gta6/map"},{"n":"GTABase GTA 6 Interactive Map","u":"https://www.gtabase.com/gta-6/map/"}];
+  const CHAP_SRC = [{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/mission-list/"},{"n":"TechNerdiness","u":"https://www.technerdiness.com/gta/gta-6-chapters-missions-list/"},{"n":"VGC","u":"https://www.videogameschronicle.com/guide/gta-6-chapter-1-just-like-paradise-guide-how-many-missions-are-in-gta-6-chapter-1/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways/"}];
+  const ITEMS = [
+    {"id":"v-tank","cat":"veh","sub":"軍事基地","name_zh":"坦克 Rhino","name_en":"Hauners Rhino (military tank)","region":"keys","place":"Mariana County > Goose Key > Mile Zero Air Station","chapter":1,"cond":"從大門開進去，或用東南入口旁的特技跳台（土丘）越過圍欄；坦克停在基地南側（西南角一帶），沒上鎖可直接上車","reward":"偷到觸發銅盃「Challenging Tank」；太大無法存入車庫","verified":"multi","note":"通緝星數衝突：PowerPyx 寫偷坦克立刻 3 星，games.gg 寫 5 星且可升到 6 星。坦克有軍方追蹤器。PowerPyx 未寫型號，型號 Rhino 來自 games.gg / Beebom","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-military-tank-location/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-military-tank-how-to-get-challenging-tank-trophy/"},{"n":"Beebom","u":"https://beebom.com/gta-6-military-base-location/"}]},
+    {"id":"v-lazer","cat":"veh","sub":"軍事基地","name_zh":"戰鬥機 P-996 Lazer","name_en":"Hauners P-996 Lazer","region":"keys","place":"Mariana County > Goose Key > Mile Zero Air Station","chapter":1,"cond":"同上路線進基地（大門或東南特技跳台）；戰鬥機停在基地北半部機場一帶，沒上鎖可直接上機","verified":"multi","note":"通緝星數衝突：PowerPyx 寫立刻 4 星並派 2 架戰機追擊，games.gg 寫立刻 5 星。章節：Beebom 寫第 1 章 Gone Fishing 後即可前往，games.gg 寫序章與 Jason 第一個任務後","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-military-fighter-jet-location/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-military-base-location-how-to-get-inside/"},{"n":"Beebom","u":"https://beebom.com/gta-6-military-base-location/"}]},
+    {"id":"v-apc","cat":"veh","sub":"軍事基地","name_zh":"裝甲運兵車 APC","name_en":"Hauners APC","region":"keys","place":"Mariana County > Goose Key > Mile Zero Air Station","chapter":1,"cond":"基地內坦克列對面；入口坡道外也可能出現一台","verified":"multi","note":"games.gg 指附近那台是屋頂裝大型火箭砲塔的版本；games.gg 坦克頁提醒別誤上 APC","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-military-base-location-how-to-get-inside/"},{"n":"Beebom","u":"https://beebom.com/gta-6-military-base-location/"}]},
+    {"id":"v-buzzard","cat":"veh","sub":"軍事基地","name_zh":"軍用直升機 Buzzard","name_en":"Botticher Buzzard","region":"keys","place":"Mariana County > Goose Key > Mile Zero Air Station","chapter":1,"cond":"基地內停機區；games.gg 另列 Cargobob 直升機","verified":"multi","note":"兩站都只寫在基地內，未給確切停放點；偷軍用載具會被追蹤","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-military-base-location-how-to-get-inside/"},{"n":"Beebom","u":"https://beebom.com/gta-6-military-base-location/"}]},
+    {"id":"v-randy-vitello","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Pegassi Vitello","name_en":"Pegassi Vitello","region":"any","place":"Leonard County > Waning Sands","chapter":3,"cond":"Waning Sands 東南端豪宅右側車庫（Randy 會自動給位置）；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$17,150（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase：Waning Sands 南側別墅，有時在 Ocean View Hotel 附近。Leonard County 位於 Vice City 北側，所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-infernus","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Pegassi Infernus","name_en":"Pegassi Infernus","region":"vice","place":"Vice-Dale County > Vice City > Crosstown","chapter":3,"cond":"Crosstown 警察扣押停車場 7 樓樓梯間門旁；南側門密碼 5270（Randy 會自動給位置）；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$15,600（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 稱 Infernus '96，位置與密碼 5270 一致","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-windsor","cat":"veh","sub":"Randy 願望清單","name_zh":"敞篷車 Buckingham Windsor Drop","name_en":"Buckingham Windsor Drop","region":"vice","place":"Vice-Dale County > Vice City > Bayside","chapter":3,"cond":"Bayside、Dynamix Fitness 西邊的車行（Status Auto Imports）內固定兩台，取東北角那台；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$7,100（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 Tallaloko 山坡住宅、Washington Beach Y Hotel、Downtown 港口停車場、Stockyard 的 Sound4Sound Studio","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-toros","cat":"veh","sub":"Randy 願望清單","name_zh":"SUV Pegassi Toros","name_en":"Pegassi Toros","region":"vice","place":"Vice-Dale County > Vice City > Southside","chapter":3,"cond":"Southside 三座六角形展示間中間那座（東北角）；不在就存檔重讀刷新；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$13,250（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 North Kelly County 的 Paradise Wines 酒莊、Starfish Island","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-tempesta","cat":"veh","sub":"Randy 願望清單","name_zh":"超跑 Pegassi Tempesta","name_en":"Pegassi Tempesta","region":"vice","place":"Vice-Dale County > Vice City > Rialto Islands (Vespucci Island)","chapter":3,"cond":"Vespucci Island 中央道路以北第四間房子的車道；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$16,300（基本報酬，車損扣錢、車況好有加成）","verified":"single","note":"地點兩站不同：PowerPyx 寫 Vespucci Island 車道，GTABase 寫北部 Tallaloko 度假村、Tequesta Retreat 的 Pegassi Residences（車可能有多個刷新點）；報酬一致","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-paragon","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Ascot Paragon","name_en":"Ascot Paragon","region":"vice","place":"Vice-Dale County > Vice City > Bayside","chapter":3,"cond":"Bayside 車行（Dynamix Fitness 西邊）室內南角；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$14,755（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 Belville 北邊 Cellerica 的車庫、Waning Sands 豪宅","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-jugular","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Ocelot Jugular","name_en":"Ocelot Jugular","region":"any","place":"Leonard County > Belville","chapter":3,"cond":"Belville、Peewees – Belville 北邊一棟房子旁的上鎖車庫；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$9,650（基本報酬，車損扣錢、車況好有加成）","verified":"single","note":"地點兩站不同：GTABase 寫 Gloriana Key 看台停車場、South Ocean Way 公寓（白天）、Ocean Beach 西北停車場；報酬一致。Leonard County 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-jubilee","cat":"veh","sub":"Randy 願望清單","name_zh":"SUV Buckingham Jubilee","name_en":"Buckingham Jubilee","region":"vice","place":"Vice-Dale County > Vice City > Bayside","chapter":3,"cond":"Bayside 車行櫃台後方固定一台，從前門小心開出；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$15,650（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"Vespucci Island 的 Piccia Furia 同一條車道也有一台","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-italirsx","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Grotti Itali RSX","name_en":"Grotti Itali RSX","region":"vice","place":"Vice-Dale County > Vice City > Bayside","chapter":3,"cond":"Bayside 車行室內南角；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$16,600（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 Doigt d'Or Hotel 外、Rialto Islands 住宅","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-growler","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Pfister Growler","name_en":"Pfister Growler","region":"vice","place":"Vice-Dale County > Vice City > Southside","chapter":3,"cond":"Southside 三座六角形展示間北側室內（GTABase：Marlin Motors 展示間）；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$12,100（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 Ocean View Hotel 停車場、Capri 北部豪宅","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-hellfire","cat":"veh","sub":"Randy 願望清單","name_zh":"肌肉車 Bravado Gauntlet Hellfire","name_en":"Bravado Gauntlet Hellfire","region":"any","place":"Mariana County > Capri","chapter":3,"cond":"Capri、Hair by Clair 西南方飯店有頂停車場，固定出現；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$9,200（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 Nova Auto 廢車場南側、Ocean Beach 停車場。Capri 屬 Mariana County（西海岸），所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-furia","cat":"veh","sub":"Randy 願望清單","name_zh":"超跑 Piccia Furia","name_en":"Piccia Furia","region":"vice","place":"Vice-Dale County > Vice City > Rialto Islands (Vespucci Island)","chapter":3,"cond":"Vespucci Island 中央道路以北第二間房子車道（同車道還有一台 Jubilee）；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$20,200（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"PowerPyx 此條寫成「Vice Beach > Rialto Islands」，與他處縣名不一；GTABase 另列第 4 章 Y Hotel 外的 Dragon Gate Furia","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-dubsta","cat":"veh","sub":"Randy 願望清單","name_zh":"SUV Benefactor Dubsta","name_en":"Benefactor Dubsta","region":"vice","place":"Vice-Dale County > Vice City > Bayside","chapter":3,"cond":"Bayside 車行入口左側固定停兩台；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$5,650（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"GTABase 另列 Y Hotel 北邊與 Ocean Beach 北部停車場、Downtown N1N Club","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-banshee","cat":"veh","sub":"Randy 願望清單","name_zh":"跑車 Bravado Banshee","name_en":"Bravado Banshee","region":"vice","place":"Vice-Dale County > Vice City > Southside","chapter":3,"cond":"Southside 三座六角形展示間中間那座（GTABase：Sunrise Premium Autos，僅白天）；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$3,150（基本報酬，車損扣錢、車況好有加成）","verified":"multi","note":"偷這台解鎖銅盃「Capitol Offense」（PowerPyx）","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-ballerstd","cat":"veh","sub":"Randy 願望清單","name_zh":"SUV Gallivanter Baller ST-D","name_en":"Gallivanter Baller ST-D","region":"vice","place":"Vice-Dale County > Vice City > Rialto Islands (Casanova Island)","chapter":3,"cond":"Casanova Island 中央道路以北第二間房子車道；第 3 章 Clonin' Keys, Makin' Gs 後","reward":"$20,200（基本報酬，車損扣錢、車況好有加成）","verified":"single","note":"地點兩站不同：GTABase 寫 Waning Sands 停車場與 Dwindle Wood、Southside 的 Gallivanter 車行、Capri Country Club；報酬一致","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-zorrusso","cat":"veh","sub":"Randy 願望清單","name_zh":"超跑 Granforma Zorrusso","name_en":"Granforma Zorrusso","region":"any","chapter":3,"cond":"第 3 章主線 Clonin' Keys, Makin' Gs 中自動交付，交付後解鎖 Key Cloner（複製鑰匙器）","reward":"無額外報酬","verified":"single","note":"PowerPyx 把它算進清單（共 16 台）；GTABase 清單只列 15 台、不含 Zorrusso","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"}]},
+    {"id":"v-randy-summary","cat":"veh","sub":"Randy 願望清單","name_zh":"Randy 願望清單（總覽）","name_en":"Randy's Wish List","region":"vice","place":"Vice-Dale County > Vice City（Randy 車行）","chapter":3,"cond":"第 3 章 Clonin' Keys, Makin' Gs 後解鎖；地圖 > Robberies（錢袋圖示）> Randy's Wish List 追蹤；交約 5–7 台後接 Dale Mamba 任務（可註冊 Advanced Tracker 車），之後 Mansion Thrax、Delivery Day","reward":"15 台定價合計 $196,555（未計車損與加成）","verified":"single","note":"台數衝突：PowerPyx 攻略頁 16 台（含 Zorrusso），同站賺錢指南寫 18 台，GTABase 15 台（不含 Zorrusso），Timesaver 轉述 FandomWire 為 16 台。報酬衝突：PowerPyx 賺錢指南寫「通常 $30,000+」、Timesaver 轉述 GTABase/FandomWire「$35,000 以上」，但 PowerPyx 攻略頁與 GTABase 清單頁的逐車報酬只有 $3,150–$20,200","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-randys-wish-list-car-locations-walkthrough/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/strangers/randys-wish-list"},{"n":"Timesaver","u":"https://timesaver.gg/tools/gta-6/money/randy-wish-list"}]},
+    {"id":"v-ue-buggy","cat":"veh","sub":"終極版限定","name_zh":"越野改裝車 '67 Dominator Buggy","name_en":"'67 Vapid Dominator Buggy","region":"any","place":"Mariana County > Grassrivers","chapter":2,"cond":"終極版限定；第 2 章主線 Thrillbillies 後約一遊戲日，地圖出現紫色圖示（Dexerto：造訪 Mud Club 後）；在車庫內","reward":"取得後解鎖 Find Cars for Wyman 支線","verified":"multi","note":"PowerPyx 寫地點 Mariana County > Grassrivers 車庫；games.gg 寫存放於 Watson Bay 的 Paradise Garage。區域 PowerPyx 標 Grassrivers，但 Watson Bay 歸屬未確認，故標 any","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-cars-known-locations-unlocks/"}]},
+    {"id":"v-ue-stanier","cat":"veh","sub":"終極版限定","name_zh":"經典車 '55 Vapid Stanier","name_en":"'55 Vapid Stanier","region":"vice","place":"Vice-Dale County > Vice City > Ocean Beach","chapter":3,"cond":"第 3 章主線 Welcome to Vice City 後不久地圖出現紫色圖示；停在路邊","verified":"single","note":"版本歸屬有出入：PowerPyx 列為終極版獎勵；其他報導稱 Stanier '55 屬預購獎勵（Vintage Vice City Pack），未逐一讀到原文","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"}]},
+    {"id":"v-ue-cheetah","cat":"veh","sub":"終極版限定","name_zh":"跑車 '95 Grotti Cheetah","name_en":"'95 Grotti Cheetah","region":"vice","place":"Vice-Dale County > Vice City > Tequesta Retreat","chapter":5,"cond":"第 5 章主線 Honest Abe 後地圖出現紫色圖示；Pegassi Residences 地下停車場，從大廳入口左邊開下去","verified":"multi","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"}]},
+    {"id":"v-ue-squalo","cat":"veh","sub":"終極版限定","name_zh":"快艇 Squalo","name_en":"Shitzu Squalo","region":"vice","place":"Vice-Dale County > Vice City > Washington Beach","chapter":4,"cond":"只在第 4 章可取得；停在 Washington Beach 碼頭","reward":"附一箱炸藥武器","verified":"multi","note":"拼法不一：PowerPyx 寫「Shizu Typhoon Squalo」，Dexerto 和 games.gg 寫「Shitzu Squalo」。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-cars-known-locations-unlocks/"}]},
+    {"id":"v-ue-enduro","cat":"veh","sub":"終極版限定","name_zh":"越野機車 Dinka Enduro 與 Crest 獨木舟","name_en":"Dinka Enduro / Crest Kayak","region":"any","place":"Jason's House","chapter":1,"cond":"第 1 章第一個任務後在 Jason 家","verified":"multi","note":"Dexerto 寫 Jason 的載具僅第 1 章可從 Jason 家取得；Jason 家確切縣區來源未寫","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-cars-known-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"}]},
+    {"id":"v-wyman-cars","cat":"veh","sub":"終極版限定","name_zh":"Wyman 經典車 5 台","name_en":"Find Cars for Wyman ('67 Transgressor, '70 Riata, '64 Mamba GT, Reynolds Kit Car, '72 Deviant)","region":"any","chapter":2,"cond":"終極版限定支線；取得 '67 Dominator Buggy 後在地圖 Exploration 分頁開啟","reward":"5 台經典車","verified":"single","note":"PowerPyx 未列各車位置","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"}]},
+    {"id":"v-1010-cheetah","cat":"veh","sub":"特殊車輛","name_zh":"1010 塗鴉版 Cheetah","name_en":"1010 Cheetah","region":"vice","place":"Vice-Dale County > Vice City > Salton (Southside Storage)","cond":"找齊 5 幅 1010 壁畫（Rockridge、Downtown×2、Ocean Beach、Crosstown 地鐵站列車）後解鎖；車庫在 Salton 南端 Southside Storage（Slator Towing Inc 搶案點正北），鍵盤密碼 1010","reward":"車不直接歸你，要付費註冊才能保留，或賣掉","verified":"single","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-1010-mural-locations/"}]},
+    {"id":"v-moses-yosemite","cat":"veh","sub":"Moses 偷車","name_zh":"皮卡 Declasse Yosemite 1500","name_en":"Declasse Yosemite 1500","region":"gell","place":"Kelly County > Port Gellhorn (Bastion St.)","chapter":2,"cond":"西南住宅區，車道上正被拖吊的皮卡：打倒拖車司機、操作車尾放下；第 2 章 Daily Driver 後開放，交到 Port Gellhorn 的 Moses 車行","reward":"$1,850（車況好另有加成）","verified":"single","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"}]},
+    {"id":"v-moses-futo","cat":"veh","sub":"Moses 偷車","name_zh":"Karin Futo","name_en":"Karin Futo","region":"any","place":"Draper Island","chapter":2,"cond":"Draper Island 南緣建築西端車庫，北側門進；可停在門外翻牆，按旁邊按鈕開門；第 2 章 Daily Driver 後開放，交到 Port Gellhorn 的 Moses 車行","reward":"$1,500（車況好另有加成）","verified":"single","note":"Draper Island 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"}]},
+    {"id":"v-moses-hellion","cat":"veh","sub":"Moses 偷車","name_zh":"Annis Hellion","name_en":"Annis Hellion","region":"gell","place":"Kelly County > Port Gellhorn (Orchard Avenue)","chapter":2,"cond":"南端住宅區中心那間房子車道；狗會叫，互動可安撫；第 2 章 Daily Driver 後開放，交到 Port Gellhorn 的 Moses 車行","reward":"$1,400（車況好另有加成）","verified":"single","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"}]},
+    {"id":"v-moses-bandito","cat":"veh","sub":"Moses 偷車","name_zh":"越野車 BF Bandito","name_en":"BF Bandito","region":"any","place":"Kelly County > Buckskin Swamp","chapter":2,"cond":"Kelly County 東南 Buckskin Swamp，越野車群中的銀色車；跟駕駛說話讓他下車，單座需先讓同伴離開；第 2 章 Daily Driver 後開放，交到 Port Gellhorn 的 Moses 車行","reward":"$3,350（車況好另有加成）","verified":"single","note":"Buckskin Swamp 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"}]},
+    {"id":"v-moses-vamos","cat":"veh","sub":"Moses 偷車","name_zh":"Declasse Vamos","name_en":"Declasse Vamos","region":"any","place":"Grayson","chapter":2,"cond":"Grayson 鎮東北一棟房子東邊的棚子；主拖車內招牌上有密碼 2727，輸入後按右側按鈕開門；第 2 章 Daily Driver 後開放，交到 Port Gellhorn 的 Moses 車行","reward":"$4,200（車況好另有加成）","verified":"single","note":"Grayson 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"}]},
+    {"id":"v-moses-nightblade","cat":"veh","sub":"Moses 偷車","name_zh":"機車 Western Nightblade","name_en":"Western Nightblade","region":"ambr","place":"Ambrosia","chapter":2,"cond":"與 Final Chapter Illegal Operation 同區，中央車庫樓下的橘色機車；被發現會開火；第 2 章 Daily Driver 後開放，交到 Port Gellhorn 的 Moses 車行","reward":"$6,310（車況好另有加成）","verified":"single","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-steal-vehicles-for-moses-walkthrough/"}]},
+    {"id":"v-standout","cat":"veh","sub":"總覽","name_zh":"特殊外觀車輛（Standout）280 台","name_en":"Standout Vehicles","region":"any","cond":"固定地點刷新，或由支線、收集品獎勵取得","verified":"single","note":"PowerPyx：277 種基本車型 + 280 台 Standout；未列各台位置","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-vehicles-cars"}]},
+    {"id":"v-heli-roof","cat":"veh","sub":"直升機","name_zh":"屋頂直升機","name_en":"Helicopters (rooftop helipads)","region":"vice","place":"Vice-Dale County > Vice City","cond":"多數在 Vice City 屋頂，地圖以「H」圖示標示；飛機在跑道或 Vice City 國際機場，船多在 Vice City 港","verified":"single","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-vehicles-cars"}]},
+    {"id":"g-territory-kingfishers","cat":"gang","sub":"幫派地盤","name_zh":"Kingfishers 地盤","name_en":"Kingfishers","region":"grass","place":"Mariana County > Grassrivers（Wetman Bay、Pelican Valley 沼澤）","cond":"共 3 個非法據點，都在沼澤一帶","reward":"走私古柯鹼、繁殖異國動物","verified":"multi","note":"GTABase 寫 Grassrivers, South Leonida；GameTrek 寫 Mariana County 的 Grassrivers；PlayDay 寫 Grassrivers/Grasslands。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC55ZQRZEAHY2T74QT3RZ4"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"}]},
+    {"id":"g-territory-kolt","cat":"gang","sub":"幫派地盤","name_zh":"Kolt & Associates 地盤","name_en":"Kolt & Associates","region":"gell","place":"Kelly County > Port Gellhorn","cond":"共 5 個非法據點，都在 Port Gellhorn 市內或北邊","reward":"非法止痛藥（處方藥）","verified":"multi","note":"PowerPyx 寫作 Kolts & Associates，GTABase 寫作 Kolt & Associates。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC62S9VZ6Z8GCXNR86BEYM"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"}]},
+    {"id":"g-territory-m7","cat":"gang","sub":"幫派地盤","name_zh":"M7 地盤","name_en":"M7 (Marabunta Grande)","region":"vice","place":"Vice-Dale County > Hamlet","cond":"共 2 個非法據點：Hamlet 一個、北部偏遠地區一個","reward":"販毒（冰毒）、勒索","verified":"multi","note":"GTABase 寫 Hamlet, South Leonida；GTABase 地點頁把 Hamlet 列在 Vice-Dale County，所以歸在 vice。Hamlet 並非 Vice City 市區。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8718ZKX52CCADS157GG6545"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/map-locations/"}]},
+    {"id":"g-territory-lpn","cat":"gang","sub":"幫派地盤","name_zh":"La Polilla Negra 地盤","name_en":"La Polilla Negra","region":"any","place":"Mariana County > Watson Bay","cond":"共 2 個非法據點，都是 Mariana County 的偏遠海邊前哨","reward":"哥倫比亞販毒集團，進口古柯鹼","verified":"multi","note":"GTABase 寫 Watson Bay, Mariana County；GameTrek 寫 Mariana County。GTABase 的區域頁沒有把 Watson Bay 歸入六大區域中的任何一個，所以標 any。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC4VNX306ZR6HQNRGME66C"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"}]},
+    {"id":"g-territory-final-chapter","cat":"gang","sub":"幫派地盤","name_zh":"Final Chapter MC 地盤","name_en":"The Final Chapter MC","region":"ambr","place":"Ambrosia","cond":"共 4 個非法據點，主要在 Ambrosia 周邊","reward":"製造冰毒、經銷古柯鹼、勒索","verified":"multi","note":"GTABase 幫派頁寫 Ambrosia County；GTABase 地點頁則說 Ambrosia 鎮後來被劃入 Kelly County。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC6R2Z28Y6D3X8Y3M0AWXB"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/map-locations/"}]},
+    {"id":"g-territory-san4san","cat":"gang","sub":"幫派地盤","name_zh":"San4San 地盤","name_en":"San4San","region":"vice","place":"Vice City > La Perle","cond":"共 5 個非法據點，在 La Perle 及周邊（Vice City 北部）","reward":"海地裔街頭幫派：毒品與音樂","verified":"multi","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC3SX58P8GYZ18ZKDYX445"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"}]},
+    {"id":"g-territory-ptt","cat":"gang","sub":"幫派地盤","name_zh":"PTT Youngin$ 地盤","name_en":"PTT Youngin$","region":"vice","place":"Vice-Dale County > Vice City > Southside","cond":"標準版 2 個非法據點（Ultimate Edition 多 1 個）","reward":"違禁品、水耕大麻","verified":"multi","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC2RBTH1F13XVFSB0JT7T8"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"}]},
+    {"id":"g-territory-guardia","cat":"gang","sub":"幫派地盤","name_zh":"Guardia Brothers 地盤","name_en":"The Guardia Brothers","region":"vice","place":"Vice City > Little Cuba、Balsero","cond":"共 3 個非法據點","reward":"古巴裔黑幫：毒品、走私、搶劫","verified":"multi","note":"GTABase 與 PlayDay 寫 Little Cuba；GameTrek 另外寫到 Balsero。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BFAHFHVFRD9VVSFG692YS2"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"}]},
+    {"id":"g-territory-other","cat":"gang","sub":"幫派地盤","name_zh":"其他罪犯（Other Criminals）","name_en":"Other Criminals","region":"any","place":"Leonida 全境","cond":"不屬於任何具名幫派的獨立據點，共 13 個","reward":"各種掩護店面：酒類行、髮廊、加油站等","verified":"multi","note":"GTABase 描述為 independent, disorganised groups；PlayDay 寫 Everywhere。","src":[{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/other-criminals"},{"n":"PlayDay","u":"https://playday.one/2026/11/18/all-the-gangs-and-criminals-in-gta-6/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"}]},
+    {"id":"g-rules-overview","cat":"gang","sub":"規則","name_zh":"非法據點總覽與獎盃","name_en":"Illegal Operations / Pest Control","region":"any","place":"Leonida","cond":"9 個幫派共 39 個據點；每個據點的關鍵物品（獨特武器、名錶、保險箱現金）全拿才算完成。","reward":"Pest Control 獎盃：每個幫派至少搶 1 個據點；100% 完成（A Long Road）需全部 39 個","verified":"multi","note":"PTT Youngin$ 的 Illegal Goods Store 是 Ultimate Edition 限定的第 40 個，不計入 100%。PowerPyx 說可以從地圖 > Robberies > Illegal Operations 篩選。Bloxodes 另寫 22 個據點、7 個幫派，和其他兩站不同。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M7QVHTVTRCM9QJE3S1MG73CX"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/robberies"}]},
+    {"id":"g-rules-respawn","cat":"gang","sub":"規則","name_zh":"據點會重生","name_en":"Gang Temporarily Disbanded","region":"any","place":"Leonida","cond":"清空後地圖圖示變灰，顯示「Gang Temporarily Disbanded」，過一段時間會重新補人補貨，可再搶。","reward":"可重複取得毒品等戰利品","verified":"multi","note":"PowerPyx、Bloxodes 與 GameTrek 的 Disbanded 頁都說會重生，沒有固定倒數；GameTrek 總覽頁的 FAQ 卻寫「不會重生」，與它自己的其他頁矛盾。GameTrek 說部分據點要到後面章節才會補回（例如 Kingpin Bowling 要到第 3 章）。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/robberies"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M861FYJX0YYS3GC0P6TV3N75"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M7QVHTVTRCM9QJE3S1MG73CX"}]},
+    {"id":"g-kingfishers-fishing-shacks","cat":"gang","sub":"Kingfishers","name_zh":"漁人小屋","name_en":"Fishing Shacks","region":"grass","place":"Mariana County > Wetman Bay 沙洲","chapter":1,"cond":"第 1 章初期即可搶（GTA BOOM）；位於 Key Lento 西北的偏遠小島，可乘船從海上接近","reward":"Kingfishers W-22（附瞄準鏡的滅音小獵槍，全遊戲唯一）；無保險箱；預估 $4,000–$16,000","verified":"multi","note":"位置：Bloxodes 與 GameTrek 都寫 Wetman Bay（Pelican Valley 沼澤），GTABase 地圖標的最近城鎮是 Watson Bay。W-22 只出自 GameTrek。GTA BOOM 記錄第 1 章清空約得 $1,000–$2,000。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC55ZQRZEAHY2T74QT3RZ4"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"}]},
+    {"id":"g-kingfishers-sunrise-rv-park","cat":"gang","sub":"Kingfishers","name_zh":"日出露營車營地","name_en":"Sunrise RV Park","region":"grass","place":"Mariana County > Cottonmouth Lake 北側（GameTrek）","cond":"古柯鹼轉運與異國動物繁殖點；從北側樹林潛入較安全","reward":"Kingfishers Akulus（左輪）；保險箱（密碼 6769，GameTrek）有現金；預估 $23,800–$42,200","verified":"single","note":"位置說法不一：GameTrek 寫 Mariana County 的 Cottonmouth Lake 北側，GTABase 地圖標的最近城鎮是 Hamlet。區域依 GTABase 給 Kingfishers 的地盤（Grassrivers）。Akulus 只出自 GameTrek。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC55ZQRZEAHY2T74QT3RZ4"}]},
+    {"id":"g-kingfishers-manatee-motel","cat":"gang","sub":"Kingfishers","name_zh":"海牛汽車旅館","name_en":"Manatee Motel","region":"grass","place":"Mariana County > Sunrise RV Park 東北、往 Hamlet 的路上（GameTrek）","cond":"廢棄汽車旅館，用來做異國動物生意；建議從建築後方接近","reward":"Kingfishers Laird 350（狙擊槍）；保險箱（密碼在房間內找）；預估 $2,800–$6,200","verified":"single","note":"GameTrek 寫在 Mariana County 往 Hamlet 的路上，GTABase 地圖標的最近城鎮是 Hamlet；兩站都沒有確定它屬於哪個區域，這裡依 Kingfishers 的地盤歸在 Grassrivers。Laird 350 只出自 GameTrek。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC55ZQRZEAHY2T74QT3RZ4"}]},
+    {"id":"g-kolt-kingpin-bowling","cat":"gang","sub":"Kolt & Associates","name_zh":"Kingpin 保齡球館","name_en":"Kingpin Bowling","region":"gell","place":"Kelly County > Port Gellhorn 南部，靠近 Moses 的改裝廠","chapter":2,"cond":"第 2 章可選任務「Hit Kingpin Bowling」（Coffee Break 之後）；保險箱要用 Ammu-Nation 買的黏性炸彈炸開；離開時 2 星通緝","reward":"名錶、Gutterball Moreland 850 霰彈槍、保險箱；預估 $15,100–$25,600","verified":"multi","note":"解鎖任務由 PowerPyx 攻略與 Bloxodes 記載；完成可得隱藏獎盃 Let's Go Bowling（Bloxodes）。這裡是廢棄保齡球館改成的藥丸工廠。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC62S9VZ6Z8GCXNR86BEYM"}]},
+    {"id":"g-kolt-june-warehouse","cat":"gang","sub":"Kolt & Associates","name_zh":"June 倉庫","name_en":"June Warehouse","region":"gell","place":"Kelly County > Port Gellhorn，Delights 脫衣舞俱樂部西側","cond":"用來停放運藥廂型車的小倉庫","reward":"載具 Kolt & Associates Vatra；預估 $5,800–$10,200","verified":"multi","note":"位置由 GTABase 地圖與 GameTrek 記載；Vatra 只出自 GameTrek。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC62S9VZ6Z8GCXNR86BEYM"}]},
+    {"id":"g-kolt-la-cascara-motel","cat":"gang","sub":"Kolt & Associates","name_zh":"La Cascara 汽車旅館","name_en":"La Cascara Motel","region":"gell","place":"Kelly County > Port Gellhorn 西緣，鐵路橋下","cond":"廢棄汽車旅館，做藥丸與種大麻；保險箱密碼可在 Brooks Boatworks 牆上的地圖找到","reward":"Scrapper VF5C 衝鋒槍、保險箱；預估 $21,600–$47,200","verified":"multi","note":"位置由 GTABase 地圖與 GameTrek 記載；VF5C 只出自 GameTrek。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC62S9VZ6Z8GCXNR86BEYM"}]},
+    {"id":"g-kolt-brooks-boatworks","cat":"gang","sub":"Kolt & Associates","name_zh":"Brooks 造船廠","name_en":"Brooks Boatworks","region":"gell","place":"Kelly County > Port Gellhorn 北側水岸","cond":"用船運處方藥的碼頭；牆上地圖寫著 La Cascara Motel 與 Kingpin Bowling 的保險箱密碼，建議先搶這裡","reward":"Clunker 556 步槍、載具 Vapid Smuggler Caracara、2 個保險箱（第一個密碼 6823）","verified":"multi","note":"位置由 GTABase 地圖與 GameTrek 記載；戰利品只出自 GameTrek。收益說法互相矛盾：GTABase/Bloxodes 寫 $30,100–$42,600，GameTrek 寫 $5,300–$7,900。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC62S9VZ6Z8GCXNR86BEYM"}]},
+    {"id":"g-kolt-stash-house","cat":"gang","sub":"Kolt & Associates","name_zh":"藏貨屋","name_en":"Stash House","region":"gell","place":"Kelly County > Port Gellhorn 北邊破舊住宅區，Boatworks 以東幾條街（GameTrek）","cond":"Kolt & Associates 的藏貨點","reward":"Kolt & Associates 556（獨特武器）；貨品約 $6,000–$11,000（GameTrek）","verified":"single","note":"位置與戰利品只出自 GameTrek；GTABase 地圖上 Port Gellhorn 有一個未具名的 Kolt「Robbery Opportunity」，但沒有寫它就是 Stash House。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC62S9VZ6Z8GCXNR86BEYM"}]},
+    {"id":"g-m7-compound","cat":"gang","sub":"M7","name_zh":"M7 據點（Nova 汽車廢料場）","name_en":"M7 Compound (Nova Auto Junkyard)","region":"vice","place":"Vice-Dale County > Hamlet，Layin' Ink 刺青店東側、近高速公路","chapter":3,"cond":"M7 的主要基地，約 8–10 名武裝成員；保險箱在辦公室；第 3 章任務 Mami Knows Best 之後出現在地圖上（GameTrek）","reward":"KZ-59 步槍、載具 Teniente Manana、保險箱（密碼 7777，GameTrek）","verified":"multi","note":"PowerPyx 稱 M7 Compound，GTABase 地圖與 GameTrek 稱 Nova Auto Junkyard（Hamlet），指同一處。第 3 章與戰利品只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8718ZKX52CCADS157GG6545"}]},
+    {"id":"g-m7-weed-grow","cat":"gang","sub":"M7","name_zh":"M7 大麻園","name_en":"Weed Grow","region":"any","place":"Lummox County > Lake Tallaloko 東側（GameTrek）","cond":"偏遠農地，掩護少，建議用狙擊槍先遠距清人","reward":"Marabunta Grande Type 9（武器）、載具 Verdant Buccaneer","verified":"single","note":"位置說法矛盾：GameTrek 寫 Lummox County 的 Lake Tallaloko 東側，GTABase 地圖則把「Robbery Opportunity - M7」（Tyrone 提過的毒品據點）標在 Waning Sands 附近，因此區域標 any。戰利品只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8718ZKX52CCADS157GG6545"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-lpn-palmer-fishing-warehouse","cat":"gang","sub":"La Polilla Negra","name_zh":"Palmer 漁業倉庫","name_en":"Palmer Fishing Warehouse","region":"any","place":"Mariana County > Bobcat Key 南端（Grassrivers 與 Watson Bay 以西的小島）","cond":"小型走私前哨","reward":"各種毒品、現金；預估 $14,400–$22,600","verified":"multi","note":"GTABase 地圖標在 Watson Bay，GameTrek 寫 Watson Bay 以西的 Bobcat Key。GTABase 的區域頁沒有把 Watson Bay 歸入六大區域，所以標 any。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC4VNX306ZR6HQNRGME66C"}]},
+    {"id":"g-lpn-watson-bay-safehouse","cat":"gang","sub":"La Polilla Negra","name_zh":"Watson Bay 安全屋","name_en":"Watson Bay Safehouse","region":"any","place":"Mariana County > Watson Bay 東緣","cond":"兩個據點中較值錢的一個；廚房保險箱的密碼要在屋內找","reward":"La Polilla Negra VF-G1（滅音武器）、B&G Ark Royal Quantum 錶、廚房保險箱、車庫裡的 Black Moth Kamacho（無警報、無追蹤器）","verified":"multi","note":"位置由 GTABase 與 GameTrek 兩站記載；戰利品只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC4VNX306ZR6HQNRGME66C"}]},
+    {"id":"g-fc-farm-fix-meth-lab","cat":"gang","sub":"Final Chapter","name_zh":"Farm Fix 冰毒實驗室","name_en":"Farm Fix Meth Lab","region":"ambr","place":"Ambrosia 東邊的 McKittrick Farm（GameTrek）","cond":"守衛最多的一個；保險箱密碼 2121 寫在實驗室工作台的便條上，保險箱在辦公室（GameTrek）","reward":"毒品、保險箱現金；預估 $22,500–$37,600","verified":"single","note":"位置有矛盾：GameTrek 寫 Ambrosia 東邊，GTABase 地圖卻標在 Waning Sands。GTABase 標註「Unlocked in the final chapter」，沒寫是第幾章。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC6R2Z28Y6D3X8Y3M0AWXB"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-fc-biker-hideout","cat":"gang","sub":"Final Chapter","name_zh":"機車黨藏身處（The Thirsty Wolf）","name_en":"Biker Hideout","region":"ambr","place":"Ambrosia（GameTrek）","cond":"幫派據點酒吧；保險箱密碼 1982（創團年份），就寫在出口門右邊牆上的黑旗","reward":"Ride Free H&L .38 左輪（在黑旗下方）、保險箱現金最多約 $10,000","verified":"single","note":"位置、戰利品與密碼都只出自 GameTrek；GTABase 地圖在 Ambrosia 有一個未具名的 Robbery Opportunity，但沒有寫就是這裡。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC6R2Z28Y6D3X8Y3M0AWXB"}]},
+    {"id":"g-fc-hog-stars-garage","cat":"gang","sub":"Final Chapter","name_zh":"Hog Stars 車庫","name_en":"Hog Stars Garage","region":"ambr","place":"Ambrosia > Acacia Street","cond":"機車行兼拆車廠；保險箱不需要密碼","reward":"Final Chapter Shortstraw 霰彈槍、現金、毒品、一輛幫派肌肉車","verified":"multi","note":"位置（Ambrosia）由 GTABase 地圖與 GameTrek 記載；戰利品只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC6R2Z28Y6D3X8Y3M0AWXB"}]},
+    {"id":"g-fc-irons-building-supply","cat":"gang","sub":"Final Chapter","name_zh":"Irons 建材行","name_en":"Irons Building Supply","region":"ambr","place":"Ambrosia 西緣，鐵道旁","cond":"俱樂部會所兼古柯鹼經銷中心（GTABase）；保險箱不需要密碼（GameTrek）","reward":"Final Chapter KVGA-12 霰彈槍、保險箱現金；預估 $9,400–$24,600","verified":"multi","note":"位置（Ambrosia）由 GTABase 地圖與 GameTrek 記載；KVGA-12 只出自 GameTrek。GTABase 標註「Unlocked: Final chapter」，沒寫章數。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC6R2Z28Y6D3X8Y3M0AWXB"}]},
+    {"id":"g-s4s-sound4sound-studio","cat":"gang","sub":"San4San","name_zh":"Sound4Sound 錄音室","name_en":"Sound4Sound Studio","region":"vice","place":"Vice City > La Perle 東界，與 Stockyard 之間的高速公路交流道下","cond":"錄音室，私下運古柯鹼","reward":"San4San K17 手槍；預估 $8,000–$18,900","verified":"multi","note":"PowerPyx 拼作 Sound4Sond Studio。位置由 GTABase 地圖與 GameTrek 記載；K17 只出自 GameTrek。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC3SX58P8GYZ18ZKDYX445"}]},
+    {"id":"g-s4s-la-perle-trap-house","cat":"gang","sub":"San4San","name_zh":"La Perle 毒窟","name_en":"La Perle Trap House","region":"vice","place":"Vice City > La Perle","cond":"San4San 的毒窟","reward":"現金、毒品、Chromium W-10 衝鋒槍","verified":"multi","note":"位置由 GTABase 地圖與 GameTrek 記載；W-10 只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC3SX58P8GYZ18ZKDYX445"}]},
+    {"id":"g-s4s-illegal-sneaker-trade","cat":"gang","sub":"San4San","name_zh":"非法球鞋交易","name_en":"Illegal Sneaker Trade","region":"vice","place":"Vice City > La Perle（GameTrek）","cond":"San4San 的贓物交易點","reward":"現金、違禁品","verified":"single","note":"位置與內容只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC3SX58P8GYZ18ZKDYX445"}]},
+    {"id":"g-s4s-janjaks-garage","cat":"gang","sub":"San4San","name_zh":"JanJak 車庫","name_en":"JanJak's Garage","region":"vice","place":"Vice City > La Perle 一帶","cond":"San4San 的據點","reward":"San4San KZ-59 步槍；預估 $11,300–$14,500（GameTrek）","verified":"multi","note":"位置由 GTABase 地圖與 GameTrek 記載。收益說法不一：GTABase/Bloxodes 寫 $14,300–$22,000。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC3SX58P8GYZ18ZKDYX445"}]},
+    {"id":"g-s4s-parlor-apartments","cat":"gang","sub":"San4San","name_zh":"Parlor 公寓","name_en":"Parlor Apartments","region":"vice","place":"Vice City > La Perle（GameTrek）","cond":"兩棟排成 V 字形的公寓","reward":"San4San Gorse 425 霰彈槍","verified":"single","note":"位置與戰利品只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC3SX58P8GYZ18ZKDYX445"}]},
+    {"id":"g-ptt-southside-trap-house","cat":"gang","sub":"PTT Youngin$","name_zh":"Southside 毒窟","name_en":"Southside Trap House","region":"vice","place":"Vice City > Southside","cond":"有圍籬的小型毒窟，出入口少","reward":"毒品（儲藏與經銷用）","verified":"multi","note":"GTABase 地圖卡標的最近城鎮是 Hamlet，但 GTABase 幫派頁與 GameTrek 都寫 Southside, Vice City。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC2RBTH1F13XVFSB0JT7T8"}]},
+    {"id":"g-ptt-kamar-devon-community-center","cat":"gang","sub":"PTT Youngin$","name_zh":"Kamar Devon 社區中心","name_en":"Kamar Devon Community Center","region":"vice","place":"Vice City > Southside 北端，Illegal Goods Store 對面","cond":"經費刪減後廢棄的社區中心，被拿來藏贓物（Boobie 會提到）","reward":"來源未列出","verified":"multi","note":"位置由 GTABase 地圖與 GameTrek 記載。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC2RBTH1F13XVFSB0JT7T8"}]},
+    {"id":"g-ptt-illegal-goods-store","cat":"gang","sub":"PTT Youngin$","name_zh":"非法商品店（Ultimate Edition）","name_en":"Illegal Goods Store","region":"vice","place":"Vice City > Southside","chapter":3,"cond":"Ultimate Edition 限定；第 3 章任務 Boobie Time 之後出現在地圖上（Bloxodes）","reward":"稀有違禁品與特殊物品","verified":"multi","note":"這是第 40 個據點，不計入 39 個、100% 完成與 Pest Control。第 3 章只出自 Bloxodes。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BC2RBTH1F13XVFSB0JT7T8"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gangs-and-factions"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-guardia-saber-shipping-yard","cat":"gang","sub":"Guardia Brothers","name_zh":"Saber 貨運碼頭","name_en":"Saber Shipping Yard","region":"vice","place":"Vice City > Little Cuba（GameTrek）","cond":"走私用的碼頭貨櫃場，可從水路潛入","reward":"現金、毒品包；保險箱密碼 8046（GameTrek）","verified":"single","note":"位置、戰利品與密碼只出自 GameTrek；GTABase 地圖在 Vice City 有未具名的 Guardia「Robbery Opportunity」，但沒有寫就是這裡。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BFAHFHVFRD9VVSFG692YS2"}]},
+    {"id":"g-guardia-casa-guardia","cat":"gang","sub":"Guardia Brothers","name_zh":"Guardia 家族宅邸","name_en":"Casa Guardia","region":"vice","place":"Vice-Dale County > Vice City > Little Cuba","cond":"家族總部，三個據點中最值錢的","reward":"現金（常超過 $20,000）、毒品、載具 Nightlife Schafter；保險箱密碼 1965（GameTrek）；預估 $19,400–$27,000","verified":"multi","note":"位置由 GTABase 地圖、Bloxodes 與 GameTrek 記載；戰利品與密碼只出自 GameTrek。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BFAHFHVFRD9VVSFG692YS2"}]},
+    {"id":"g-guardia-saber-shipping-facility","cat":"gang","sub":"Guardia Brothers","name_zh":"Saber 貨運設施","name_en":"Saber Shipping Facility","region":"vice","place":"Vice City > Balsero（GameTrek）","cond":"大型倉庫，存放最重火力；Karim 提過 Guardia 在一處貨運設施藏毒（GTABase）","reward":"Guardia Brother VF5 衝鋒槍（北棟二樓）；保險箱密碼 1122（GameTrek）","verified":"multi","note":"GTABase 地圖卡（Karim 提到的貨運設施）與 GameTrek 都把它放在 Vice City；Balsero、武器與密碼只出自 GameTrek。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M8BFAHFHVFRD9VVSFG692YS2"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-exotic-animals-front","cat":"gang","sub":"其他罪犯","name_zh":"異國動物掩護店","name_en":"Exotic Animals Front","region":"keys","place":"Mariana County > Key Lento","cond":"異國動物出口生意（GTABase）","reward":"預估 $5,000–$7,000（Bloxodes）","verified":"single","note":"Key Lento 只出自 GTABase（地圖與 Other Criminals 頁）。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"GTABase","u":"https://www.gtabase.com/gta-6/gangs/other-criminals"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"g-other-mill-station-radar-base","cat":"gang","sub":"其他罪犯","name_zh":"Mill Station 雷達站","name_en":"Mill Station Radar Base","region":"any","place":"Watson Bay 附近（GTABase 地圖）","cond":"來源沒有寫說明","reward":"來源未列出","verified":"single","note":"只有 GTABase 地圖卡給出最近城鎮 Watson Bay，而 Watson Bay 不在六大區域中，所以標 any。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-industrial-weed-grow","cat":"gang","sub":"其他罪犯","name_zh":"工業大麻園","name_en":"Industrial Weed Grow","region":"any","place":"Mariana County > Capri 附近（GTABase 地圖）","cond":"來源沒有寫說明","reward":"來源未列出","verified":"single","note":"只有 GTABase 地圖卡給出最近城鎮 Capri，而 Capri 不在六大區域中，所以標 any。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-slator-towing","cat":"gang","sub":"其他罪犯","name_zh":"Slator 拖吊場","name_en":"Slator Towing Inc","region":"vice","place":"Vice-Dale County > Gloriana Key","cond":"拖吊場裡的非法拆車廠","reward":"一輛載具；預估 $5,500–$7,500","verified":"single","note":"位置只出自 GTABase 地圖；收益與載具由 Bloxodes 記載。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"g-other-leonida-carrier-warehouse","cat":"gang","sub":"其他罪犯","name_zh":"Leonida 貨運倉庫","name_en":"Leonida Carrier Warehouse","region":"vice","place":"Vice City","cond":"退伍軍人集團用來出口非法槍械；保險箱密碼 9256 印在遊戲內地圖卡上（Bloxodes）","reward":"非法槍械、一輛載具；預估 $12,000–$13,600","verified":"single","note":"位置與用途只出自 GTABase 地圖卡；密碼與載具由 Bloxodes 記載。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"g-other-cigar-import-front","cat":"gang","sub":"其他罪犯","name_zh":"雪茄走私掩護店","name_en":"Cigar Import Front","region":"vice","place":"Vice City","cond":"以酒類行為掩護的非法雪茄進口；低戒備","reward":"預估 $9,500–$10,500","verified":"single","note":"只有 GTABase 地圖卡寫了位置與說明；Bloxodes 的收益與它相同。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"g-other-chatfield-storage","cat":"gang","sub":"其他罪犯","name_zh":"Chatfield 倉儲物流","name_en":"Chatfield Storage & Logistics","region":"vice","place":"Vice City，Chatfield 碼頭","cond":"犯罪集團在碼頭轉運高級贓車","reward":"高級贓車；預估 $5,500–$6,500","verified":"single","note":"位置與用途只出自 GTABase 地圖卡。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-ocean-beach-lab","cat":"gang","sub":"其他罪犯","name_zh":"Ocean Beach 實驗室","name_en":"Ocean Beach Lab","region":"vice","place":"Vice-Dale County > Vice Beach 附近（GTABase 地圖）","cond":"來源沒有寫說明","reward":"來源未列出","verified":"single","note":"只有 GTABase 地圖卡給出最近城鎮 Vice Beach。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-vespucci-mansion","cat":"gang","sub":"其他罪犯","name_zh":"Vespucci 豪宅","name_en":"Vespucci Mansion","region":"any","cond":"來源沒有寫說明","reward":"來源未列出","verified":"single","note":"PowerPyx 只列名稱；GTABase 地圖卡標在 Vice City，驗證時無法再次確認，位置請以遊戲內為準。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-gas-station-meth-front","cat":"gang","sub":"其他罪犯","name_zh":"加油站冰毒掩護店","name_en":"Gas Station Meth Front","region":"any","place":"Emerald Springs 附近（GTABase 地圖）","cond":"便利商店後面的冰毒製造點；低戒備","reward":"預估 $8,100–$14,400","verified":"single","note":"只有 GTABase 給出位置，而 Emerald Springs 不在 GTABase 地點頁的任何一個郡裡，所以標 any；Bloxodes 的收益與它相同。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"g-other-walker-farm","cat":"gang","sub":"其他罪犯","name_zh":"Walker 農場","name_en":"Walker Farm","region":"ambr","place":"Ambrosia（GTABase 地圖）","cond":"來源沒有寫說明","reward":"來源未列出","verified":"single","note":"只有 GTABase 地圖卡給出 Ambrosia。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"}]},
+    {"id":"g-other-backroom-weed-front","cat":"gang","sub":"其他罪犯","name_zh":"後室大麻掩護店","name_en":"Backroom Weed Front","region":"gell","place":"Kelly County > Port Gellhorn，Kingpin Bowling 東北、對街","cond":"以髮廊為掩護賣大麻（GTABase）；低戒備","reward":"預估 $7,000–$13,500","verified":"multi","note":"位置由 GTABase 地圖與 Bloxodes 記載。預估收益取自遊戲內地圖卡；各站紀錄的數字差很多（可能隨存檔或進度變動），僅供參考。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"g-other-carter-mining-boathouse","cat":"gang","sub":"其他罪犯","name_zh":"Carter 礦業船屋","name_en":"Carter Mining Boathouse","region":"any","place":"Bloxodes：Lummox County > Bonanza 水邊；GTABase 地圖：Ambrosia","cond":"廢棄的水上船屋；高戒備","reward":"預估 $18,000–$37,000（Bloxodes）","verified":"single","note":"位置說法矛盾：Bloxodes 寫 Lummox County 的 Bonanza，GTABase 地圖標 Ambrosia，所以標 any。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-illegal-gang-operations-locations/"},{"n":"GTABase 地圖","u":"https://www.gtabase.com/gta-6/map/?feature=gang-operation"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gang-operations"}]},
+    {"id":"c-collectible-cards","cat":"col","sub":"卡片","name_zh":"收藏卡（18 套）","name_en":"Collectible Cards","region":"any","cond":"室內多在桌面或牆上，室外在牆上黃色電話箱或工具箱；有重複卡","reward":"集滿 3 套：獎盃 Don't Touch My Deck；100% 需集滿 15 套；卡片可在當鋪賣 $20 到 $1000+","verified":"multi","note":"480 張分 18 套（運動 10 套、娛樂 8 套），PowerPyx、GameTrek 一致；GTABase 100% 清單寫 15 of 18 套。章節未載明。","src":[{"n":"PowerPyx 18 套收藏卡位置","u":"https://www.powerpyx.com/gta-6-all-collectible-card-sets-locations/"},{"n":"GameTrek 18 套 480 張","u":"https://gmtreks.com/gta6/page/01M7R0QZ7X2YFSP9GFEPQ5ADDV"},{"n":"遊民星空 罪惡城火烈鳥隊收藏卡位置","u":"https://www.gamersky.com/handbook/202611/2254962.shtml"},{"n":"op.gg 互動地圖（收集卡圖層）","u":"https://op.gg/zh-tw/gta6/map"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"},{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"}],"count":480,"sets":[{"en":"Vice City Flamingos","count":24,"zh":"罪惡城火烈鳥隊"},{"en":"Vice City Narcos","count":24,"zh":""},{"en":"Vice City Manatees","count":24,"zh":""},{"en":"Vice City Club De Fútbol","count":30,"zh":""},{"en":"Liberty City Swingers","count":24,"zh":""},{"en":"Liberty City Penetrators","count":24,"zh":""},{"en":"Liberty City Wrath","count":24,"zh":""},{"en":"Los Santos Corkers","count":24,"zh":""},{"en":"Los Santos Panic","count":24,"zh":""},{"en":"Los Santos Pounders","count":24,"zh":""},{"en":"Backyard Wrestling","count":12,"zh":""},{"en":"America's Next Top Hooker","count":24,"zh":""},{"en":"Delights Dancers","count":18,"zh":""},{"en":"Jack of Hearts Dancers","count":36,"zh":"紅心傑克舞者"},{"en":"Nine1Nine Dancers","count":36,"zh":"九幺九舞者"},{"en":"The Legends of Ratface","count":36,"zh":""},{"en":"Right Wing: America's Hero","count":36,"zh":""},{"en":"Ed Comics Universe","count":36,"zh":""}]},
+    {"id":"c-waink-landmarks","cat":"col","sub":"WAiNK 掃描","name_zh":"WAiNK 地標","name_en":"WAiNK Landmarks","region":"any","chapter":1,"cond":"用手機 WAiNK app 步行掃描（車上不行）；GameTrek：第 1 章起可用","reward":"計入 You WAiNKer!（100 處）","verified":"multi","note":"WAiNK 地點總數有衝突：PowerPyx 108（5 類，含 Peewees 看板 4、No Flusher 塗鴉 15）；GameTrek 112（4 類，No Flusher 塗鴉 23）。掃描任意 100 處得獎盃 You WAiNKer! 並計入 100%。","src":[{"n":"PowerPyx WAiNK 掃描位置","u":"https://www.powerpyx.com/gta-6-all-waink-scan-locations/"},{"n":"GameTrek WAiNK 掃描位置","u":"https://gmtreks.com/gta6/page/01M7R0PJ8N9EG5Y2EBNA7GXN86"},{"n":"timesaver.gg WAiNK 地圖","u":"https://timesaver.gg/tools/gta-6/map/waink"}],"count":31},
+    {"id":"c-waink-curiosities","cat":"col","sub":"WAiNK 掃描","name_zh":"WAiNK 奇特發現","name_en":"WAiNK Curiosities","region":"any","chapter":1,"cond":"用手機 WAiNK app 步行掃描（車上不行）；GameTrek：第 1 章起可用","reward":"計入 You WAiNKer!（100 處）","verified":"multi","note":"WAiNK 地點總數有衝突：PowerPyx 108（5 類，含 Peewees 看板 4、No Flusher 塗鴉 15）；GameTrek 112（4 類，No Flusher 塗鴉 23）。掃描任意 100 處得獎盃 You WAiNKer! 並計入 100%。","src":[{"n":"PowerPyx WAiNK 掃描位置","u":"https://www.powerpyx.com/gta-6-all-waink-scan-locations/"},{"n":"GameTrek WAiNK 掃描位置","u":"https://gmtreks.com/gta6/page/01M7R0PJ8N9EG5Y2EBNA7GXN86"}],"count":35},
+    {"id":"c-waink-sculptures","cat":"col","sub":"WAiNK 掃描","name_zh":"WAiNK 雕塑","name_en":"WAiNK Sculptures","region":"any","chapter":1,"cond":"用手機 WAiNK app 步行掃描（車上不行）；GameTrek：第 1 章起可用","reward":"計入 You WAiNKer!（100 處）","verified":"multi","note":"WAiNK 地點總數有衝突：PowerPyx 108（5 類，含 Peewees 看板 4、No Flusher 塗鴉 15）；GameTrek 112（4 類，No Flusher 塗鴉 23）。掃描任意 100 處得獎盃 You WAiNKer! 並計入 100%。","src":[{"n":"PowerPyx WAiNK 掃描位置","u":"https://www.powerpyx.com/gta-6-all-waink-scan-locations/"},{"n":"GameTrek WAiNK 掃描位置","u":"https://gmtreks.com/gta6/page/01M7R0PJ8N9EG5Y2EBNA7GXN86"}],"count":23},
+    {"id":"c-waink-no-flusher-tags","cat":"col","sub":"WAiNK 掃描","name_zh":"WAiNK「No Flusher」地面塗鴉","name_en":"WAiNK No Flusher Tags","region":"any","chapter":1,"cond":"用手機 WAiNK app 步行掃描（車上不行）；GameTrek：第 1 章起可用","reward":"計入 You WAiNKer!（100 處）","verified":"single","note":"數量衝突：PowerPyx 15、GameTrek 23。WAiNK 地點總數有衝突：PowerPyx 108（5 類，含 Peewees 看板 4、No Flusher 塗鴉 15）；GameTrek 112（4 類，No Flusher 塗鴉 23）。掃描任意 100 處得獎盃 You WAiNKer! 並計入 100%。 另：廁所的 No Flushers 海報 QR code 用 WAiNK 掃描會開啟 Dr. Merle 支線（獎勵永久體力上限提升，GameTrek），與塗鴉收集是不同東西。","src":[{"n":"PowerPyx WAiNK 掃描位置","u":"https://www.powerpyx.com/gta-6-all-waink-scan-locations/"},{"n":"GameTrek WAiNK 掃描位置","u":"https://gmtreks.com/gta6/page/01M7R0PJ8N9EG5Y2EBNA7GXN86"},{"n":"GameTrek Dr. Merle 支線","u":"https://gmtreks.com/gta6/page/01M8BNNY87P6R5PZ03WQW9J1C4"}],"count":15},
+    {"id":"c-waink-peewees-billboards","cat":"col","sub":"WAiNK 掃描","name_zh":"WAiNK Peewees 看板","name_en":"WAiNK Peewees Billboards","region":"any","chapter":1,"cond":"用手機 WAiNK app 步行掃描（車上不行）；GameTrek：第 1 章起可用","reward":"計入 You WAiNKer!（100 處）","verified":"single","note":"只有 PowerPyx 列出此類；GameTrek 的分類沒有它。WAiNK 地點總數有衝突：PowerPyx 108（5 類，含 Peewees 看板 4、No Flusher 塗鴉 15）；GameTrek 112（4 類，No Flusher 塗鴉 23）。掃描任意 100 處得獎盃 You WAiNKer! 並計入 100%。","src":[{"n":"PowerPyx WAiNK 掃描位置","u":"https://www.powerpyx.com/gta-6-all-waink-scan-locations/"},{"n":"GameTrek WAiNK 掃描位置","u":"https://gmtreks.com/gta6/page/01M7R0PJ8N9EG5Y2EBNA7GXN86"}],"count":4},
+    {"id":"c-ahol-street-art","cat":"col","sub":"藝術","name_zh":"AHOL 街頭藝術","name_en":"AHOL Street Art (Geographies of Trash)","region":"any","cond":"與 WAiNK 地點同樣用 WAiNK 收集，在收藏選單中有自己的分頁","verified":"single","note":"只有 PowerPyx 總覽列出數量 112，括號名稱「Geographies of Trash」；沒有個別位置指南。PowerPyx 說它不計入 WAiNK 的 100 處。","src":[{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"},{"n":"PowerPyx WAiNK 掃描位置","u":"https://www.powerpyx.com/gta-6-all-waink-scan-locations/"}],"count":112},
+    {"id":"c-1010-murals","cat":"col","sub":"藝術","name_zh":"1010 壁畫","name_en":"1010 Murals","region":"any","cond":"到指定屋頂或人行道對壁畫拍照（Crosstown 那幅要等彩繪列車進站）","reward":"拍完 5 幅得到線索：Salton 南端 Southside Storage 車庫（密碼 1010）裡的 1010 Cheetah 跑車","verified":"single","note":"全部在罪惡市（Rockridge、Downtown、Ocean Beach、Crosstown）。只有 PowerPyx 一家；op.gg 地圖有「壁畫」圖層但未載明數量。","src":[{"n":"PowerPyx 1010 壁畫位置","u":"https://www.powerpyx.com/gta-6-all-1010-mural-locations/"},{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"}],"count":5},
+    {"id":"c-cocaine-flamingos","cat":"col","sub":"探索","name_zh":"可卡因火烈鳥（射擊擺飾）","name_en":"Cocaine Flamingos","region":"any","cond":"射擊黑白鳥嘴的粉紅火烈鳥擺飾（黃黑鳥嘴是普通裝飾），掉出可卡因包；找到第一隻後才出現在進度選單","reward":"100% 需 100 隻；可卡因可賣給銷贓者，計入毒品銷贓目標；GameTrek：摧毀 50 隻解鎖「充氣火烈鳥」載具作弊碼（作弊碼通關後才能用）","verified":"multi","note":"125 隻：PowerPyx、GameTrek、GTABase（100 of 125）一致。作弊碼獎勵只有 GameTrek 提到。","src":[{"n":"PowerPyx 可卡因火烈鳥位置","u":"https://www.powerpyx.com/gta-6-all-cocaine-flamingo-locations/"},{"n":"GameTrek 125 隻火烈鳥","u":"https://gmtreks.com/gta6/page/01M7R0NDXV2A4TFKEQR0EC1AK9"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":125},
+    {"id":"c-underwater-discoveries","cat":"col","sub":"探索","name_zh":"水下發現（沉船寶藏）","name_en":"Underwater Discoveries","region":"any","chapter":1,"cond":"第 1 章主線「Island Dreams」後拿到金屬探測器；建議穿船上的潛水裝備","reward":"寶藏賣給 Kenton Rees 換錢；100% 需全部 33 個","verified":"multi","note":"PowerPyx、GameTrek、GTABase（33 of 33）一致。GameTrek：要完成 Kenton 全部 7 組才能找齊 33 個。","src":[{"n":"PowerPyx 水下發現位置","u":"https://www.powerpyx.com/gta-6-all-underwater-discoveries-locations/"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"},{"n":"遊民星空 肯頓的寶藏","u":"https://www.gamersky.com/handbook/202611/2249963.shtml"}],"count":33},
+    {"id":"c-kenton-sets","cat":"col","sub":"探索","name_zh":"Kenton 寶藏組","name_en":"Kenton Sets","region":"any","chapter":1,"cond":"第 1 章「Island Dreams」後到 Kenton 的潛水店接；他在第 1 章後暫時消失，第 2 到 3 章之間回來","reward":"完成一組 Kenton 付錢；100% 需 5 組","verified":"multi","note":"PowerPyx、GameTrek、GTABase（5 of 7）一致。","src":[{"n":"PowerPyx Kenton 寶藏組","u":"https://www.powerpyx.com/gta-6-all-kenton-sets-locations-search-the-dive-sites/"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":7},
+    {"id":"c-magazines-books-comics","cat":"col","sub":"探索","name_zh":"雜誌、書籍與漫畫","name_en":"Magazines, Books & Comics","region":"any","cond":"撿起閱讀，只算不同的刊物；部分在第 1 到 3 章後會錯過，Remote Strike 第 4 章起由露西亞取得","reward":"100% 需 30 件（與換書站合計 34 件）","verified":"multi","note":"27 件：PowerPyx、GameTrek 一致；GTABase 寫 30 of 34（含換書站 7）。PowerPyx 第 21 到 27 件當時尚未確認。","src":[{"n":"PowerPyx 雜誌書籍漫畫位置","u":"https://www.powerpyx.com/gta-6-all-magazines-books-comics-locations/"},{"n":"GTABase 地圖（雜誌圖層）","u":"https://www.gtabase.com/gta-6/map/?feature=magazine"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":27},
+    {"id":"c-book-swaps","cat":"col","sub":"探索","name_zh":"換書站","name_en":"Book Swaps","region":"any","reward":"與雜誌書籍漫畫合計 34，100% 需其中 30","verified":"multi","note":"PowerPyx、GameTrek 一致。","src":[{"n":"PowerPyx 換書站位置","u":"https://www.powerpyx.com/gta-6-all-book-swap-locations/"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":7},
+    {"id":"c-meditation-spots","cat":"col","sub":"探索","name_zh":"冥想點","name_en":"Meditation Spots","region":"any","chapter":2,"cond":"10 個地點，傑森與露西亞各冥想一次共 18 次；大多在第 2 章「Coffee Break」後開放；第 1 號（傑森家）只在第 1 章，可錯過；第 10 號（Kalaga 山頂）要做完其他才出現","reward":"全部完成：獎盃 Positive Mental Attitude（遊民星空譯「積極心態」）；100% 需 15 次","verified":"multi","note":"18 次 / 10 個地點：PowerPyx、GameTrek、遊民星空一致。PowerPyx：第 1 號不計入獎盃與 100%；GameTrek 稱它是唯一可錯過的收集品。","src":[{"n":"PowerPyx 冥想點位置","u":"https://www.powerpyx.com/gta-6-all-meditation-spot-locations/"},{"n":"GameTrek 冥想點","u":"https://gmtreks.com/gta6/page/01M7QVDV9V6SV9W03RH60W1P4B"},{"n":"遊民星空 冥想點","u":"https://www.gamersky.com/handbook/202611/2250003.shtml"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":18},
+    {"id":"c-unique-playlists","cat":"col","sub":"探索","name_zh":"特別播放清單","name_en":"Unique Playlists","region":"any","reward":"100% 需 2 個","verified":"multi","note":"PowerPyx、GTABase（2 of 2）一致。","src":[{"n":"PowerPyx 特別播放清單","u":"https://www.powerpyx.com/gta-6-all-unique-playlist-collectible-locations/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":2},
+    {"id":"c-luxury-watches","cat":"col","sub":"造型","name_zh":"名錶","name_en":"Luxury Watches","region":"any","cond":"金色圖示，多在幫派據點（Gang Operations）","reward":"屬於「Discovered Styles」（共 79，100% 需 70）","verified":"multi","note":"34 只：PowerPyx、GameTrek 一致；無個別位置指南。","src":[{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":34},
+    {"id":"c-magazine-tattoos","cat":"col","sub":"造型","name_zh":"雜誌刺青圖樣","name_en":"Magazine Tattoos","region":"any","cond":"用 WAiNK 掃描雜誌上的刺青圖樣（傑森 13、露西亞 15、通用 17）","reward":"屬於「Discovered Styles」（共 79，100% 需 70）","verified":"multi","note":"13+15+17=45：PowerPyx、GameTrek 一致。","src":[{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":45},
+    {"id":"c-stunt-jumps","cat":"col","sub":"特技","name_zh":"特技跳躍","name_en":"Stunt Jumps","region":"any","cond":"高速衝過跳台，落在目標區；完成跳躍即算","reward":"計入 Cunning Stunts（250 項）與 100%（300/397）","verified":"multi","note":"130：PowerPyx、GameTrek、遊民星空一致。PowerPyx 依郡：Mariana 17、Vice-Dale 55、Leonard 13、Kelly 29、Lummox 16。GTABase 地圖當時有讀者留言說只標了 108 處。四類特技合計 397：完成 250 項得獎盃 Cunning Stunts（遊民星空譯「詭計多端」或「炫炮特技」）；100% 需任意 300 項（GameTrek 總覽頁一處寫「不需」，與其特技頁及 PowerPyx、GTABase 矛盾）。","src":[{"n":"PowerPyx 特技跳躍位置","u":"https://www.powerpyx.com/gta-6-all-stunt-jump-locations/"},{"n":"GTABase 地圖（特技跳躍圖層）","u":"https://www.gtabase.com/gta-6/map/?feature=stunt-jumps"},{"n":"遊民星空 特技跳躍","u":"https://www.gamersky.com/handbook/202611/2249026.shtml"},{"n":"GameTrek 397 項特技總覽","u":"https://gmtreks.com/gta6/page/01M7SG8BDF99FKAZ03AWPFH0XA"}],"count":130},
+    {"id":"c-under-the-bridges","cat":"col","sub":"特技","name_zh":"飛越橋下","name_en":"Under the Bridges","region":"any","cond":"駕飛機或直升機從橋下穿過不撞；PowerPyx 推薦翼展最小的 Lapwing Mallard","reward":"計入 Cunning Stunts 與 100%","verified":"multi","note":"202：PowerPyx、GameTrek 一致。PowerPyx 依郡：Mariana 35、Vice-Dale 67、Leonard 32、Kelly 51、Lummox 17。四類特技合計 397：完成 250 項得獎盃 Cunning Stunts（遊民星空譯「詭計多端」或「炫炮特技」）；100% 需任意 300 項（GameTrek 總覽頁一處寫「不需」，與其特技頁及 PowerPyx、GTABase 矛盾）。","src":[{"n":"PowerPyx 橋下飛行位置","u":"https://www.powerpyx.com/gta-6-all-under-the-bridges-locations/"},{"n":"GameTrek 397 項特技總覽","u":"https://gmtreks.com/gta6/page/01M7SG8BDF99FKAZ03AWPFH0XA"},{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"}],"count":202},
+    {"id":"c-knife-flights","cat":"col","sub":"特技","name_zh":"側飛穿隙（Knife Flight）","name_en":"Knife Flights","region":"any","cond":"駕飛機側身穿過建築間縫隙","reward":"計入 Cunning Stunts 與 100%","verified":"multi","note":"40：PowerPyx、GameTrek 一致。四類特技合計 397：完成 250 項得獎盃 Cunning Stunts（遊民星空譯「詭計多端」或「炫炮特技」）；100% 需任意 300 項（GameTrek 總覽頁一處寫「不需」，與其特技頁及 PowerPyx、GTABase 矛盾）。","src":[{"n":"PowerPyx Knife Flight 位置","u":"https://www.powerpyx.com/gta-6-all-knife-flight-locations/"},{"n":"GameTrek 397 項特技總覽","u":"https://gmtreks.com/gta6/page/01M7SG8BDF99FKAZ03AWPFH0XA"},{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"}],"count":40},
+    {"id":"c-base-jumps","cat":"col","sub":"特技","name_zh":"定點跳傘","name_en":"Base Jumps","region":"any","cond":"從高處跳下開傘，降落在目標區","reward":"計入 Cunning Stunts 與 100%","verified":"multi","note":"25：PowerPyx、GameTrek、遊民星空一致。四類特技合計 397：完成 250 項得獎盃 Cunning Stunts（遊民星空譯「詭計多端」或「炫炮特技」）；100% 需任意 300 項（GameTrek 總覽頁一處寫「不需」，與其特技頁及 PowerPyx、GTABase 矛盾）。","src":[{"n":"PowerPyx 定點跳傘位置","u":"https://www.powerpyx.com/gta-6-all-base-jump-locations/"},{"n":"遊民星空 定點跳傘","u":"https://www.gamersky.com/handbook/202611/2250710.shtml"},{"n":"GameTrek 397 項特技總覽","u":"https://gmtreks.com/gta6/page/01M7SG8BDF99FKAZ03AWPFH0XA"}],"count":25},
+    {"id":"c-basketball-hoops","cat":"col","sub":"運動","name_zh":"籃球框","name_en":"Basketball Hoops","region":"any","cond":"撿起框邊的球投進一次即算","reward":"100% 需 90 個；投進任一框計入獎盃 Master of None 的 9 種活動之一（GameTrek）","verified":"multi","note":"100：PowerPyx、GameTrek、GTABase（90 of 100）一致。PowerPyx 依郡：Mariana 18、Vice-Dale 49、Leonard 14、Kelly 14、Lummox 5。","src":[{"n":"PowerPyx 籃球框位置","u":"https://www.powerpyx.com/gta-6-all-basketball-hoop-locations/"},{"n":"GameTrek 籃球框地圖與清單","u":"https://gmtreks.com/gta6/page/01M871CAQJJEVCZQ4B1K9QZSGP"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":100},
+    {"id":"c-challenges","cat":"col","sub":"其他","name_zh":"挑戰","name_en":"Challenges","region":"any","cond":"8 類各 10 個（戰鬥、犯罪、探索、健身、購物、運動、生存、載具）；開局即可做，進度在 Progress > Challenges","reward":"完成 50 個：獎盃 One Last Thing（PowerPyx）；100% 需 70 個","verified":"multi","note":"80：PowerPyx、GTABase（70 of 80）一致；獎盃只有 PowerPyx 提到。","src":[{"n":"PowerPyx 挑戰指南","u":"https://www.powerpyx.com/gta-6-all-challenges-guide/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":80},
+    {"id":"c-brets-target-decks","cat":"col","sub":"運動","name_zh":"Bret 的狩獵目標牌","name_en":"Bret's Target Decks","region":"any","chapter":2,"cond":"只限傑森；第 2 章「Coffee Break」後（GTABase）","reward":"100% 需 15 組","verified":"multi","note":"15：PowerPyx、GTABase 一致；無個別位置指南。","src":[{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":15},
+    {"id":"c-drone-time-trials","cat":"col","sub":"運動","name_zh":"無人機計時賽","name_en":"Top Fun Drone Race Time Trials","region":"any","reward":"100% 需 42 個","verified":"multi","note":"14 個地點共 42 場：PowerPyx、GTABase 一致。","src":[{"n":"PowerPyx 無人機計時賽位置","u":"https://www.powerpyx.com/gta-6-all-top-fun-drone-race-time-trial-locations/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":42},
+    {"id":"c-shooting-range-golds","cat":"col","sub":"運動","name_zh":"射擊場金牌","name_en":"Shooting Range Gold Medals","region":"any","reward":"100% 需 42 面","verified":"multi","note":"14 個挑戰共 42 面金牌：PowerPyx、GTABase 一致。","src":[{"n":"PowerPyx 射擊場金牌挑戰","u":"https://www.powerpyx.com/gta-6-all-shooting-range-gold-medal-challenges/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":42},
+    {"id":"c-unique-races","cat":"col","sub":"運動","name_zh":"特殊賽車","name_en":"Unique Races","region":"any","reward":"100% 需贏 30 場","verified":"multi","note":"40 場分 6 組：PowerPyx、GTABase 一致。","src":[{"n":"PowerPyx 特殊賽車位置","u":"https://www.powerpyx.com/gta-6-all-unique-race-locations-racing-activities/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":40},
+    {"id":"c-race-challenge-golds","cat":"col","sub":"運動","name_zh":"競速挑戰金牌","name_en":"Race Challenge Gold Medals","region":"any","reward":"100% 需 10 面","verified":"multi","note":"PowerPyx、GTABase 一致。","src":[{"n":"PowerPyx 競速挑戰位置","u":"https://www.powerpyx.com/gta-6-all-race-challenge-locations-gold-medals/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":13},
+    {"id":"c-video-games","cat":"col","sub":"其他","name_zh":"電子遊戲","name_en":"Video Games (Arcade)","region":"any","chapter":3,"cond":"3 款在家中電視玩（第 2 章部分時間不能玩，第 3 章起可玩），Bang For Your Buck 在街機台（GTABase）","reward":"100% 需 4 款","verified":"multi","note":"PowerPyx、GTABase 一致。","src":[{"n":"PowerPyx 電子遊戲位置","u":"https://www.powerpyx.com/gta-6-all-video-game-locations/"},{"n":"GameTrek 街機遊戲","u":"https://gmtreks.com/gta6/page/01M8BMN11TKE49GXJ3G2JX2XYV"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":4},
+    {"id":"c-pool-opponents","cat":"col","sub":"運動","name_zh":"撞球對手","name_en":"Pool Opponents","region":"any","reward":"100% 需擊敗 5 位","verified":"multi","note":"PowerPyx、GTABase 一致。","src":[{"n":"PowerPyx 撞球對手位置","u":"https://www.powerpyx.com/gta-6-all-pool-opponent-locations/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":7},
+    {"id":"c-golf-courses","cat":"col","sub":"運動","name_zh":"高爾夫球場","name_en":"Golf Courses","region":"any","verified":"single","note":"PowerPyx 列 5 個高爾夫球場；GTABase 100% 清單是「Mini Golf Locations 2 of 3」，兩者算的可能不是同一種東西，未能對上。","src":[{"n":"PowerPyx 高爾夫球場位置","u":"https://www.powerpyx.com/gta-6-all-golf-course-locations/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":5},
+    {"id":"c-fishing-species","cat":"col","sub":"運動","name_zh":"魚種","name_en":"Fishing (fish species)","region":"any","verified":"multi","note":"35：PowerPyx（Fishing）、GameTrek（動物分類 Fish）一致；魚也算在動物 255 種裡，不要重複加總。","src":[{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"}],"count":35},
+    {"id":"c-animals","cat":"col","sub":"其他","name_zh":"動物圖鑑","name_en":"Animals","region":"any","reward":"100% 需 100 種","verified":"multi","note":"PowerPyx、GameTrek、GTABase（100 of 255）一致。分類：狩獵 61、鳥 60、魚 35、貓狗 34、其他 23、哺乳類 18、水生 18、爬蟲兩棲 6。","src":[{"n":"PowerPyx 全動物","u":"https://www.powerpyx.com/gta-6-all-animals/"},{"n":"GameTrek 收集品總覽","u":"https://gmtreks.com/gta6/page/01M7Q14Z47TMRMR101MF07KYYA"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"}],"count":255},
+    {"id":"c-base-model-vehicles","cat":"col","sub":"其他","name_zh":"基本車款（WAiNK 掃描）","name_en":"Base Model Vehicles","region":"any","cond":"用 WAiNK 掃描停放的車輛","reward":"100% 需 200 款","verified":"multi","note":"277：PowerPyx、GTABase（200 of 277）、GameTrek 一致。PowerPyx 另列 280 款 Standout 變體，載具合計 557。","src":[{"n":"PowerPyx 全載具","u":"https://www.powerpyx.com/gta-6-all-vehicles-cars/"},{"n":"GTABase 100% 清單","u":"https://gtabase.com/articles/gta-6/gta-6-100-completion-guide-interactive-checklist"},{"n":"GameTrek WAiNK 掃描位置","u":"https://gmtreks.com/gta6/page/01M7R0PJ8N9EG5Y2EBNA7GXN86"}],"count":277},
+    {"id":"c-cheats","cat":"col","sub":"其他","name_zh":"作弊碼","name_en":"Cheats","region":"any","cond":"通關主線後才能用（PowerPyx、GameTrek）","verified":"multi","note":"61：PowerPyx、GameTrek、4Gamers 標題一致。部分作弊碼靠收集解鎖（例如火烈鳥 50 隻）。","src":[{"n":"PowerPyx 全作弊碼","u":"https://www.powerpyx.com/gta-6-all-cheats/"},{"n":"GameTrek 61 個作弊碼","u":"https://gmtreks.com/gta6/page/01M7QRY13CCYXP4D7M61VJEGSM"},{"n":"4Gamers 作弊碼 61 個","u":"https://www.4gamers.com.tw/news/detail/83432/gta-6-cheat-codes-all-61-cheats-listed"}],"count":61},
+    {"id":"c-wymans-cars","cat":"col","sub":"其他","name_zh":"Wyman 的車","name_en":"Wyman's Cars","region":"any","cond":"終極版（Ultimate Edition）限定","verified":"single","note":"只有 PowerPyx 總覽列出，無個別指南。","src":[{"n":"PowerPyx 收集品總覽","u":"https://www.powerpyx.com/gta-6-collectible-guide/"}],"count":5},
+    {"id":"w-store-barrage","cat":"wpn","sub":"槍店","name_zh":"槍店 Barrage Gun Supply","name_en":"Barrage Gun Supply","region":"keys","place":"Mariana County > Southwind","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"gta.wiki 註明有服裝、武器櫃、釣竿；Southwind 為南方群島地區。獨特變體：Mossy Mediator $1,890","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-chucks","cat":"wpn","sub":"槍店","name_zh":"槍店 Chuck's Tackle & Shot","name_en":"Chuck's Tackle & Shot","region":"any","place":"Mariana County（Jason 家附近）","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Limited","verified":"single","note":"第 1 章 Gear Up 任務去的槍店（Beebom）；確切地區未寫","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"Beebom","u":"https://beebom.com/gta-6-gear-up-mission/amp/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-gunsaplenty","cat":"wpn","sub":"槍店","name_zh":"槍店 Guns Aplenty!","name_en":"Guns Aplenty!","region":"any","place":"Mariana County > Watson Bay","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Hunting","verified":"multi","note":"獨特變體：Fincredible Laird 350 $2,000。Watson Bay 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-richardson","cat":"wpn","sub":"槍店","name_zh":"槍店 Richardson Hunting Supplies","name_en":"Richardson Hunting Supplies","region":"any","place":"Mariana County","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"single","note":"確切地區未寫","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-woodhatch","cat":"wpn","sub":"槍店","name_zh":"槍店 Woodhatch","name_en":"Woodhatch","region":"any","place":"Mariana County > Capri","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Expanded","verified":"multi","note":"Expanded 店（狙擊槍、榴彈／火箭發射器）。獨特變體：Woodhatch Longshot $2,990。Capri 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-bigshots","cat":"wpn","sub":"槍店","name_zh":"槍店 Big Shots","name_en":"Big Shots","region":"vice","place":"Vice-Dale County > Hamlet","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Expanded","verified":"multi","note":"Expanded 店。games.gg 寫在 Hamlet 東側；Unwanted Attention 任務會帶你來買服裝（NerdsChalk）。獨特變體：Sand Storm ES9 $1,470、Silver 1992 $2,210。Hamlet 屬 Vice-Dale County，推定歸 Vice City 區","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"NerdsChalk","u":"https://nerdschalk.com/big-shots-location-grand-theft-auto-vi/"}]},
+    {"id":"w-store-hamlettraders","cat":"wpn","sub":"槍店","name_zh":"槍店 Hamlet Traders","name_en":"Hamlet Traders","region":"vice","place":"Vice-Dale County","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"single","note":"來源只給縣名；店名含 Hamlet 但未有來源寫出確切地區","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-phils","cat":"wpn","sub":"槍店","name_zh":"槍店 Phil's Ammu-Nation","name_en":"Phil's Ammu-Nation","region":"vice","place":"Vice-Dale County > Vice City > Southside","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Expanded","verified":"multi","note":"Expanded 店。獨特變體：Star Spangled 556 $3,050、Honky Tonk Mustang .357 $3,780","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-tequesta","cat":"wpn","sub":"槍店","name_zh":"槍店 Tequesta Guns & Ammo","name_en":"Tequesta Guns & Ammo","region":"vice","place":"Vice-Dale County > Vice City > Tequesta","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Moneymaker W-10 $1,557","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-vcfirearms","cat":"wpn","sub":"槍店","name_zh":"槍店 Vice City Firearms","name_en":"Vice City Firearms","region":"vice","place":"Vice-Dale County > Vice City > Salton","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Neon Sunset Type 9 $2,310","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-martez","cat":"wpn","sub":"槍店","name_zh":"槍店 Martez Empeños","name_en":"Martez Empeños","region":"vice","place":"Vice-Dale County > Vice City > Little Cuba","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Little Cuba Hind $3,570","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-jackson","cat":"wpn","sub":"槍店","name_zh":"槍店 Jackson Firearms","name_en":"Jackson Firearms","region":"vice","place":"Vice-Dale County > Balsero","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Spangled Vatra $2,520","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-vcgunpawn","cat":"wpn","sub":"槍店","name_zh":"槍店 Vice City Gun & Pawn","name_en":"Vice City Gun & Pawn","region":"vice","place":"Vice-Dale County > Vice City > Rockridge","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Bruiser Super400 $5,930","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-pawncrosstown","cat":"wpn","sub":"槍店","name_zh":"槍店 Pawn & Gun – Crosstown","name_en":"Pawn & Gun – Crosstown","region":"vice","place":"Vice-Dale County > Vice City > Crosstown","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"single","note":"地區取自店名，來源只給縣名","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-quickscope","cat":"wpn","sub":"槍店","name_zh":"槍店 Quickscope","name_en":"Quickscope","region":"vice","place":"Vice-Dale County > Vice City > Downtown","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Rogue Alpha DRX $4,410","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-blackeagle","cat":"wpn","sub":"槍店","name_zh":"槍店 Black Eagle","name_en":"Black Eagle","region":"vice","place":"Vice-Dale County > Balsero（Vice City 西北）","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Expanded","verified":"multi","note":"Expanded 店；PowerPyx 寫 Vice City 西北，games.gg 寫 Balsero。獨特變體：Nite Raptor K17 $2,050、Nitepower AZ1200 $4,830","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-zenons","cat":"wpn","sub":"槍店","name_zh":"槍店 Zenon's Pawn Shop","name_en":"Zenon's Pawn Shop","region":"vice","place":"Vice-Dale County > Vice City > La Perle","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Backdoor Hobo $2,502","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-ironoak","cat":"wpn","sub":"槍店","name_zh":"槍店 Iron & Oak","name_en":"Iron & Oak","region":"vice","place":"Vice-Dale County > Vice City > Stockyard","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Expanded","verified":"multi","note":"Expanded 店。獨特變體：Iron & Oak WCR-1 $1,260、Dazzler DQ-9 $3,680","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-prestige","cat":"wpn","sub":"槍店","name_zh":"槍店 Prestige Firearms","name_en":"Prestige Firearms","region":"vice","place":"Vice-Dale County > Vice City > Ocean Beach","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Expanded","verified":"multi","note":"Expanded 店。獨特變體：Vice City Heathen $5,150","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-tactical","cat":"wpn","sub":"槍店","name_zh":"槍店 Tactical Outlet Guns","name_en":"Tactical Outlet Guns","region":"any","place":"Leonard County > Belville","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Watcher Pro Moreland 850 $1,470。Leonard County 所屬區域未確認","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-pawngellhorn","cat":"wpn","sub":"槍店","name_zh":"槍店 Pawn & Gun – Port Gellhorn","name_en":"Pawn & Gun – Port Gellhorn","region":"gell","place":"Kelly County > Port Gellhorn","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","note":"獨特變體：Basher Gorse 425（未標價）","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/shotguns/basher-gorse-425/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-gellhornoutfitters","cat":"wpn","sub":"槍店","name_zh":"槍店 Gellhorn Outfitters","name_en":"Gellhorn Outfitters","region":"gell","place":"Kelly County > Port Gellhorn","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"multi","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"Timesaver","u":"https://timesaver.gg/tools/gta-6/map/ammu-nation"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-biffs","cat":"wpn","sub":"槍店","name_zh":"槍店 Biff's Gun Supply","name_en":"Biff's Gun Supply","region":"any","place":"Kelly County","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Standard","verified":"single","note":"確切地區未寫","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-rustywillis","cat":"wpn","sub":"槍店","name_zh":"槍店 Rusty Willis Jr. Hunting Supplies","name_en":"Rusty Willis Jr. Hunting Supplies","region":"kala","place":"Lummox County","cond":"地圖探索後自動以槍枝圖示標示；可買武器、彈藥、防彈衣、降落傘","reward":"店型：Hunting","verified":"multi","note":"獨特變體：Firebreak SM-69 $3,890（只在這家賣）。Lummox County 含 Kalaga Reservoir，推定屬 Mount Kalaga 區","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/firebreak-sm-69/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"}]},
+    {"id":"w-store-summary","cat":"wpn","sub":"槍店","name_zh":"Ammu-Nation 槍店（總覽）","name_en":"Ammu-Nation gun stores (24)","region":"any","cond":"共 24 間，分 Limited / Standard / Hunting / Expanded；Expanded 賣最多（LMG、狙擊槍、榴彈發射器、火箭筒）；每間至少賣一把獨特變體；有武器櫃圖示的店可取用全部武器","verified":"multi","note":"PowerPyx 文中寫只有 5 間 Expanded，卻列出 6 間（Big Shots、Woodhatch、Phil's、Black Eagle、Iron & Oak、Prestige）","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-all-ammu-nation-gun-stores-locations/"},{"n":"gta.wiki","u":"https://gta.wiki/w/Gun_Stores"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"}]},
+    {"id":"w-laird350","cat":"wpn","sub":"狙擊槍","name_zh":"狙擊槍 Laird 350","name_en":"Fortune & Son Laird 350","region":"any","cond":"一開始就能買；Expanded 槍店（Big Shots、Woodhatch、Phil's、Black Eagle、Iron & Oak、Prestige）","reward":"$950","verified":"multi","note":"Dexerto 寫在 Big Shots 與 Chuck's Tackle & Shot 有賣","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fortune-son-laird-350/"}]},
+    {"id":"w-sm69","cat":"wpn","sub":"狙擊槍","name_zh":"狙擊槍 SM-69","name_en":"Shrewsbury SM-69","region":"any","cond":"Expanded 槍店（Big Shots、Woodhatch、Phil's、Black Eagle、Iron & Oak、Prestige）","reward":"$1,850","verified":"multi","note":"解鎖條件衝突：PowerPyx 寫一開始就能買，Dexerto 寫要先在店內買過其他槍才解鎖","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/shrewsbury-sm-69/"}]},
+    {"id":"w-ffsr","cat":"wpn","sub":"狙擊槍","name_zh":"狙擊槍 FF-SR","name_en":"Fairview FF-SR","region":"any","cond":"一開始就能買；Expanded 槍店（Big Shots、Woodhatch、Phil's、Black Eagle、Iron & Oak、Prestige）","reward":"$2,950","verified":"multi","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fairview-ff-sr/"}]},
+    {"id":"w-ff50","cat":"wpn","sub":"狙擊槍","name_zh":"重型狙擊槍 FF-50","name_en":"Fairview FF-50","region":"any","cond":"一開始就能買；Expanded 槍店（Big Shots、Woodhatch、Phil's、Black Eagle、Iron & Oak、Prestige）","reward":"$3,975","verified":"multi","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fairview-ff-50/"}]},
+    {"id":"w-sms01","cat":"wpn","sub":"狙擊槍","name_zh":"狙擊槍 SMS-01","name_en":"Shrewsbury SMS-01","region":"any","cond":"完成 Bret Vogel 第 9 個狩獵支線後解鎖（支線從第 2 章 Veteran Hunted (Meet Bret) 開始）；Dexerto 寫 Big Shots 有賣","reward":"$2,150","verified":"multi","note":"價格兩站一致；解鎖條件只有 PowerPyx 寫，Dexerto 未提","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/shrewsbury-sms-01/"}]},
+    {"id":"w-hat","cat":"wpn","sub":"發射器","name_zh":"火箭筒 H-AT","name_en":"Hauners H-AT Rocket Launcher","region":"any","cond":"只在 Expanded 槍店販售","reward":"$16,000","verified":"multi","note":"兩站都未寫章節或解鎖條件","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-grenade-launcher-rocket-launcher/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/launchers/hauners-h-at/"}]},
+    {"id":"w-boomer","cat":"wpn","sub":"發射器","name_zh":"榴彈發射器 Boomer","name_en":"Hillinger Boomer","region":"any","cond":"只在 Expanded 槍店販售（Dexerto：Big Shots）","reward":"$12,000","verified":"multi","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-grenade-launcher-rocket-launcher/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/launchers/hillinger-boomer/"}]},
+    {"id":"w-glr40","cat":"wpn","sub":"發射器","name_zh":"榴彈發射器 GLR40","name_en":"Deever Tech GLR40","region":"any","cond":"PowerPyx：Expanded 槍店販售","reward":"$15,500","verified":"multi","note":"取得方式有出入：Dexerto 寫「Tequesta 的 Sunrise Motel 中庭車庫」，同時標價 $15,500","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-grenade-launcher-rocket-launcher/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/launchers/deever-tech-glr40/"}]},
+    {"id":"w-var-firebreak","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"狙擊槍變體 Firebreak SM-69","name_en":"Firebreak SM-69","region":"kala","place":"Lummox County > Rusty Willis Jr. Hunting Supplies","cond":"只在 Rusty Willis Jr. Hunting Supplies 販售","reward":"$3,890","verified":"multi","note":"Lummox County 推定屬 Mount Kalaga 區","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/firebreak-sm-69/"}]},
+    {"id":"w-var-fincredible","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"狙擊槍變體 Fincredible Laird 350","name_en":"Fincredible Laird 350","region":"any","place":"Mariana County > Watson Bay > Guns Aplenty!","cond":"只在 Guns Aplenty! 販售","reward":"$2,000","verified":"multi","note":"Watson Bay 所屬區域未確認","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/fincredible-laird-350/"}]},
+    {"id":"w-var-starspangled","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"步槍變體 Star Spangled 556","name_en":"Star Spangled 556","region":"vice","place":"Vice-Dale County > Vice City > Southside > Phil's Ammu-Nation","cond":"只在 Phil's Ammu-Nation 販售","reward":"$3,050","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/star-spangled-556/"}]},
+    {"id":"w-var-honkytonk","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"左輪變體 Honky Tonk Mustang .357","name_en":"Honky Tonk Mustang .357","region":"vice","place":"Vice-Dale County > Vice City > Southside > Phil's Ammu-Nation","cond":"只在 Phil's Ammu-Nation 販售","reward":"$3,780","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/revolvers/honky-tonk-mustang-357/"}]},
+    {"id":"w-var-sandstorm","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"手槍變體 Sand Storm ES9","name_en":"Sand Storm ES9","region":"vice","place":"Vice-Dale County > Hamlet > Big Shots","cond":"只在 Big Shots 販售","reward":"$1,470","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/pistols/sand-storm-es9/"}]},
+    {"id":"w-var-littlecuba","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"步槍變體 Little Cuba Hind","name_en":"Little Cuba Hind","region":"vice","place":"Vice-Dale County > Vice City > Little Cuba > Martez Empeños","cond":"只在 Martez Empeños 販售","reward":"$3,570","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/little-cuba-hind/"}]},
+    {"id":"w-var-bruiser","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"霰彈槍變體 Bruiser Super400","name_en":"Bruiser Super400","region":"vice","place":"Vice-Dale County > Vice City > Rockridge > Vice City Gun & Pawn","cond":"只在 Vice City Gun & Pawn 販售","reward":"$5,930","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/shotguns/bruiser-super400/"}]},
+    {"id":"w-var-darknite","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"霰彈槍變體 Darknite Drifter","name_en":"Darknite Drifter","region":"gell","place":"Kelly County > Port Gellhorn（西北）","cond":"Port Gellhorn 西北的槍店販售","reward":"$2,420","verified":"multi","note":"店名兩站不明：games.gg 只寫 Port Gellhorn 西北邊緣，Dexerto 寫「Shrewsbury Drifter Ammu-Nation」（不在 24 間店名單內）","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/shotguns/darknite-drifter/"}]},
+    {"id":"w-var-heathen","cat":"wpn","sub":"獨特變體（槍店）","name_zh":"步槍變體 Vice City Heathen","name_en":"Vice City Heathen","region":"vice","place":"Vice-Dale County > Vice City > Ocean Beach > Prestige Firearms","cond":"在 Prestige Firearms 販售","reward":"$5,150","verified":"single","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-var-donnie","cat":"wpn","sub":"特殊武器","name_zh":"左輪變體 Donnie's H&L .38","name_en":"Donnie's H&L .38","region":"keys","place":"Mariana County > Key Lento","chapter":1,"cond":"第 1 章 Swamped 後自動開始的 Don Gone 任務：在毀掉 Donnie 的車之前打開後車廂拿","verified":"multi","note":"可錯過（車毀就沒了）","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/"},{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"}]},
+    {"id":"w-var-gutterball","cat":"wpn","sub":"特殊武器","name_zh":"霰彈槍變體 Gutterball Moreland 850","name_en":"Gutterball Moreland 850","region":"gell","place":"Kelly County > Port Gellhorn > Kingpin Bowling","chapter":2,"cond":"第 2 章 Hit Kingpin Bowling（前置 Coffee Break）：保齡球館東北角撞球台上","verified":"multi","note":"不會錯過，第 3 章保齡球館圖示會重新出現","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/shotguns/gutterball-moreland-850/"}]},
+    {"id":"w-var-gil","cat":"wpn","sub":"特殊武器","name_zh":"手槍變體 Gil's Kalinga .50","name_en":"Gil's Kalinga .50","region":"any","cond":"主線 Safe Word（Steal the Practice Safe）結尾打開練習用保險箱","reward":"保險箱內另有 $1,500","verified":"multi","note":"PowerPyx 內容取自搜尋摘要；章節未寫","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-safe-word-steal-the-practice-safe-walkthrough/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/pistols/gils-kalinga-50/"}]},
+    {"id":"w-var-killtelligence","cat":"wpn","sub":"特殊武器","name_zh":"狙擊槍變體 Killtelligence SM-69","name_en":"Killtelligence SM-69","region":"any","chapter":2,"cond":"Bret Vogel 狩獵支線第一個任務時送你（支線從第 2 章 Veteran Hunted 開始），之後可在任何 Ammu-Nation 武器櫃取出","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/killtelligence-sm-69/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-sniper-rifle/"}]},
+    {"id":"w-var-islandpoacher","cat":"wpn","sub":"特殊武器","name_zh":"狙擊槍變體 Island Poacher FF-50","name_en":"Island Poacher FF-50","region":"kala","place":"Lummox County > Hyde Island","cond":"Hyde Island 綁架彩蛋（任何章節）：從島南方沿 Moreau River 坐船上島待一下，或在 Vice City 幫搬沙發的女子被綁；打倒獵人後從屍體撿，離島前要拿","verified":"single","note":"Lummox County 推定屬 Mount Kalaga 區","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-hyde-island-kidnapping-easter-egg/"}]},
+    {"id":"w-var-francisco","cat":"wpn","sub":"特殊武器","name_zh":"機槍變體 Francisco's LMG-6","name_en":"Francisco's LMG-6","region":"any","cond":"VCIA Takedown 任務中保護 Andrea 對抗 NOOSE 時從地上撿","verified":"single","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-vcia-takedown-walkthrough/"}]},
+    {"id":"w-var-assassin","cat":"wpn","sub":"特殊武器","name_zh":"手槍變體 Assassin Nipper .38","name_en":"Assassin Nipper .38","region":"keys","place":"Mariana County > Permit Keys（東南島）","cond":"Permit Keys 東南島南端海岸的廢棄船（艙口）內","verified":"multi","note":"附近還有 WAiNK 好奇點與 Old Note（GamesFuze）","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"}]},
+    {"id":"w-var-smuggler","cat":"wpn","sub":"特殊武器","name_zh":"霰彈槍變體 Smuggler Gorse 425","name_en":"Smuggler('s) Gorse 425","region":"keys","place":"Mariana County > Permit Keys（最北島）","cond":"Permit Keys 最北的島，廢棄走私船旁岸邊","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"}]},
+    {"id":"w-var-drugmule","cat":"wpn","sub":"特殊武器","name_zh":"步槍變體 Drug Mule KZ-59","name_en":"Drug Mule KZ-59","region":"keys","place":"Mariana County > Riquezas Keys（北岸外海）","cond":"潛水：Riquezas Keys 北岸外的沉船旁（Mile Zero Air Station 西北，有漂浮包裹標記）","verified":"multi","note":"games.gg 寫沉船、Dexerto 寫沉沒的快艇下方","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/drug-mule-kz-59/"}]},
+    {"id":"w-var-crabshack","cat":"wpn","sub":"特殊武器","name_zh":"衝鋒槍變體 Crabshack VF5","name_en":"Crabshack VF5","region":"any","place":"Mariana County > Pelican Valley","cond":"Pelican Valley 廢棄研究站的船屋；門要在棧道上輸入密碼（來源未寫密碼）","verified":"multi","note":"Pelican Valley 所屬區域未確認","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/crabshack-vf5/"}]},
+    {"id":"w-var-clunker","cat":"wpn","sub":"特殊武器","name_zh":"步槍變體 Clunker 556","name_en":"Clunker 556","region":"gell","place":"Kelly County > Port Gellhorn > Brooks Boatworks","cond":"完成 Brooks Boatworks 非法據點（Illegal Operation）；在辦公室窗下桌上","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/assault-rifles/clunker-556/"}]},
+    {"id":"w-var-chromium","cat":"wpn","sub":"特殊武器","name_zh":"衝鋒槍變體 Chromium W-10","name_en":"Chromium W-10","region":"vice","place":"Vice-Dale County > Vice City > La Perle","cond":"完成 La Perle Trap House 非法據點","verified":"multi","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/submachine-guns/chromium-w-10/"}]},
+    {"id":"w-var-kingfisherslaird","cat":"wpn","sub":"特殊武器","name_zh":"狙擊槍變體 Kingfisher's Laird 350","name_en":"Kingfishers Laird 350","region":"vice","place":"Vice-Dale County > Gullet Marsh（Hamlet 南）","cond":"Hamlet 南邊破舊汽車旅館（Dexerto：Manatee Motel 非法據點）；先處理攻擊人的老虎，再開房內武器箱","verified":"multi","note":"Dexerto 寫 Gullet Marsh 的 Manatee Motel，GamesFuze 寫 Hamlet 南邊汽車旅館，推定同一處；區域推定為 Vice City","src":[{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/kingfishers-laird-350/"}]},
+    {"id":"w-var-twins","cat":"wpn","sub":"特殊武器","name_zh":"狙擊槍變體 Twin's Laird 350","name_en":"Twin's Laird 350","region":"kala","place":"Lummox County > Kalaga Reservoir","cond":"Kalaga Reservoir 東邊樹林小型狩獵平台下方地上","verified":"single","note":"Lummox County 推定屬 Mount Kalaga 區","src":[{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/weapons/sniper-rifles/twins-laird-350/"}]},
+    {"id":"w-var-kingfisherw22","cat":"wpn","sub":"特殊武器","name_zh":"小口徑步槍變體 Kingfishers W-22","name_en":"Kingfishers W-22","region":"grass","place":"Grassrivers > Kingfisher Compound","cond":"GamesFuze：Donnie 告知搶劫機會後，Kingfisher Compound 最靠水的建築桌上武器箱；games.gg：完成 Wetman Bay 的 Fishing Shacks 非法據點","verified":"single","note":"地點兩站說法不同（Kingfisher Compound／Grassrivers vs Wetman Bay 的 Fishing Shacks），可能是同一處，未確認","src":[{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-var-hunters","cat":"wpn","sub":"特殊武器","name_zh":"狙擊槍變體 Hunter's Laird 350","name_en":"Hunter's Laird 350","region":"grass","place":"Grassrivers（Hamlet 西邊公路）","cond":"Hamlet 西邊主幹道旁的獵人事故隨機事件：送受傷的 Todd 去醫院（殺了獵人也能拿槍）","verified":"single","src":[{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"}]},
+    {"id":"w-var-marabunta","cat":"wpn","sub":"特殊武器","name_zh":"霰彈槍變體 Marabunta Grande Hobo","name_en":"Marabunta Grande Hobo","region":"vice","place":"Vice-Dale County > Hamlet 南（公路旁工業倉庫）","cond":"循尖叫聲到 Hamlet 南邊工業倉庫，搜內側房間的武器箱","verified":"single","note":"區域推定為 Vice City（South Vice-Dale County）","src":[{"n":"GamesFuze","u":"https://gamesfuze.com/guides/how-to-get-legendary-weapons-in-gta-6-early/"}]},
+    {"id":"w-var-turnt","cat":"wpn","sub":"特殊武器","name_zh":"手槍變體 Turnt Nipper .38","name_en":"Turnt Nipper .38","region":"any","place":"Bobcat Bight","cond":"樹上墜毀的滑翔傘處","verified":"single","note":"Bobcat Bight 所屬區域未確認","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-var-akulus","cat":"wpn","sub":"特殊武器","name_zh":"左輪變體 Kingfishers Akulus","name_en":"Kingfishers Akulus","region":"any","place":"Cottonmouth Lake 北（Sunrise RV Park）","cond":"完成 Sunrise RV Park 非法據點","verified":"single","note":"所屬區域未確認","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-var-zodiac","cat":"wpn","sub":"特殊武器","name_zh":"手槍變體 Zodiac Nipper .38","name_en":"Zodiac Nipper .38","region":"vice","place":"Vice City > Ocean Beach","cond":"完成 Ocean Beach Lab 非法據點","verified":"single","note":"games.gg 原文寫「Ocean City」","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-var-quartermile","cat":"wpn","sub":"特殊武器","name_zh":"手槍變體 Quarter Mile ES9","name_en":"Quarter Mile ES9","region":"any","place":"Waxman Island","cond":"完成 Chatfield Storage & Logistics 非法據點","verified":"single","note":"Waxman Island 所屬區域未確認","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-var-sharkknife","cat":"wpn","sub":"特殊武器","name_zh":"刀 Shark Knife","name_en":"Shark Knife","region":"any","place":"Saint Attaway Islands 北","cond":"潛水：鯊魚籠旁海床","verified":"single","note":"所屬區域未確認","src":[{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-ue-duval","cat":"wpn","sub":"終極版限定","name_zh":"Jason 專屬手槍 Duval Signature ES9","name_en":"Duval Signature ES9","region":"any","place":"Ammu-Nation 武器櫃","chapter":1,"cond":"終極版；在 Ammu-Nation 武器櫃領取（Dexerto：Jason 的第 1 章可取得）","verified":"multi","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-secret-weapons-locations-unlocks/"}]},
+    {"id":"w-ue-caminos","cat":"wpn","sub":"終極版限定","name_zh":"Lucia 專屬手槍 Caminos Signature K17","name_en":"Caminos Signature K17","region":"any","place":"Ammu-Nation 武器櫃","chapter":2,"cond":"終極版；在 Ammu-Nation 武器櫃領取（Dexerto：Lucia 的第 2 章可取得）","verified":"multi","note":"games.gg 稱「Klose K17」","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"}]},
+    {"id":"w-ue-revolvers","cat":"wpn","sub":"終極版限定","name_zh":"Hawk & Little Morgan 左輪（Jason / Lucia 版）","name_en":"Jason's / Lucia's Hawk & Little Morgan Revolver","region":"any","place":"Ammu-Nation","chapter":2,"cond":"終極版","verified":"single","note":"取得方式衝突：PowerPyx 寫在 Ammu-Nation 跟店員購買，Dexerto 寫第 2 章起從任一 Ammu-Nation 武器櫃領取","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"},{"n":"Dexerto","u":"https://www.dexerto.com/wikis/gta-6/how-to-get-ultimate-edition-content/"}]},
+    {"id":"w-gearup","cat":"wpn","sub":"早期武器","name_zh":"Gear Up 任務長槍（二選一）","name_en":"Fortune & Son Moreland 850 / Hawk & Little Mediator","region":"any","place":"Mariana County > Chuck's Tackle & Shot","chapter":1,"cond":"第 1 章 Gear Up 任務在 Chuck's Tackle & Shot 二選一購買","reward":"Moreland 850 霰彈槍 $350 或 Mediator 戰術步槍 $450","verified":"single","src":[{"n":"Beebom","u":"https://beebom.com/gta-6-gear-up-mission/amp/"}]},
+    {"id":"m-ch1-chapter-wipe","cat":"money","sub":"第 1 章","name_zh":"第 1 章結束會清空身上現金","name_en":"Chapter 1 cash wipe","region":"any","chapter":1,"cond":"第 1 章不用刻意刷錢；有錢先存進 BuckMe 或家庭儲蓄（Family Savings）","reward":"—","verified":"multi","note":"PowerPyx 說第 1 章賺的錢在章末會失去；GTA BOOM 說清空的是身上帶著的現金。兩者對範圍的說法略有差異。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"}]},
+    {"id":"m-ch1-bank-buckme","cat":"money","sub":"第 1 章","name_zh":"BuckMe 銀行帳戶","name_en":"BuckMe","region":"any","chapter":1,"cond":"第 1 章任務「Buck Me (Set Up Bank Account)」開戶；開戶前可先把現金藏在 Jason 臥室的地板下","reward":"存進去的錢死亡或被捕都不會少","verified":"multi","note":"被殺或被捕會失去身上的現金（GTABase 寫上限 $20,000）與一小筆 BuckMe 維護費；存款不受影響。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"GTABase","u":"https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"}]},
+    {"id":"m-ch1-store-robbery","cat":"money","sub":"第 1 章","name_zh":"商店搶劫","name_en":"Store robberies (stick-ups)","region":"any","chapter":1,"cond":"一開始就能搶便利商店、酒類行、速食店：威脅店員後拿收銀機","reward":"每次幾百美元（GTA BOOM）","verified":"multi","note":"GTABase 說小店最多「幾千美元」。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"GTABase","u":"https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"}]},
+    {"id":"m-ch1-fences-brian-donnie","cat":"money","sub":"第 1 章","name_zh":"銷贓：Brian 與 Donnie","name_en":"Fences: Brian & Donnie","region":"keys","place":"Leonida Keys","chapter":1,"cond":"Donnie 在第 1 章任務 Lab Fees 後開放，可以把毒品賣給他（GTA BOOM）；Brian 何時開放，來源沒有寫","reward":"Donnie 的毒品包約 $900 一包（共 4 處）","verified":"single","note":"內容只出自 GTA BOOM。區域依 Bloxodes 的派系頁（Brian 的據點在 Key Lento）。","src":[{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/gangs-and-factions"}]},
+    {"id":"m-ch1-treasure-dive","cat":"money","sub":"第 1 章","name_zh":"Kenton 尋寶潛水","name_en":"Treasure diving (Kenton)","region":"keys","place":"Leonida Keys","chapter":1,"cond":"第 1 章任務 Island Dreams（Work for Kenton）後取得潛水裝備","reward":"早期沉船約 $1,400 以上","verified":"single","note":"收益只出自 GTA BOOM；任務名稱也在 PowerPyx 攻略中。","src":[{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"}]},
+    {"id":"m-ch1-races","cat":"money","sub":"第 1 章","name_zh":"街頭賽車","name_en":"Races","region":"any","chapter":1,"cond":"全地圖共 40 個比賽地點；要付報名費與租車費，贏了才有賺","reward":"TheGameHaus：Ambrosia Raceway 每場贏約 $3,800–$6,300","verified":"multi","note":"PowerPyx 與 Insider Gaming 都寫 40 個地點；單場獎金只出自 TheGameHaus。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"TheGameHaus","u":"https://thegamehaus.com/gta-6/gta-6-money-making-guide-the-best-ways-to-get-rich-fast/2026/11/18/"}]},
+    {"id":"m-ch2-moses","cat":"money","sub":"第 2 章","name_zh":"Moses 收贓車","name_en":"Selling cars to Moses","region":"gell","place":"Kelly County > Port Gellhorn","chapter":2,"cond":"第 2 章任務「Moses (Take A Vehicle to Moses)」後解鎖；只收沒有追蹤器的車；在他車庫附近偷的車不收，建議到 Port Gellhorn 主要道路找車","reward":"每台約 $1,000 起（GTA BOOM：$1,000–$3,000）；每台車要 1–2 分鐘，賣完約 2 分鐘後車庫才重開","verified":"multi","note":"冷卻時間只出自 PowerPyx。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"TheGameHaus","u":"https://thegamehaus.com/gta-6/gta-6-money-making-guide-the-best-ways-to-get-rich-fast/2026/11/18/"}]},
+    {"id":"m-ch2-pawn-shops","cat":"money","sub":"第 2 章","name_zh":"當鋪砸搶（Smash 'n' Grab）","name_en":"Pawn shops","region":"any","chapter":2,"cond":"第 2 章中段（GTA BOOM）；PowerPyx 攻略在第 2 章列出可選任務「Hit Avery Pawn」","reward":"約 $1,000–$12,000（GTA BOOM）","verified":"multi","note":"金額只出自 GTA BOOM。","src":[{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"}]},
+    {"id":"m-ch3-jewelry","cat":"money","sub":"第 3 章","name_zh":"Yasmani 的珠寶店搶案","name_en":"Jewelry store robberies (Yasmani)","region":"vice","place":"Vice City","chapter":3,"cond":"第 3 章任務「Yasmani's Jewelry Jobs」；可連續搶好幾間，記得開後室保險箱，警察到前快走；這個任務也會給開鎖槍（Snap Gun）","reward":"每次 $10,000–$25,000；珠寶賣給 Yasmani","verified":"multi","note":"開鎖槍可以不觸發警報安靜開門，但不是必要的（Bloxodes）。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"TheGameHaus","u":"https://thegamehaus.com/gta-6/gta-6-money-making-guide-the-best-ways-to-get-rich-fast/2026/11/18/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/robberies"}]},
+    {"id":"m-ch3-paynspray","cat":"money","sub":"第 3 章","name_zh":"Pay 'n' Spray 收有追蹤器的車","name_en":"Pay 'n' Spray (Standard Tracker cars)","region":"any","chapter":3,"cond":"第 3 章初期解鎖；裝有標準追蹤器（Standard Tracker）的車可以在這裡賣，Moses 不收","reward":"好車約 $4,000 以上（GTA BOOM：$2,500–$4,000）","verified":"multi","note":"GTABase 也寫到劇情解鎖後可在 Pay 'n' Spray 賣有追蹤器的車。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"GTABase","u":"https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"}]},
+    {"id":"m-ch3-randy-wishlist","cat":"money","sub":"第 3 章","name_zh":"Randy 的超跑願望清單","name_en":"Randy's Wish List","region":"vice","place":"Vice City","chapter":3,"cond":"第 3 章中段的任務「Clonin' Keys, Makin' GS」拿到鑰匙複製器後開放；可以傳訊息給 Randy 要地點情報","reward":"車況完好每台 $30,000 以上","verified":"multi","note":"PowerPyx 與 Insider Gaming 都說清單有 18 台，但 PowerPyx 自己的任務流程頁寫 16 台。games.gg 記錄 Zorrusso 任務本身賣價 $21,250。高級追蹤器的車減速或停太久會通報警察。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-get-the-key-cloner/"},{"n":"PowerPyx 任務流程","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"}]},
+    {"id":"m-ch3-payday-small-banks","cat":"money","sub":"第 3 章","name_zh":"發薪日貸款店與小銀行","name_en":"Payday loans / small banks","region":"any","chapter":3,"cond":"第 3 章中段起（GTA BOOM：Credit Check 前後）；屬於 Yasmani 的任務線（PowerPyx）；GTA BOOM 說要有 Dye Pack Jammer 處理有標記的鈔票","reward":"最高約 $45,000（GTA BOOM）","verified":"multi","note":"第 3 章與 Yasmani 任務線由 GTA BOOM 與 PowerPyx 兩站記載；Dye Pack Jammer 與金額只出自 GTA BOOM。games.gg 說要先搶兩間發薪日貸款店，Yasmani 才會賣金庫情報。","src":[{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways/"}]},
+    {"id":"m-ch3-end-payout","cat":"money","sub":"第 3 章","name_zh":"第 3 章結束的劇情獎金","name_en":"End of Chapter 3 payout","region":"any","chapter":3,"cond":"推進到第 3 章結束時自動入帳","reward":"$120,000","verified":"single","note":"只有 PowerPyx 記載；其他轉述這個數字的指南都引用 PowerPyx。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"}]},
+    {"id":"m-ch3-flying-jobs","cat":"money","sub":"第 3 章","name_zh":"第 3 章飛行工作","name_en":"Chapter 3 flying jobs","region":"any","chapter":3,"cond":"有時限","reward":"每趟約 $10,000–$20,000","verified":"single","note":"只出自 TheGameHaus，沒寫任務名稱。","src":[{"n":"TheGameHaus","u":"https://thegamehaus.com/gta-6/gta-6-money-making-guide-the-best-ways-to-get-rich-fast/2026/11/18/"}]},
+    {"id":"m-ch4-bank-vaults","cat":"money","sub":"第 4 章","name_zh":"銀行金庫","name_en":"Bank vaults","region":"vice","place":"Vice City","chapter":4,"cond":"第 4 章尾聲的可選任務「That's Where The Money Is… (Wait at the Cafe)」是教學；之後跟蹤運鈔車到銀行，趁金庫門開著進去；Yasmani 賣運鈔車情報 $10,000（先完成兩次發薪日貸款店搶案）","reward":"最高 $205,000，約 5 分鐘；錢要手動撿；可交給 Yasmani 或放到自己的車庫","verified":"multi","note":"搶金庫會立刻 4 星通緝；PowerPyx 建議騎快的機車脫逃再換車。Insider Gaming 寫最高約 $200,000。破關後可以一直搶，PowerPyx 估每 5 分鐘 $100,000–$200,000。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-bank-heists-guide-vault-access-clean-getaways/"},{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"}]},
+    {"id":"m-post-money-cheat","cat":"money","sub":"破關後","name_zh":"金錢秘技","name_en":"Money cheat","region":"any","cond":"主線破關後才能用；在遊戲內手機輸入按鍵序列（Insider Gaming：按住 L1/LB）","reward":"每次 +$250,000","verified":"multi","note":"開啟秘技的那一輪遊戲不能存檔，獎盃／成就進度也會暫停。TheGameHaus 列出按鍵：上、右、下、左、上、左、下、右。","src":[{"n":"Insider Gaming","u":"https://insider-gaming.com/gta-6-money-making/"},{"n":"TheGameHaus","u":"https://thegamehaus.com/gta-6/gta-6-money-making-guide-the-best-ways-to-get-rich-fast/2026/11/18/"},{"n":"GTA BOOM","u":"https://www.gtaboom.com/how-to-make-money-fast-and-early-in-gta-6-725c"}]},
+    {"id":"m-fence-yasmani","cat":"money","sub":"解鎖","name_zh":"銷贓商 Yasmani","name_en":"Fence: Yasmani","region":"any","chapter":3,"cond":"Yasmani 從第 3 章起自動成為銷贓商；不同贓物要找不同的銷贓商（GTABase）","reward":"收購珠寶，價格高（PowerPyx）；第 4 章起也賣金庫運鈔車情報","verified":"multi","note":"Yasmani 第 3 章開放由 PowerPyx 與 Bloxodes 兩站記載。","src":[{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/robberies"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"GTABase","u":"https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"}]},
+    {"id":"m-unlock-key-cloner","cat":"money","sub":"解鎖","name_zh":"鑰匙複製器","name_en":"Key Cloner","region":"vice","place":"Vice City","chapter":3,"cond":"第 3 章 Randy 的任務「Clonin' Keys, Makin' GS（Steal the Zorrusso for Randy）」取得；到手機設定裡安裝","reward":"可以啟動無鑰匙的高級車（複製小遊戲），也開放 Randy 的願望清單","verified":"multi","note":"Zorrusso 裝有高級追蹤器，任務中別停車。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-money-guide-how-to-get-money-fast/"},{"n":"games.gg","u":"https://games.gg/grand-theft-auto-vi/guides/grand-theft-auto-6-how-to-get-the-key-cloner/"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"}]},
+    {"id":"m-unlock-ammunation","cat":"money","sub":"解鎖","name_zh":"Ammu-Nation 槍械店","name_en":"Ammu-Nation","region":"keys","place":"Mariana County > Key Lento（第一間）","chapter":1,"cond":"第 1 章任務 Gear Up（Pick Up Another Gun）第一次去，是 Key Lento 的 Chuck's Tackle and Shot；全地圖共 24 間","reward":"可以買武器、改裝零件、防彈衣、彈藥（Kingpin Bowling 要用的黏性炸彈也在這裡買）","verified":"multi","note":"全地圖 24 間的數字出自 PowerPyx。","src":[{"n":"Beebom","u":"https://beebom.com/gta-6-gear-up-mission/"},{"n":"Bloxodes","u":"https://bloxodes.com/articles/gta-6-gear-up-mission-walkthrough"},{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"},{"n":"GTABase","u":"https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"},{"n":"Bloxodes","u":"https://bloxodes.com/wiki/gta-6/robberies"}]},
+    {"id":"m-unlock-properties","cat":"money","sub":"解鎖","name_zh":"車庫與安全屋","name_en":"Garages & safehouses","region":"any","cond":"安全屋不能買，隨劇情解鎖；車庫可以用 BuckMe 的錢買（GameTrek：可買 8 間，另有 4 間劇情免費車庫）","reward":"安全屋可以存檔、換衣服；車庫可以停登記過的車","verified":"multi","note":"兩站都說遊戲上市時沒有可購買的事業／生意。第一個安全屋是 Jason 在 Key Lento 的住處（GameTrek）。","src":[{"n":"GTABase","u":"https://www.gtabase.com/articles/gta-6/how-to-make-money-in-gta-6-full-money-making-guide"},{"n":"GameTrek","u":"https://gmtreks.com/gta6/page/01M7SGAVG02PNJVMDEN3YS6AGD"}]},
+    {"id":"m-unlock-hunting","cat":"money","sub":"解鎖","name_zh":"狩獵","name_en":"Hunting","region":"any","chapter":2,"cond":"PowerPyx 攻略在第 2 章列出 Bret 的可選任務「Veteran Hunted（Meet Bret）」（限 Jason）；GTABase 只說狩獵是透過 Jason 認識的人引入","reward":"TheGameHaus：狩獵委託靠交貨拿錢，從幾百到幾千美元","verified":"single","note":"沒有來源明確說 Veteran Hunted 就是解鎖狩獵的任務；Bret 的線還有「Bret's Hunting Decks」獎盃。","src":[{"n":"PowerPyx","u":"https://www.powerpyx.com/gta-6-full-walkthrough-all-missions/"},{"n":"GTABase","u":"https://www.gtabase.com/side-missions/gta-6/hunting"},{"n":"TheGameHaus","u":"https://thegamehaus.com/gta-6/gta-6-money-making-guide-the-best-ways-to-get-rich-fast/2026/11/18/"}]}
+  ];
+  /*DATA-END*/
+
+  /* ---------------- state ---------------- */
+  const KEY = 'gta6-guide-v1';         // { done: {id: 1}, cnt: {id: n}, note: {id: text} }
+  const PKEY = 'gta6-guide-prefs-v1';  // { cat, region, ch, hide, tipDone }
+  const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const canStore = (() => { try { localStorage.setItem('__gta6_probe__', '1'); localStorage.removeItem('__gta6_probe__'); return true; } catch (e) { return false; } })();
+
+  const byId = {};
+  ITEMS.forEach(it => { byId[it.id] = it; });
+  const REG = Object.fromEntries(REGIONS.map(r => [r.key, r]));
+  const isCol = it => typeof it.count === 'number' && it.count > 0;
+
+  function clean(s) {
+    const o = { done: {}, cnt: {}, note: {} };
+    if (!s || typeof s !== 'object') return o;
+    Object.keys(s.done || {}).forEach(id => { if (byId[id] && !isCol(byId[id])) o.done[id] = 1; });
+    Object.keys(s.cnt || {}).forEach(id => { const it = byId[id]; const n = Math.round(+s.cnt[id]); if (it && isCol(it) && n > 0) o.cnt[id] = Math.min(n, it.count); });
+    Object.keys(s.note || {}).forEach(id => { if (byId[id] && typeof s.note[id] === 'string' && s.note[id].trim()) o.note[id] = s.note[id]; });
+    return o;
+  }
+  let st = clean(read(KEY));
+  const prefs = Object.assign({ cat: 'all', region: 'all', ch: 0, hide: false }, read(PKEY) || {});
+  if (prefs.cat !== 'all' && !CATS.some(c => c.id === prefs.cat)) prefs.cat = 'all';
+  if (prefs.region !== 'all' && !REG[prefs.region]) prefs.region = 'all';
+  if (!(prefs.ch >= 0 && prefs.ch <= CHAPTERS.length)) prefs.ch = 0;
+
+  let askedPersist = false;
+  function askPersist() {
+    if (askedPersist || !navigator.storage || !navigator.storage.persist) return;
+    askedPersist = true;
+    navigator.storage.persisted().then(p => p || navigator.storage.persist()).catch(() => {});
+  }
+  const save = () => { showSaved(write(KEY, st)); askPersist(); };
+  const savePrefs = () => write(PKEY, prefs);
+
+  const isDone = it => isCol(it) ? (st.cnt[it.id] || 0) >= it.count : !!st.done[it.id];
+
+  /* ---------------- helpers ---------------- */
+  const $ = id => document.getElementById(id);
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function icon(name) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true');
+    const u = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    u.setAttribute('href', '#i-' + name); s.append(u); return s;
+  }
+  const regionName = key => key && REG[key] ? REG[key].zh + ' ' + REG[key].en : '';
+  const hay = it => [it.name_zh, it.name_en, it.sub, it.place, it.cond, it.reward, it.note, regionName(it.region), st.note[it.id] || ''].join(' ').toLowerCase();
+
+  /* ---------------- chips / tools ---------------- */
+  const chips = $('chips');
+  function chip(id, label) {
+    const b = el('button', 'chip'); b.type = 'button'; b.dataset.cat = id;
+    b.append(el('span', null, label), el('span', 'c n'));
+    b.addEventListener('click', () => { prefs.cat = id; savePrefs(); render(); window.scrollTo({ top: $('list').offsetTop - 120, behavior: 'smooth' }); });
+    chips.append(b); return b;
+  }
+  chip('all', '全部');
+  CATS.forEach(c => chip(c.id, c.name));
+
+  const regionSel = $('region');
+  regionSel.append(new Option('全部地區', 'all'));
+  REGIONS.forEach(r => regionSel.append(new Option(r.zh + ' ' + r.en, r.key)));
+  regionSel.value = prefs.region;
+  regionSel.addEventListener('change', () => { prefs.region = regionSel.value; savePrefs(); render(); });
+
+  const chSel = $('chapter');
+  chSel.append(new Option('全部顯示（不分章節）', '0'));
+  CHAPTERS.forEach(c => chSel.append(new Option('第 ' + c.n + ' 章' + (c.name_zh ? '：' + c.name_zh : c.name_en ? '：' + c.name_en : ''), String(c.n))));
+  chSel.value = String(prefs.ch);
+  chSel.addEventListener('change', () => { prefs.ch = +chSel.value; savePrefs(); render(); });
+
+  const hideBox = $('hide');
+  hideBox.checked = !!prefs.hide;
+  hideBox.addEventListener('change', () => { prefs.hide = hideBox.checked; savePrefs(); render(); });
+
+  const q = $('q');
+  q.addEventListener('input', render);
+
+  const mapsEl = $('maps');
+  mapsEl.append(document.createTextNode('互動地圖：'));
+  MAPS.forEach(m => { const a = el('a', null, m.n); a.href = m.u; a.target = '_blank'; a.rel = 'noopener'; mapsEl.append(a); });
+
+  /* ---------------- item card ---------------- */
+  function card(it) {
+    const art = el('article', 'it'); art.dataset.id = it.id;
+    const col = isCol(it);
+    const ckCell = el('div');
+    if (!col) {
+      const lab = el('label', 'ck');
+      const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!st.done[it.id];
+      cb.setAttribute('aria-label', '完成：' + it.name_zh);
+      cb.addEventListener('change', () => { if (cb.checked) st.done[it.id] = 1; else delete st.done[it.id]; save(); paint(art, it); progress(); });
+      lab.append(cb); ckCell.append(lab);
+    }
+    art.append(ckCell);
+
+    const body = el('div', 'body');
+    const t = el('h4', 't');
+    t.append(el('span', 'zh', it.name_zh));
+    if (it.name_en && !it.name_zh.includes(it.name_en)) t.append(' ', el('span', 'en', it.name_en));
+    body.append(t);
+
+    const meta = el('p', 'meta');
+    meta.append(it.verified === 'multi' ? el('span', 'bd ok', '兩站一致') : el('span', 'bd warn', '待確認'));
+    if (it.chapter) meta.append(el('span', 'bd ch', '第 ' + it.chapter + ' 章'));
+    const later = el('span', 'bd later'); later.hidden = true; meta.append(later);
+    const wh = [regionName(it.region), it.place].filter(Boolean).join(' · ');
+    if (wh) meta.append(el('span', 'where', wh));
+    body.append(meta);
+
+    if (col) {
+      const box = el('div', 'cnt');
+      const minus = el('button', null, '−'); minus.type = 'button'; minus.setAttribute('aria-label', '少一個');
+      const inp = el('input'); inp.type = 'number'; inp.inputMode = 'numeric'; inp.min = 0; inp.max = it.count; inp.setAttribute('aria-label', it.name_zh + ' 已收集數量');
+      const plus = el('button', null, '+'); plus.type = 'button'; plus.setAttribute('aria-label', '多一個');
+      const of = el('span', 'of n', '/ ' + it.count);
+      const mini = el('span', 'mini'); mini.append(el('i'));
+      const set = n => { n = Math.max(0, Math.min(it.count, Math.round(n) || 0)); if (n) st.cnt[it.id] = n; else delete st.cnt[it.id]; save(); paint(art, it); inp.value = n; progress(); };
+      minus.addEventListener('click', () => set((st.cnt[it.id] || 0) - 1));
+      plus.addEventListener('click', () => set((st.cnt[it.id] || 0) + 1));
+      inp.addEventListener('change', () => set(+inp.value));
+      inp.addEventListener('blur', () => { inp.value = st.cnt[it.id] || 0; });
+      box.append(minus, inp, plus, of, mini);
+      body.append(box);
+    }
+
+    const row = (label, text, cls) => { if (!text) return; const p = el('p', 'row' + (cls ? ' ' + cls : '')); p.append(el('b', null, label), document.createTextNode(text)); body.append(p); };
+    row('怎麼拿', it.cond);
+    row(it.cat === 'gang' ? '戰利品' : '得到', it.reward);
+    row('注意', it.note, 'note');
+
+    if (it.sets && it.sets.length) {
+      const d = el('details', 'sets');
+      d.append(el('summary', null, it.sets.length + ' 套清單'));
+      const ul = el('ul');
+      it.sets.forEach(x => ul.append(el('li', null, (x.zh ? x.zh + ' ' : '') + x.en + '（' + x.count + ' 張）')));
+      d.append(ul); body.append(d);
+    }
+    if (it.src && it.src.length) {
+      const s = el('p', 'srcs'); s.append('來源：');
+      it.src.forEach(x => { const a = el('a', null, x.n); a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; s.append(a); });
+      body.append(s);
+    }
+
+    const det = el('details', 'mine');
+    const sum = el('summary'); const pv = el('span', 'pv');
+    sum.append(el('span', null, '我的備註'), pv);
+    const ta = el('textarea'); ta.placeholder = '例如：實際位置、什麼時候刷出來…'; ta.value = st.note[it.id] || '';
+    ta.setAttribute('aria-label', it.name_zh + ' 的備註');
+    let tm = 0;
+    ta.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { const v = ta.value; if (v.trim()) st.note[it.id] = v; else delete st.note[it.id]; save(); pv.textContent = v.trim() ? '：' + v.trim().split('\n')[0] : ''; }, 400); });
+    pv.textContent = ta.value.trim() ? '：' + ta.value.trim().split('\n')[0] : '';
+    det.append(sum, ta);
+    body.append(det);
+
+    art.append(body);
+    paint(art, it);
+    return art;
+  }
+
+  function paint(art, it) {
+    const done = isDone(it);
+    art.classList.toggle('is-done', done);
+    const lt = prefs.ch > 0 && it.chapter && it.chapter > prefs.ch;
+    art.classList.toggle('is-later', !!lt);
+    const later = art.querySelector('.bd.later');
+    later.hidden = !lt; later.textContent = lt ? '第 ' + it.chapter + ' 章後才有' : '';
+    const chb = art.querySelector('.bd.ch'); if (chb) chb.hidden = !!lt;
+    if (isCol(it)) {
+      const n = st.cnt[it.id] || 0;
+      const inp = art.querySelector('.cnt input'); if (document.activeElement !== inp) inp.value = n;
+      art.querySelector('.cnt .mini i').style.width = (100 * n / it.count) + '%';
+    }
+  }
+
+  /* ---------------- render ---------------- */
+  const list = $('list');
+  const cards = {};
+  ITEMS.forEach(it => { cards[it.id] = card(it); });
+
+  function matches(it, words) {
+    if (prefs.region !== 'all' && it.region !== prefs.region && it.region !== 'any') return false;
+    if (prefs.hide && isDone(it)) return false;
+    if (words.length) { const h = hay(it); if (!words.every(w => h.includes(w))) return false; }
+    return true;
+  }
+
+  function render() {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    list.replaceChildren();
+    let shown = 0;
+    CATS.forEach(c => {
+      if (prefs.cat !== 'all' && prefs.cat !== c.id) return;
+      const items = ITEMS.filter(it => it.cat === c.id && matches(it, words));
+      if (!items.length) return;
+      const sec = el('section', 'cat'); sec.id = 'cat-' + c.id;
+      const h = el('h2'); h.append(icon(c.icon), el('span', null, c.name));
+      const all = ITEMS.filter(it => it.cat === c.id);
+      h.append(el('span', 'c n', all.filter(isDone).length + ' / ' + all.length));
+      sec.append(h);
+      if (c.note) sec.append(el('p', 'cat-note', c.note));
+      if (c.id === 'money' && CHAPTERS.some(x => x.unlocks)) {
+        const d = el('details', 'chap');
+        d.append(el('summary', null, CHAPTERS.length + ' 章各解鎖什麼'));
+        const ol = el('ol');
+        CHAPTERS.forEach(x => { const li = el('li'); li.append(el('b', null, '第 ' + x.n + ' 章 ' + (x.name_zh || x.name_en)), el('span', null, x.unlocks || '')); ol.append(li); });
+        d.append(ol);
+        if (CHAP_SRC.length) { const sp = el('p', 'srcs'); sp.append('來源：'); CHAP_SRC.forEach(x => { const a = el('a', null, x.n); a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; sp.append(a); }); d.append(sp); }
+        sec.append(d);
+      }
+      const subs = [];
+      items.forEach(it => { if (!subs.includes(it.sub)) subs.push(it.sub); });
+      subs.forEach(s => {
+        const g = items.filter(it => it.sub === s);
+        const hs = el('h3', 'sub', s || '其他'); hs.append(el('span', 'c n', g.length + ' 項'));
+        sec.append(hs);
+        g.forEach(it => { paint(cards[it.id], it); sec.append(cards[it.id]); });
+      });
+      list.append(sec);
+      shown += items.length;
+    });
+    if (!shown) list.append(el('p', 'empty', '沒有符合條件的項目。'));
+    chips.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === prefs.cat)));
+    progress();
+  }
+
+  function progress() {
+    const tot = ITEMS.length, d = ITEMS.filter(isDone).length;
+    $('allNum').firstChild.nodeValue = d;
+    $('allNum').querySelector('small').textContent = ' / ' + tot;
+    $('allBar').style.transform = 'scaleX(' + (tot ? d / tot : 0) + ')';
+    $('allPct').textContent = (tot ? Math.round(100 * d / tot) : 0) + '%';
+    chips.querySelectorAll('.chip').forEach(b => {
+      const its = b.dataset.cat === 'all' ? ITEMS : ITEMS.filter(it => it.cat === b.dataset.cat);
+      b.querySelector('.c').textContent = its.filter(isDone).length + '/' + its.length;
+    });
+    list.querySelectorAll('section.cat > h2 .c').forEach(c => {
+      const id = c.closest('section').id.slice(4);
+      const all = ITEMS.filter(it => it.cat === id);
+      c.textContent = all.filter(isDone).length + ' / ' + all.length;
+    });
+  }
+
+  /* ---------------- export / import ---------------- */
+  const io = $('io'), ioText = $('ioText'), ioMsg = $('ioMsg'), ioApply = $('ioApply');
+  function openIO(mode) {
+    ioMsg.textContent = '';
+    if (mode === 'export') {
+      $('ioTitle').textContent = '匯出進度';
+      const nd = ITEMS.filter(isDone).length, nn = Object.keys(st.note).length;
+      $('ioHelp').textContent = '已完成 ' + nd + ' 項、備註 ' + nn + ' 則。把下面整串文字傳到另一台裝置，在那邊按「匯入進度」貼上。';
+      ioText.value = JSON.stringify({ app: 'gta6-guide', v: 1, done: Object.keys(st.done), cnt: st.cnt, note: st.note });
+      ioText.readOnly = true; ioApply.hidden = true;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ioText.value).then(() => { ioMsg.textContent = '已複製到剪貼簿'; }, () => {});
+    } else {
+      $('ioTitle').textContent = '匯入進度';
+      $('ioHelp').textContent = '貼上從另一台裝置「匯出進度」得到的文字。匯入會取代這台裝置目前的勾選、數量和備註。';
+      ioText.value = ''; ioText.readOnly = false; ioApply.hidden = false;
+    }
+    if (typeof io.showModal === 'function') io.showModal(); else io.setAttribute('open', '');
+    if (mode === 'export') ioText.select(); else ioText.focus();
+  }
+  const closeIO = () => { if (typeof io.close === 'function') io.close(); else io.removeAttribute('open'); };
+  $('exportBtn').addEventListener('click', () => openIO('export'));
+  $('importBtn').addEventListener('click', () => openIO('import'));
+  $('ioClose').addEventListener('click', closeIO);
+  ioApply.addEventListener('click', () => {
+    let data;
+    try { data = JSON.parse(ioText.value.trim()); } catch (e) { ioMsg.textContent = '看不懂這串文字，請確認整段都有貼上。'; return; }
+    if (!data || data.app !== 'gta6-guide') { ioMsg.textContent = '格式不對：這不是這一頁匯出的進度。'; return; }
+    const doneObj = {}; (Array.isArray(data.done) ? data.done : []).forEach(id => { doneObj[id] = 1; });
+    const next = clean({ done: doneObj, cnt: data.cnt, note: data.note });
+    if (!confirm('匯入 ' + Object.keys(next.done).length + ' 個勾選、' + Object.keys(next.cnt).length + ' 類收集數量、' + Object.keys(next.note).length + ' 則備註，取代目前的進度？')) return;
+    st = next; save(); rebuild(); closeIO();
+  });
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('把所有勾選、數量和備註全部清掉？（建議先「匯出進度」備份）')) return;
+    st = { done: {}, cnt: {}, note: {} }; save(); rebuild();
+  });
+  function rebuild() { ITEMS.forEach(it => { cards[it.id] = card(it); }); render(); }
+
+  /* ---------------- footer ---------------- */
+  $('asof').textContent = ASOF;
+  const srcList = $('sources');
+  const seen = new Map();
+  ITEMS.forEach(it => (it.src || []).forEach(s => { const n = s.n; seen.set(n, (seen.get(n) || 0) + 1); }));
+  [...seen.entries()].sort((a, b) => b[1] - a[1]).forEach(([n, k]) => { srcList.append(el('li', null, n + '（' + k + ' 筆）')); });
+
+  /* ---------------- storage line ---------------- */
+  const storeEl = $('store');
+  function setStore(kind, text) { storeEl.className = 'store ' + kind; storeEl.textContent = text; }
+  function showSaved(ok) {
+    if (!ok) { setStore('warn', '這次沒存成功：瀏覽器目前不讓網頁存資料（無痕模式或空間不足？），重新整理後會不見。'); return; }
+    const t = new Date();
+    setStore('ok', String(t.getHours()).padStart(2, '0') + ':' + String(t.getMinutes()).padStart(2, '0') + ' 已自動存到這台裝置');
+  }
+  const loaded = Object.keys(st.done).length + Object.keys(st.cnt).length + Object.keys(st.note).length;
+  if (!canStore) setStore('warn', '這個畫面存不了進度（App 內預覽、無痕模式都會這樣），關掉就不見。請用 Safari 或 Chrome 打開 tungyulu.github.io/test/gta6.html。');
+  else if (loaded) setStore('ok', '已載入上次的進度；勾選、數量和備註會自動存在這台裝置。');
+  else setStore('ok', '勾選、數量和備註會自動存在這台裝置，下次打開還在。');
+
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  const tip = $('homeTip');
+  tip.hidden = !(canStore && isIOS && !standalone && !prefs.tipDone);
+  $('tipClose').addEventListener('click', () => { prefs.tipDone = true; savePrefs(); tip.hidden = true; });
+
+  render();
+})();
+</script>
+</body>
+</html>

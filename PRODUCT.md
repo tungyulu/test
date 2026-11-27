@@ -8,11 +8,11 @@
 
 **Users.** The owner (Traditional Chinese, Taiwan), on phone and desktop about equally, opening the hub to jump into one of their tools. The hub link is also shared with friends, who should understand what each tool is from its entry alone.
 
-**Purpose.** The front door to sixteen single-file tools. Success: the owner finds and opens any tool in a couple of seconds, and a friend can tell what each one does and pick one that interests them.
+**Purpose.** The front door to seventeen single-file tools. Success: the owner finds and opens any tool in a couple of seconds, and a friend can tell what each one does and pick one that interests them.
 
 **Content (confirmed grouping, in this order).**
 - 旅行: 關東秋季紅葉巡航 (`trip.html`), 東京近郊即時影像 (`livecam.html`)
-- 遊戲: 快艇骰子 (`yacht.html`), 21點實戰牌桌 (`blackjack-game.html`), 21點機率決策挑戰 (`blackjack.html`), 羊蹄山戰鬼 收集清單 (`yotei.html`), 塔麻可吉樂園攻略 (`tamagotchi.html`), 電子雞飼養箱 (`pet-tank.html`)
+- 遊戲: 快艇骰子 (`yacht.html`), 21點實戰牌桌 (`blackjack-game.html`), 21點機率決策挑戰 (`blackjack.html`), 羊蹄山戰鬼 收集清單 (`yotei.html`), 塔麻可吉樂園攻略 (`tamagotchi.html`), 電子雞飼養箱 (`pet-tank.html`), GTA VI 攻略清單 (`gta6.html`)
 - 運動: NBA 拍賣選秀板 (`nba-auction.html`), 高爾夫球軌跡追蹤 (`golf.html`), 運彩投注紀錄 (`betting.html`)
 - 理財與筆記: 投資作戰表 (`invest.html`), 國會交易日報 (`congress-trades.html`), Dyson 選購比對 (`dyson.html`), Usage Dashboard (`usage.html`)
 
@@ -125,6 +125,26 @@
 - Progress is saved in this browser only (localStorage `pet-tank-v1`); a blocked store is reported; 全部重來 is two-step.
 
 **Evidence on hand.** The Paradise mechanics in `tamagotchi.html` (compiled from two Traditional Chinese guides). Everything else (names, art, foods) is the page's own invention and is labelled as original.
+
+## GTA VI guide · GTA VI 攻略清單 (`gta6.html`)
+
+**Users.** The owner, playing Grand Theft Auto VI (released 2026-11-19, PS5 / Xbox Series; no PC version, GTA Online not live) on a TV, with the page open on a phone beside them as a second screen. Linked from the hub's 遊戲 lot.
+
+**Purpose (owner's decisions, 2026-11-27).** One page to look up where the rare vehicles are, what each gang operation holds worth taking, plus collectibles, weapons, money making and mission unlocks, and to tick off progress while playing. Spoilers are shown, not hidden.
+
+**Content rules.**
+- Five categories: 稀有車, 幫派據點, 收集品, 武器, 賺錢與任務.
+- Accuracy over volume: an item is 「兩站一致」 only when two independent guide sites agree on its key fact (location, price, unlock); otherwise 「待確認」, with the conflict written out. Every item links its sources. Nothing is filled from memory; unknown fields stay empty.
+- Names in Chinese with the English original beside them. No official in-game Traditional Chinese place names could be found, so region names are Taiwanese-media renderings (雷歐奈達州, 罪惡市 …), labelled as unofficial.
+- Locations as region + county > place in English, plus links to external interactive maps (op.gg zh-tw, GTABase). The game's map is not copied.
+- Collectibles are one row per type with a count (− / + counter), not one row per item (about 3,000).
+- Each item carries its unlock chapter when a source states it; 「我目前在」 marks later-chapter items without hiding them.
+- MeowDB is not used as a source (its terms require permission and a credit link).
+- Updated only when the owner asks (「更新 GTA 攻略」): re-check the sources and add what they have added since.
+
+**State.** Ticks, collectible counts and personal notes per item live on the device (localStorage), with export / import like `yotei.html`.
+
+**Constraints.** Public repo: no copied game art, logos or map images. A practical list page at `yotei.html`'s level, phone first, system fonts, no external requests apart from the outbound links.
 
 ## Dog-sitting handbook · 欸哩照顧手冊 (`eri.html`)
 
