@@ -13,7 +13,7 @@
 **Content (confirmed grouping, in this order).**
 - 旅行: 關東秋季紅葉巡航 (`trip.html`), 東京近郊即時影像 (`livecam.html`)
 - 遊戲: 快艇骰子 (`yacht.html`), 21點實戰牌桌 (`blackjack-game.html`), 21點機率決策挑戰 (`blackjack.html`), 羊蹄山戰鬼 收集清單 (`yotei.html`), 塔麻可吉樂園攻略 (`tamagotchi.html`), 電子雞飼養箱 (`pet-tank.html`), GTA VI 攻略清單 (`gta6.html`)
-- 運動: NBA 拍賣選秀板 (`nba-auction.html`), 高爾夫球軌跡追蹤 (`golf.html`), 運彩投注紀錄 (`betting.html`)
+- 運動: NBA 拍賣選秀板 (`nba-auction.html`), 高爾夫球軌跡追蹤 (`golf.html`), 運彩投注紀錄 (`betting.html`), 台灣百岳攀登清單 (`baiyue.html`)
 - 理財與筆記: 投資作戰表 (`invest.html`), 國會交易日報 (`congress-trades.html`), Dyson 選購比對 (`dyson.html`), Usage Dashboard (`usage.html`)
 
 **Constraints.** Static single HTML file at the Pages root, no build step. The name 「我的小工具」 is kept. The hub never restyles the tools themselves; each keeps its own look. Every tool must stay reachable; adding a tool later must be a small, obvious edit. No tracking, accounts or invented usage numbers: the hub does not know how often a tool is used.
@@ -145,6 +145,27 @@
 **State.** Ticks, collectible counts and personal notes per item live on the device (localStorage), with export / import like `yotei.html`.
 
 **Constraints.** Public repo: no copied game art, logos or map images. A practical list page at `yotei.html`'s level, phone first, system fonts, no external requests apart from the outbound links.
+
+## Taiwan 100 Peaks checklist · 台灣百岳攀登清單 (`baiyue.html`)
+
+**Users.** The owner, a hiker starting the 百岳 from zero (2026-12-07), mostly on a phone. Linked from the hub's 運動 lot.
+
+**Purpose (owner's decisions, 2026-12-07).** Tick off the 100 peaks and see progress, overall and per classification. Each peak keeps a summit date (defaults to today, editable) and one line of notes. A route segment (e.g. 南一段) can be ticked in one go with one date, ticking only the peaks not yet done, with undo. Filters help pick what is next, but the page does not plan trips.
+
+**Content rules.**
+- The list is the 百岳俱樂部's 100 peaks. Heights are the latest survey (國土測繪中心 2017–2022, via zh.wikipedia 「台灣百岳」); the 1956 height is shown in the detail. Rank follows that table (上河文化 2021). There is no official numbering, so the peak name is the id; **never rename an id** (progress is keyed by it).
+- Classifications: 山脈 + 山塊; 名峰 (五嶽、三尖、一奇、十峻、十崇、八秀 — mainstream membership counts towards progress, older variants such as the 大霸尖山 五嶽 and the 詩崙山 武陵四秀 are written in a note); 國家公園; 國家公園步道分級 0–6; 路線段, where a peak may belong to several segments.
+- Two-source rule: a route-segment membership or a coordinate counts as confirmed only when two independent sources agree; otherwise it is marked 待確認 with its one source. The per-peak grade comes from zh.wikipedia only and is labelled so. Nothing is filled from memory.
+- Each peak links to 健行筆記 (search), Wikipedia, 台灣登山申請一站式服務網 (home page only) and Google Maps (its coordinates).
+- Obscure groupings (九嶂、九峨、十潤 …) are left out: single source, and mostly mixed with non-百岳 peaks.
+
+**State.** Ticks, dates and notes live on the device (localStorage), with export / import like `yotei.html`. Unticking asks first, because the date goes with it.
+
+**Map.** An inline SVG sketch of Taiwan with one dot per peak (done ones lit), plus an opt-in OpenTopoMap terrain map (Leaflet) that loads only when asked.
+
+**Constraints.** Offline use is not required (owner, 2026-12-07): Google Fonts and CDN scripts are allowed. Public repo: no copied map images or guide text.
+
+**Brand commitment (2026-12-07).** The owner chose a clean sports app — the craft level of Strava or Peakery without their branding: white surfaces, a large progress ring, badges for the 名峰 groups (lit only when complete, otherwise n/total), bars for the other classifications. No metaphor costume. The first screen is the progress overview; the list follows below it.
 
 ## Dog-sitting handbook · 欸哩照顧手冊 (`eri.html`)
 

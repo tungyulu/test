@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>台灣百岳攀登清單</title>
+<meta name="description" content="台灣百岳 100 座的攀登清單：打勾記錄登頂日期，依山脈、名峰、國家公園、難度與路線段看進度，附示意圖與地形圖。">
+<meta name="theme-color" content="#f3f5f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1311" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  try { var t = localStorage.getItem('baiyue-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+:root {
+  --bg: #f3f5f4;
+  --panel: #ffffff;
+  --panel-2: #f6f8f7;
+  --ink: #111a16;
+  --ink-2: #4a5550;
+  --line: #e2e7e4;
+  --line-2: #cfd6d2;
+  --acc: #0b7550;
+  --acc-ink: #ffffff;
+  --acc-soft: #e2f2ea;
+  --acc-text: #085c3f;
+  --todo-dot: #8b9690;
+  --warn: #8a5300;
+  --warn-soft: #fbf0dc;
+  --danger: #b42318;
+  --shadow: 0 1px 2px rgba(16, 24, 20, .06), 0 1px 1px rgba(16, 24, 20, .04);
+  --land: #e8ede9;
+  --land-edge: #c3ccc6;
+  --sea: #f8faf9;
+  --radius: 16px;
+  --num: 'Barlow Semi Condensed', 'Noto Sans TC', system-ui, sans-serif;
+  --txt: 'Noto Sans TC', system-ui, -apple-system, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1311;
+    --panel: #161c19;
+    --panel-2: #1c2420;
+    --ink: #e7eeea;
+    --ink-2: #a3b0a9;
+    --line: #26302b;
+    --line-2: #34403a;
+    --acc: #3ccf8e;
+    --acc-ink: #04251a;
+    --acc-soft: #133528;
+    --acc-text: #6fe0ad;
+    --todo-dot: #6c7a73;
+    --warn: #f1b75c;
+    --warn-soft: #3a2c12;
+    --danger: #ff8a7e;
+    --shadow: none;
+    --land: #1f2824;
+    --land-edge: #36443d;
+    --sea: #121815;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1311;
+  --panel: #161c19;
+  --panel-2: #1c2420;
+  --ink: #e7eeea;
+  --ink-2: #a3b0a9;
+  --line: #26302b;
+  --line-2: #34403a;
+  --acc: #3ccf8e;
+  --acc-ink: #04251a;
+  --acc-soft: #133528;
+  --acc-text: #6fe0ad;
+  --todo-dot: #6c7a73;
+  --warn: #f1b75c;
+  --warn-soft: #3a2c12;
+  --danger: #ff8a7e;
+  --shadow: none;
+  --land: #1f2824;
+  --land-edge: #36443d;
+  --sea: #121815;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.55 var(--txt);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: var(--acc-text); }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.n { font-family: var(--num); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.seg { display: inline-block; }
+
+/* ---------- app bar ---------- */
+.appbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.appbar-in {
+  max-width: 1120px; margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  padding: 8px 16px;
+}
+.back, .iconbtn {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 44px; min-width: 44px; padding: 0 10px;
+  border: 0; border-radius: 12px; background: transparent;
+  color: var(--ink-2); text-decoration: none; font-size: 14px;
+}
+.back:hover, .iconbtn:hover { background: var(--panel-2); color: var(--ink); }
+.back svg, .iconbtn svg { width: 20px; height: 20px; }
+.apptitle { margin: 0; font-size: 17px; font-weight: 700; text-align: center; letter-spacing: .02em; }
+.views {
+  max-width: 1120px; margin: 0 auto; padding: 0 16px 10px;
+  display: flex; justify-content: center;
+}
+.views-in {
+  display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px;
+  padding: 4px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+  width: min(100%, 360px);
+}
+.views button {
+  min-height: 44px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--ink-2); font-weight: 500;
+}
+.views button[aria-selected="true"] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow); font-weight: 700; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 16px 16px 96px; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px;
+}
+.panel + .panel { margin-top: 14px; }
+.ph { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.ph h2 { margin: 0; font-size: 17px; font-weight: 700; }
+.ph .sub { color: var(--ink-2); font-size: 13px; }
+.note { color: var(--ink-2); font-size: 13px; margin: 8px 0 0; }
+
+/* ---------- overview ---------- */
+.ov { display: grid; gap: 14px; }
+@media (min-width: 900px) {
+  .ov { grid-template-columns: 1.05fr 1fr; align-items: start; }
+  .ov .hero { grid-row: span 2; }
+}
+.ov .panel + .panel { margin-top: 0; }
+.hero-top { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: center; }
+.ring { position: relative; width: 148px; height: 148px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .track { stroke: var(--line); }
+.ring .bar { stroke: var(--acc); stroke-linecap: round; transition: stroke-dashoffset .5s cubic-bezier(.2, .7, .2, 1); }
+.ring-txt { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ring-txt b { font: 700 52px/1 var(--num); font-variant-numeric: tabular-nums; }
+.ring-txt span { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin: 0; }
+.kpis div { min-width: 0; }
+.kpis dt { color: var(--ink-2); font-size: 12.5px; }
+.kpis dd { margin: 0; font: 600 22px/1.2 var(--num); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kpis dd small { font: 500 13px var(--txt); color: var(--ink-2); margin-left: 3px; }
+.ranges { margin-top: 20px; display: grid; gap: 12px; }
+@media (max-width: 420px) {
+  .hero-top { grid-template-columns: 1fr; justify-items: center; }
+  .kpis { width: 100%; }
+}
+
+.bar-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: baseline; }
+.bar-row .lb { font-size: 14px; font-weight: 500; min-width: 0; }
+.bar-row .lb small { color: var(--ink-2); font-weight: 400; margin-left: 4px; font-size: 12.5px; }
+.bar-row .ct { font: 600 15px var(--num); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.bar-row .ct b { color: var(--ink); font-weight: 700; }
+.meter { grid-column: 1 / -1; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--acc); transition: width .5s cubic-bezier(.2, .7, .2, 1); }
+.bar-row.full .meter i { background: var(--acc); }
+.bar-row.full .ct b { color: var(--acc-text); }
+button.bar-row { width: 100%; border: 0; background: transparent; padding: 6px 0; text-align: left; border-radius: 10px; }
+button.bar-row:hover .lb { color: var(--acc-text); }
+
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.badge {
+  display: grid; justify-items: center; gap: 6px; padding: 12px 4px 10px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--panel);
+  text-align: center; min-height: 44px;
+}
+.badge:hover { border-color: var(--line-2); background: var(--panel-2); }
+.medal { width: 52px; height: 52px; }
+.medal .rim { fill: var(--panel-2); stroke: var(--line-2); stroke-width: 2; }
+.medal .mt { fill: var(--line-2); }
+.medal .arc { fill: none; stroke: var(--acc); stroke-width: 3; stroke-linecap: round; }
+.badge.lit .medal .rim { fill: var(--acc); stroke: var(--acc); }
+.badge.lit .medal .mt { fill: var(--acc-ink); }
+.badge .bn { font-weight: 700; font-size: 14.5px; }
+.badge .bc { font: 600 14px var(--num); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.badge.lit .bc { color: var(--acc-text); }
+
+.cats { display: grid; gap: 18px; }
+@media (min-width: 900px) { .cats { grid-template-columns: 1fr 1fr; } .cats .segs-box { grid-column: 1 / -1; } }
+.cats h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink-2); font-weight: 500; }
+.stack { display: grid; gap: 4px; }
+.segs { display: grid; gap: 2px; }
+@media (min-width: 900px) { .segs { grid-template-columns: 1fr 1fr; column-gap: 28px; } }
+.seg-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 4px 0; }
+.seg-row .bar-row { padding: 4px 0; }
+.seg-tick {
+  min-height: 44px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font-size: 13.5px; font-weight: 500; white-space: nowrap;
+}
+.seg-tick:hover:not(:disabled) { border-color: var(--acc); color: var(--acc-text); }
+.seg-tick:disabled { color: var(--ink-2); border-style: dashed; cursor: default; }
+.more {
+  margin-top: 8px; min-height: 44px; width: 100%; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); font-weight: 500;
+}
+.recent { list-style: none; margin: 0; padding: 0; display: grid; }
+.recent li + li { border-top: 1px solid var(--line); }
+.recent button {
+  width: 100%; min-height: 48px; border: 0; background: transparent; padding: 8px 0;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; text-align: left;
+}
+.recent .rn { font-weight: 500; }
+.recent .rd { font: 500 14px var(--num); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.empty { color: var(--ink-2); font-size: 14px; margin: 0; }
+
+/* ---------- list ---------- */
+.list-panel { margin-top: 14px; padding: 0; overflow: clip; }
+.tools {
+  position: sticky; top: var(--bar-h, 112px); z-index: 10;
+  background: var(--panel); border-bottom: 1px solid var(--line);
+  padding: 12px 16px; display: grid; gap: 10px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.search {
+  flex: 1 1 180px; min-height: 44px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid var(--line-2); background: var(--panel-2);
+}
+.search::placeholder { color: var(--ink-2); }
+.pills { display: inline-grid; grid-auto-flow: column; gap: 2px; padding: 2px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+.pills button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font-size: 14px; }
+.pills button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 700; box-shadow: var(--shadow); }
+.grp { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-size: 13.5px; }
+.grp select { min-height: 44px; padding: 0 30px 0 10px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--ink); }
+.chip-on {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 6px 0 12px;
+  border-radius: 99px; background: var(--acc-soft); color: var(--acc-text); border: 0; font-weight: 500; font-size: 14px;
+}
+.chip-on svg { width: 18px; height: 18px; }
+.count-line { color: var(--ink-2); font-size: 13px; }
+
+.groups { padding: 0 0 6px; }
+.g-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  padding: 14px 16px 6px; font-size: 13.5px; color: var(--ink-2); font-weight: 500;
+}
+.g-head b { color: var(--ink); font-size: 15px; font-weight: 700; }
+.g-head .n { font-weight: 600; }
+.rows { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; border-top: 1px solid var(--line); }
+.row-main {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 2px 10px; align-items: center;
+  min-height: 60px; padding: 8px 0 8px 16px; border: 0; background: transparent; text-align: left; width: 100%;
+}
+.row-main:hover { background: var(--panel-2); }
+.rk { grid-row: span 2; font: 600 15px var(--num); color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.nm { font-weight: 700; font-size: 16px; min-width: 0; }
+.nm small { font-weight: 400; color: var(--ink-2); font-size: 12.5px; margin-left: 4px; }
+.ht { font: 600 17px var(--num); font-variant-numeric: tabular-nums; text-align: right; }
+.ht small { font: 500 12px var(--txt); color: var(--ink-2); margin-left: 1px; }
+.meta { grid-column: 2 / -1; color: var(--ink-2); font-size: 13px; min-width: 0; }
+.meta .dt { color: var(--acc-text); font-weight: 500; }
+.chk {
+  width: 56px; height: 60px; border: 0; background: transparent; display: grid; place-items: center;
+}
+.chk span {
+  width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line-2);
+  display: grid; place-items: center; transition: background .15s, border-color .15s;
+}
+.chk svg { width: 18px; height: 18px; stroke: transparent; }
+.chk:hover span { border-color: var(--acc); }
+.chk[aria-pressed="true"] span { background: var(--acc); border-color: var(--acc); }
+.chk[aria-pressed="true"] svg { stroke: var(--acc-ink); }
+.row.is-done .nm { color: var(--ink); }
+.nohit { padding: 28px 16px; color: var(--ink-2); text-align: center; }
+
+/* ---------- map ---------- */
+.map-wrap { display: grid; gap: 14px; }
+@media (min-width: 900px) { .map-wrap { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } }
+.sketch { position: relative; }
+.sketch svg { display: block; width: 100%; height: auto; max-height: 78vh; touch-action: manipulation; }
+.sketch .sea { fill: var(--sea); }
+.sketch .land { fill: var(--land); stroke: var(--land-edge); stroke-width: .6; }
+.pt { fill: var(--panel); stroke: var(--todo-dot); stroke-width: .7; }
+.pt.done { fill: var(--acc); stroke: var(--panel); stroke-width: .5; }
+.pt.dim { opacity: .25; }
+.pt.sel { stroke: var(--ink); stroke-width: 1.2; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 5px; }
+.legend .l-done { background: var(--acc); }
+.legend .l-todo { background: var(--panel); border: 1.5px solid var(--todo-dot); }
+.map-side .bar-row { padding: 2px 0; }
+.topo-box { min-height: 0; }
+#topo { height: 70vh; min-height: 360px; border-radius: 12px; border: 1px solid var(--line); margin-top: 12px; }
+#topo[hidden] { display: none; }
+.btn {
+  min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2);
+  background: var(--panel); color: var(--ink); font-weight: 500;
+}
+.btn:hover { border-color: var(--acc); }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.05); }
+.btn.danger { color: var(--danger); }
+.btn.danger:hover { border-color: var(--danger); }
+.btn:disabled { opacity: .55; cursor: default; }
+.leaflet-container { font: 13px var(--txt); }
+.pop b { font-size: 15px; }
+.pop .btn { min-height: 36px; margin-top: 6px; }
+
+/* ---------- data / sources ---------- */
+.data-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.store { font-size: 13px; color: var(--ink-2); margin: 10px 0 0; }
+.store.bad { color: var(--danger); font-weight: 500; }
+.src { font-size: 13px; color: var(--ink-2); }
+.src ul { margin: 6px 0 0; padding-left: 18px; }
+.src li { margin: 2px 0; }
+
+/* ---------- dialogs ---------- */
+dialog {
+  border: 0; padding: 0; color: var(--ink); background: var(--panel);
+  width: min(560px, 100vw); max-height: min(88vh, 900px);
+  border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, .28);
+}
+dialog::backdrop { background: rgba(8, 14, 11, .45); }
+@media (max-width: 600px) {
+  dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 20px 20px 0 0; max-height: 92vh; }
+}
+.dlg { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: inherit; }
+.dlg-h { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; padding: 18px 18px 8px; }
+.dlg-h h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+.dlg-h p { margin: 2px 0 0; color: var(--ink-2); font-size: 13.5px; }
+.dlg-b { overflow: auto; padding: 4px 18px 12px; overscroll-behavior: contain; }
+.dlg-f { display: flex; gap: 8px; justify-content: flex-end; padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); flex-wrap: wrap; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 6px 0 14px; }
+.stat { background: var(--panel-2); border-radius: 12px; padding: 10px 12px; }
+.stat dt { font-size: 12px; color: var(--ink-2); }
+.stat dd { margin: 0; font: 700 22px/1.2 var(--num); font-variant-numeric: tabular-nums; }
+.stat dd small { font: 500 12px var(--txt); color: var(--ink-2); margin-left: 2px; }
+.kv { margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 8px 12px; font-size: 14.5px; }
+.kv dt { color: var(--ink-2); }
+.kv dd { margin: 0; min-width: 0; }
+.kv .gdef { display: block; color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 99px;
+  background: var(--panel-2); border: 1px solid var(--line); font-size: 13.5px; color: var(--ink);
+}
+button.tag:hover { border-color: var(--acc); color: var(--acc-text); }
+.tag.title { background: var(--acc-soft); border-color: transparent; color: var(--acc-text); font-weight: 500; }
+.tag.unsure { border-style: dashed; border-color: var(--warn); }
+.tag .q { color: var(--warn); font-size: 12px; margin-left: 4px; }
+.rec { margin: 16px 0 6px; padding: 14px; border-radius: 14px; background: var(--panel-2); display: grid; gap: 10px; }
+.rec-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rec-top b { font-size: 15px; }
+.toggle {
+  min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel);
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700;
+}
+.toggle[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: var(--acc-ink); }
+.toggle svg { width: 18px; height: 18px; }
+.field { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.field input, .field textarea {
+  min-height: 44px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: var(--panel); color: var(--ink); font-size: 15px;
+}
+.field textarea { min-height: 120px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+.links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 4px; }
+.links a {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 0 12px;
+  border-radius: 12px; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500;
+}
+.links a:hover { border-color: var(--acc); color: var(--acc-text); }
+.links svg { width: 16px; height: 16px; flex: none; color: var(--ink-2); }
+.pick { list-style: none; margin: 8px 0 0; padding: 0; }
+.pick li { border-top: 1px solid var(--line); }
+.pick label { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 48px; padding: 4px 0; }
+.pick input { width: 20px; height: 20px; accent-color: var(--acc); }
+.pick .why { font-size: 12.5px; color: var(--ink-2); }
+.pick .why.q { color: var(--warn); }
+.warnline { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--warn-soft); color: var(--ink); font-size: 13.5px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 60;
+  transform: translate(-50%, calc(100% + 24px + env(safe-area-inset-bottom))); visibility: hidden;
+  transition: transform .22s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .22s;
+  display: flex; align-items: center; gap: 6px; max-width: calc(100vw - 32px);
+  padding: 6px 6px 6px 16px; border-radius: 14px; background: var(--ink); color: var(--bg); box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  font-size: 14.5px;
+}
+.toast.on { transform: translate(-50%, 0); visibility: visible; transition: transform .22s cubic-bezier(.2, .7, .2, 1); }
+.toast button { min-height: 40px; padding: 0 12px; white-space: nowrap; flex: none; border: 0; border-radius: 10px; background: transparent; color: var(--bg); font-weight: 700; }
+.toast button:hover { background: color-mix(in srgb, var(--bg) 16%, transparent); }
+
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+@media print {
+  .appbar, .views, .tools, .chk, .seg-tick, .more, #mapView, .data-box { display: none !important; }
+  body { background: #fff; }
+  .panel { box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mt" viewBox="0 0 52 52"><path d="M10 37l11-16 6 8 4-5 11 13z"/></symbol>
+</svg>
+
+<header class="appbar" id="appbar">
+  <div class="appbar-in">
+    <a class="back" href="index.html"><svg aria-hidden="true"><use href="#i-back"/></svg>小工具</a>
+    <h1 class="apptitle">台灣百岳</h1>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="主題：跟隨系統"><svg aria-hidden="true"><use href="#i-auto"/></svg></button>
+  </div>
+  <div class="views" role="tablist" aria-label="檢視">
+    <div class="views-in">
+      <button type="button" role="tab" id="tabList" aria-controls="listView" aria-selected="true">清單</button>
+      <button type="button" role="tab" id="tabMap" aria-controls="mapView" aria-selected="false">地圖</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="listView" role="tabpanel" aria-labelledby="tabList">
+    <div class="ov">
+      <section class="panel hero" aria-labelledby="h-hero">
+        <h2 class="sr" id="h-hero">總進度</h2>
+        <div class="hero-top">
+          <div class="ring" role="img" id="ring" aria-label="已登 0 座，共 100 座">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="11"/><circle class="bar" id="ringBar" cx="60" cy="60" r="52" fill="none" stroke-width="11" stroke-dasharray="326.73" stroke-dashoffset="326.73"/></svg>
+            <div class="ring-txt" aria-hidden="true"><b id="ringNum">0</b><span>／100 座</span></div>
+          </div>
+          <dl class="kpis">
+            <div><dt>還差</dt><dd><span class="n" id="kLeft">100</span><small>座</small></dd></div>
+            <div><dt id="kYearLabel">今年</dt><dd><span class="n" id="kYear">0</span><small>座</small></dd></div>
+            <div><dt>登過最高</dt><dd id="kTop">—</dd></div>
+            <div><dt>最近一次</dt><dd id="kLast">—</dd></div>
+          </dl>
+        </div>
+        <div class="ranges" id="ranges"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="h-badges">
+        <div class="ph"><h2 id="h-badges">名峰</h2><span class="sub">全部登頂才點亮</span></div>
+        <div class="badges" id="badges"></div>
+        <p class="note" id="badgeNote"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-recent">
+        <div class="ph"><h2 id="h-recent">最近完登</h2></div>
+        <ul class="recent" id="recent"></ul>
+      </section>
+    </div>
+
+    <section class="panel" style="margin-top:14px" aria-labelledby="h-cats">
+      <div class="ph"><h2 id="h-cats">分類進度</h2><span class="sub">點一列只看那一類</span></div>
+      <div class="cats">
+        <div><h3>國家公園</h3><div class="stack" id="parks"></div></div>
+        <div><h3>難度（國家公園步道分級）</h3><div class="stack" id="grades"></div></div>
+        <div class="segs-box">
+          <h3>路線段</h3>
+          <div class="segs" id="segs"></div>
+          <button class="more" type="button" id="segMore" aria-expanded="false">顯示全部路線段</button>
+          <p class="note">一座山可能屬於好幾段。「整段勾」會把這段還沒勾的山一次勾起來，填同一天。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel list-panel" id="list" aria-labelledby="h-list">
+      <div class="tools">
+        <div class="tools-row">
+          <h2 class="sr" id="h-list">百岳清單</h2>
+          <label class="sr" for="q">搜尋山名</label>
+          <input class="search" id="q" type="search" placeholder="搜尋山名、別名、縣市" autocomplete="off">
+          <div class="pills" role="group" aria-label="狀態">
+            <button type="button" data-st="all" aria-pressed="true">全部</button>
+            <button type="button" data-st="todo" aria-pressed="false">未登</button>
+            <button type="button" data-st="done" aria-pressed="false">已登</button>
+          </div>
+        </div>
+        <div class="tools-row">
+          <label class="grp">分組
+            <select id="group">
+              <option value="rank">依名次</option>
+              <option value="range">依山脈</option>
+              <option value="title">依名峰</option>
+              <option value="park">依國家公園</option>
+              <option value="grade">依難度</option>
+              <option value="seg">依路線段</option>
+            </select>
+          </label>
+          <span id="onlyChip"></span>
+          <span class="count-line" id="countLine" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="groups" id="groups"></div>
+    </section>
+
+    <section class="panel data-box" aria-labelledby="h-data">
+      <div class="ph"><h2 id="h-data">進度資料</h2></div>
+      <div class="data-row">
+        <button class="btn" type="button" id="expBtn">匯出進度</button>
+        <button class="btn" type="button" id="impBtn">匯入進度</button>
+      </div>
+      <p class="store" id="store"></p>
+    </section>
+
+    <section class="panel src" aria-labelledby="h-src">
+      <div class="ph"><h2 id="h-src">資料來源</h2><span class="sub" id="asof"></span></div>
+      <div id="srcBody"></div>
+    </section>
+  </div>
+
+  <div id="mapView" role="tabpanel" aria-labelledby="tabMap" hidden>
+    <div class="map-wrap">
+      <section class="panel" aria-labelledby="h-sketch">
+        <div class="ph"><h2 id="h-sketch">示意圖</h2><span class="sub">點山頭附近就會開那座山</span></div>
+        <div class="sketch" id="sketch"></div>
+        <div class="legend"><span><i class="l-done"></i>已登</span><span><i class="l-todo"></i>未登</span><span id="mapMissing"></span></div>
+      </section>
+      <div class="map-side">
+        <section class="panel" aria-labelledby="h-mapr">
+          <div class="ph"><h2 id="h-mapr">三大山脈</h2></div>
+          <div class="stack" id="mapRanges"></div>
+        </section>
+        <section class="panel topo-box" aria-labelledby="h-topo">
+          <div class="ph"><h2 id="h-topo">地形圖</h2></div>
+          <p class="note" style="margin-top:0">OpenTopoMap 等高線地形圖，可以縮放。要連網，按下才載入。</p>
+          <button class="btn primary" type="button" id="topoBtn" style="margin-top:10px">開啟地形圖</button>
+        </section>
+      </div>
+    </div>
+    <section class="panel topo-box" id="topoPanel" hidden aria-label="地形圖">
+      <div id="topo"></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dlg" id="sheetBody"></div></dialog>
+<dialog id="segDlg" aria-labelledby="segTitle"><form class="dlg" method="dialog" id="segForm"></form></dialog>
+<dialog id="askDlg" aria-labelledby="askTitle"><div class="dlg" id="askBody"></div></dialog>
+<dialog id="ioDlg" aria-labelledby="ioTitle"><div class="dlg" id="ioBody"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastUndo">復原</button><button type="button" id="toastX" aria-label="關閉"><svg width="18" height="18" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+
+<script>
+(function () {
+'use strict';
+
+/*DATA-BEGIN*/
+var ASOF = '2026-12-07';
+var SRC_NOTE = "路線段的歸屬與座標要兩個獨立來源一致才算確認，否則標「待確認」。每座山的難度分級只有維基百科一處整理。所有資料都是公開資料整理，出發前請以國家公園與登山申請網站為準。";
+var PEAKS = [
+{"r":1,"n":"玉山","w":"玉山","h":3952.4,"ho":3997.0,"c":["南投縣","嘉義縣","高雄市"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":3,"a":["新高山"],"ll":[23.46999,120.95727],"lv":"multi"},
+{"r":2,"n":"雪山","w":"雪山 (台灣)","h":3884.6,"ho":3884.0,"c":["苗栗縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":["次高山","興隆山"],"ll":[24.3834,121.2318],"lv":"multi"},
+{"r":3,"n":"玉山東峰","w":"玉山東峰","h":3872.7,"ho":3940.0,"c":["南投縣","高雄市"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":3,"a":["東山","新高東山"],"ll":[23.47074,120.96519],"lv":"multi"},
+{"r":4,"n":"玉山南峰","w":"玉山南峰","h":3856.7,"ho":3900.0,"c":["高雄市"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":4,"a":["南山","新高南山"],"ll":[23.44659,120.95895],"lv":"multi"},
+{"r":5,"n":"玉山北峰","w":"玉山北峰","h":3854.9,"ho":3920.0,"c":["南投縣"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":3,"a":["北山","新高北山"],"ll":[23.48757,120.9595],"lv":"multi"},
+{"r":6,"n":"秀姑巒山","w":"秀姑巒山","h":3826.1,"ho":3860.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":4,"a":["馬霍拉斯山"],"ll":[23.49685,121.05746],"lv":"multi"},
+{"r":7,"n":"馬博拉斯山","w":"馬博拉斯山","h":3774.6,"ho":3805.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":["烏拉孟山"],"ll":[23.5204,121.06711],"lv":"multi"},
+{"r":8,"n":"南湖大山","w":"南湖大山","h":3740.9,"ho":3740.0,"c":["臺中市"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":[],"ll":[24.36181,121.43938],"lv":"multi"},
+{"r":9,"n":"東小南山","w":"東小南山","h":3707.9,"ho":3709.0,"c":["高雄市"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":5,"a":[],"ll":[23.4391,120.96335],"lv":"multi"},
+{"r":10,"n":"雪山北峰","w":"雪山北峰","h":3703.0,"ho":3702.0,"c":["苗栗縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":4,"a":["次高北山"],"ll":[24.41471,121.2404],"lv":"multi"},
+{"r":11,"n":"中央尖山","w":"中央尖山","h":3697.7,"ho":3703.0,"c":["臺中市","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":[],"ll":[24.31022,121.41627],"lv":"multi"},
+{"r":12,"n":"關山","w":"關山","h":3667.4,"ho":3666.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":[],"ll":[23.22818,120.91174],"lv":"multi"},
+{"r":13,"n":"大水窟山","w":"大水窟山","h":3642.6,"ho":3724.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":4,"a":[],"ll":[23.47398,121.03848],"lv":"multi"},
+{"r":14,"n":"南湖大山東峰","w":"南湖大山東峰","h":3639.4,"ho":3639.0,"c":["臺中市","宜蘭縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":["南湖東山"],"ll":[24.36559,121.45085],"lv":"multi"},
+{"r":15,"n":"東郡大山","w":"東郡大山","h":3617.2,"ho":3487.0,"c":["南投縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.62681,121.09187],"lv":"multi"},
+{"r":16,"n":"奇萊北峰","w":"奇萊北峰","h":3605.6,"ho":3605.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":[],"ll":[24.11834,121.33455],"lv":"multi"},
+{"r":17,"n":"向陽山","w":"向陽山","h":3601.1,"ho":3601.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":3,"a":["紅葉山"],"ll":[23.28436,120.99245],"lv":"multi"},
+{"r":18,"n":"大劍山","w":"大劍山","h":3593.3,"ho":3593.0,"c":["臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":4,"a":[],"ll":[24.34093,121.2005],"lv":"multi"},
+{"r":19,"n":"雲峰","w":"雲峰","h":3561.8,"ho":3562.0,"c":["高雄市"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":[],"ll":[23.35373,120.97579],"lv":"multi"},
+{"r":20,"n":"馬利加南山","w":"馬利加南山","h":3560.9,"ho":3577.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":["塔比拉山"],"ll":[23.52157,121.11717],"lv":"multi"},
+{"r":21,"n":"奇萊主山","w":"奇萊主山","h":3560.4,"ho":3559.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":["奇萊主峰"],"ll":[24.08646,121.32326],"lv":"multi"},
+{"r":22,"n":"南湖北山","w":"南湖北山","h":3534.2,"ho":3535.0,"c":["臺中市","宜蘭縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":["巴油山"],"ll":[24.38367,121.43726],"lv":"multi"},
+{"r":23,"n":"大雪山","w":"大雪山 (台灣)","h":3529.6,"ho":3529.0,"c":["苗栗縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":5,"a":[],"ll":[24.33078,121.12119],"lv":"multi"},
+{"r":24,"n":"品田山","w":"品田山","h":3527.9,"ho":3529.0,"c":["新竹縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":4,"a":["波秦西崙山"],"ll":[24.4283,121.26677],"lv":"multi"},
+{"r":25,"n":"玉山西峰","w":"玉山西峰","h":3519.1,"ho":3528.0,"c":["南投縣","嘉義縣"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":3,"a":["西山","新高西山"],"ll":[23.47187,120.93373],"lv":"multi"},
+{"r":26,"n":"頭鷹山","w":"頭鷹山","h":3509.1,"ho":3508.0,"c":["苗栗縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":5,"a":[],"ll":[24.35963,121.14072],"lv":"multi"},
+{"r":27,"n":"南湖大山南峰","w":"南湖大山南峰","h":3504.9,"ho":3416.0,"c":["臺中市","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":[],"ll":[24.3477,121.43476],"lv":"multi"},
+{"r":28,"n":"三叉山","w":"三叉山","h":3494.6,"ho":3494.0,"c":["高雄市","花蓮縣","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":3,"a":[],"ll":[23.29719,121.02866],"lv":"multi"},
+{"r":29,"n":"大霸尖山","w":"大霸尖山","h":3489.8,"ho":3505.0,"c":["新竹縣","苗栗縣"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":[],"ll":[24.45774,121.258],"lv":"multi"},
+{"r":30,"n":"東巒大山","w":"東巒大山","h":3480.8,"ho":3468.0,"c":["南投縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.64865,121.08157],"lv":"multi"},
+{"r":31,"n":"無明山","w":"無明山","h":3449.2,"ho":3449.0,"c":["臺中市","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":[],"ll":[24.25536,121.38471],"lv":"multi"},
+{"r":32,"n":"巴巴山","w":"巴巴山","h":3448.2,"ho":3448.0,"c":["臺中市","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":["南湖南山"],"ll":[24.34239,121.43783],"lv":"multi"},
+{"r":33,"n":"馬西山","w":"馬西山","h":3442.6,"ho":3429.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":["柏南山"],"ll":[23.48373,121.17397],"lv":"multi"},
+{"r":34,"n":"北合歡山","w":"北合歡山","h":3421.8,"ho":3422.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":3,"a":["合歡山北峰"],"ll":[24.18151,121.28159],"lv":"multi"},
+{"r":35,"n":"合歡山東峰","w":"合歡山東峰","h":3419.3,"ho":3416.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":2,"a":[],"ll":[24.13567,121.28111],"lv":"multi"},
+{"r":36,"n":"小霸尖山","w":"小霸尖山","h":3418.9,"ho":3445.0,"c":["苗栗縣"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":[],"ll":[24.4556,121.25212],"lv":"multi"},
+{"r":37,"n":"合歡山","w":"合歡山","h":3416.6,"ho":3416.0,"c":["南投縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":1,"a":["合歡主峰","介壽山"],"ll":[24.14261,121.2712],"lv":"multi"},
+{"r":38,"n":"南玉山","w":"南玉山","h":3380.8,"ho":3381.0,"c":["高雄市"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":5,"a":[],"ll":[23.42924,120.92494],"lv":"multi"},
+{"r":39,"n":"畢祿山","w":"畢祿山","h":3369.9,"ho":3370.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":[],"ll":[24.21358,121.34719],"lv":"multi"},
+{"r":40,"n":"卓社大山","w":"卓社大山","h":3368.0,"ho":3343.0,"c":["南投縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":[],"ll":[23.83453,121.11585],"lv":"multi"},
+{"r":41,"n":"南雙頭山","w":"南雙頭山","h":3358.7,"ho":3333.0,"c":["高雄市","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":[],"ll":[23.34589,121.01058],"lv":"single"},
+{"r":42,"n":"奇萊南峰","w":"奇萊南峰","h":3357.3,"ho":3357.0,"c":["南投縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":3,"a":["奇萊主山南峰"],"ll":[24.0613,121.27997],"lv":"multi"},
+{"r":43,"n":"能高山南峰","w":"能高山南峰","h":3348.5,"ho":3349.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":[],"ll":[23.96537,121.27811],"lv":"multi"},
+{"r":44,"n":"白姑大山","w":"白姑大山","h":3341.3,"ho":3341.0,"c":["臺中市","南投縣"],"rg":"雪山山脈","ms":"白姑山群","pk":"","g":4,"a":["白狗大山"],"ll":[24.20268,121.10896],"lv":"multi"},
+{"r":45,"n":"新康山","w":"新康山","h":3339.9,"ho":3335.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":[],"ll":[23.31659,121.12762],"lv":"multi"},
+{"r":46,"n":"八通關山","w":"八通關山","h":3335.0,"ho":3403.0,"c":["南投縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":3,"a":[],"ll":[23.4902,121.0096],"lv":"multi"},
+{"r":47,"n":"丹大山","w":"丹大山","h":3329.0,"ho":3240.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.6004,121.21344],"lv":"multi"},
+{"r":48,"n":"桃山","w":"桃山 (臺灣)","h":3323.5,"ho":3324.0,"c":["新竹縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":[],"ll":[24.43264,121.30489],"lv":"multi"},
+{"r":49,"n":"佳陽山","w":"佳陽山","h":3313.7,"ho":3313.0,"c":["臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":4,"a":[],"ll":[24.30663,121.188],"lv":"multi"},
+{"r":50,"n":"火石山","w":"火石山","h":3308.9,"ho":3308.0,"c":["苗栗縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":5,"a":[],"ll":[24.38194,121.17512],"lv":"multi"},
+{"r":51,"n":"池有山","w":"池有山","h":3300.2,"ho":3301.0,"c":["新竹縣","臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":["玉羅府山"],"ll":[24.4311,121.28815],"lv":"multi"},
+{"r":52,"n":"伊澤山","w":"伊澤山","h":3296.3,"ho":3296.0,"c":["新竹縣","苗栗縣"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":["江澤山"],"ll":[24.46998,121.24361],"lv":"multi"},
+{"r":53,"n":"卑南主山","w":"卑南主山","h":3293.7,"ho":3293.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.05115,120.87418],"lv":"multi"},
+{"r":54,"n":"志佳陽大山","w":"志佳陽大山","h":3290.8,"ho":3327.0,"c":["臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":[],"ll":[24.35997,121.24815],"lv":"multi"},
+{"r":55,"n":"太魯閣大山","w":"太魯閣大山","h":3282.3,"ho":3282.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"太魯閣山地","pk":"太魯閣","g":5,"a":[],"ll":[24.07907,121.421],"lv":"multi"},
+{"r":56,"n":"干卓萬山","w":"干卓萬山","h":3281.8,"ho":3282.0,"c":["南投縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":[],"ll":[23.87605,121.13896],"lv":"multi"},
+{"r":57,"n":"轆轆山","w":"轆轆山","h":3279.0,"ho":3277.0,"c":["高雄市"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":["馬江子山"],"ll":[23.39136,120.99808],"lv":"multi"},
+{"r":58,"n":"內嶺爾山","w":"內嶺爾山","h":3277.7,"ho":3204.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.57928,121.19604],"lv":"multi"},
+{"r":59,"n":"郡大山","w":"郡大山","h":3277.6,"ho":3292.0,"c":["南投縣"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":3,"a":[],"ll":[23.57733,120.96252],"lv":"multi"},
+{"r":60,"n":"喀西帕南山","w":"喀西帕南山","h":3276.6,"ho":3222.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":[],"ll":[23.46321,121.19261],"lv":"single"},
+{"r":61,"n":"鈴鳴山","w":"鈴鳴山","h":3271.2,"ho":3240.0,"c":["臺中市","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":[],"ll":[24.24437,121.35166],"lv":"multi"},
+{"r":62,"n":"能高山","w":"能高山","h":3260.8,"ho":3261.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":[],"ll":[23.99232,121.26024],"lv":"multi"},
+{"r":63,"n":"萬東山西峰","w":"萬東山西峰","h":3257.3,"ho":3257.0,"c":["南投縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":["火山"],"ll":[23.85188,121.18551],"lv":"multi"},
+{"r":64,"n":"劍山","w":"劍山 (台灣)","h":3256.5,"ho":3223.0,"c":["臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":5,"a":["小劍山"],"ll":[24.29549,121.17032],"lv":"multi"},
+{"r":65,"n":"義西請馬至山","w":"義西請馬至山","h":3252.0,"ho":3179.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.58672,121.15326],"lv":"multi"},
+{"r":66,"n":"小關山","w":"小關山","h":3248.1,"ho":3248.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.15164,120.87612],"lv":"multi"},
+{"r":67,"n":"屏風山","w":"屏風山","h":3247.5,"ho":3248.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":[],"ll":[24.14923,121.34301],"lv":"multi"},
+{"r":68,"n":"無雙山","w":"無雙山","h":3242.8,"ho":3222.0,"c":["南投縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.59101,121.05715],"lv":"multi"},
+{"r":69,"n":"牧山","w":"牧山","h":3239.3,"ho":3239.0,"c":["南投縣"],"rg":"中央山脈","ms":"干卓萬山塊","pk":"","g":5,"a":[],"ll":[23.8629,121.16021],"lv":"multi"},
+{"r":70,"n":"石門山","w":"石門山 (南投縣)","h":3235.9,"ho":3236.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":1,"a":[],"ll":[24.15242,121.28455],"lv":"multi"},
+{"r":71,"n":"玉山前峰","w":"玉山前峰","h":3233.0,"ho":3236.0,"c":["南投縣","嘉義縣"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":3,"a":["前山","新高前山"],"ll":[23.47558,120.91766],"lv":"multi"},
+{"r":72,"n":"塔關山","w":"塔關山","h":3218.5,"ho":3220.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":3,"a":["大關山"],"ll":[23.25194,120.94124],"lv":"multi"},
+{"r":73,"n":"馬比杉山","w":"馬比杉山","h":3211.0,"ho":3209.0,"c":["宜蘭縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":["麻眉山"],"ll":[24.34823,121.48564],"lv":"multi"},
+{"r":74,"n":"達芬尖山","w":"達芬尖山","h":3206.4,"ho":3222.0,"c":["南投縣","高雄市","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":["尖山"],"ll":[23.43273,121.0132],"lv":"multi"},
+{"r":75,"n":"雪山東峰","w":"雪山東峰","h":3199.0,"ho":3199.0,"c":["臺中市"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":["次高東山","明間山"],"ll":[24.38873,121.27196],"lv":"multi"},
+{"r":76,"n":"南華山","w":"南華山","h":3181.6,"ho":3183.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"","g":3,"a":["能高山北峰"],"ll":[24.03935,121.28593],"lv":"multi"},
+{"r":77,"n":"關山嶺山","w":"關山嶺山","h":3173.7,"ho":3174.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":3,"a":["關山嶺"],"ll":[23.27099,120.95948],"lv":"multi"},
+{"r":78,"n":"海諾南山","w":"海諾南山","h":3173.2,"ho":3174.0,"c":["高雄市","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.18553,120.9113],"lv":"multi"},
+{"r":79,"n":"中雪山","w":"中雪山","h":3172.4,"ho":3172.0,"c":["苗栗縣"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":4,"a":[],"ll":[24.33648,121.07806],"lv":"multi"},
+{"r":80,"n":"閂山","w":"閂山","h":3167.5,"ho":3167.0,"c":["臺中市"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":3,"a":[],"ll":[24.2587,121.30987],"lv":"multi"},
+{"r":81,"n":"甘薯峰","w":"甘薯峰","h":3157.1,"ho":3156.0,"c":["臺中市","花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":5,"a":[],"ll":[24.29048,121.38986],"lv":"multi"},
+{"r":82,"n":"西合歡山","w":"西合歡山","h":3144.1,"ho":3144.0,"c":["南投縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":4,"a":["合歡山西峰"],"ll":[24.17764,121.24454],"lv":"multi"},
+{"r":83,"n":"審馬陣山","w":"審馬陣山","h":3139.3,"ho":3139.0,"c":["臺中市","宜蘭縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":3,"a":[],"ll":[24.38016,121.41749],"lv":"multi"},
+{"r":84,"n":"喀拉業山","w":"喀拉業山","h":3132.5,"ho":3132.0,"c":["新竹縣","宜蘭縣"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":[],"ll":[24.44978,121.32122],"lv":"multi"},
+{"r":85,"n":"庫哈諾辛山","w":"庫哈諾辛山","h":3114.0,"ho":3114.0,"c":["高雄市"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":3,"a":["吳娃諾信山"],"ll":[23.26274,120.90002],"lv":"multi"},
+{"r":86,"n":"加利山","w":"加利山","h":3111.9,"ho":3111.0,"c":["苗栗縣"],"rg":"雪山山脈","ms":"雪山山彙","pk":"雪霸","g":3,"a":[],"ll":[24.45948,121.2162],"lv":"multi"},
+{"r":87,"n":"白石山","w":"白石山 (台灣)","h":3106.5,"ho":3108.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":[],"ll":[23.90748,121.27487],"lv":"multi"},
+{"r":88,"n":"磐石山","w":"磐石山","h":3104.9,"ho":3105.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"太魯閣山地","pk":"太魯閣","g":5,"a":[],"ll":[24.10471,121.38827],"lv":"multi"},
+{"r":89,"n":"帕托魯山","w":"帕托魯山","h":3102.1,"ho":3100.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"太魯閣山地","pk":"太魯閣","g":5,"a":[],"ll":[24.09946,121.46653],"lv":"multi"},
+{"r":90,"n":"北大武山","w":"北大武山","h":3089.1,"ho":3090.0,"c":["屏東縣","臺東縣"],"rg":"中央山脈","ms":"大武地壘","pk":"","g":3,"a":["大武山"],"ll":[22.62706,120.76138],"lv":"multi"},
+{"r":91,"n":"西巒大山","w":"西巒大山","h":3084.9,"ho":3042.0,"c":["南投縣"],"rg":"玉山山脈","ms":"玉山山塊","pk":"","g":3,"a":["巒大山"],"ll":[23.69401,120.94722],"lv":"multi"},
+{"r":92,"n":"立霧主山","w":"立霧主山","h":3070.6,"ho":3069.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"太魯閣山地","pk":"太魯閣","g":5,"a":[],"ll":[24.1248,121.44563],"lv":"multi"},
+{"r":93,"n":"塔芬山","w":"塔芬山","h":3068.8,"ho":3038.0,"c":["高雄市","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":[],"ll":[23.40601,121.02681],"lv":"multi"},
+{"r":94,"n":"光頭山","w":"光頭山","h":3066.8,"ho":3059.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":["知亞干山"],"ll":[23.93908,121.2731],"lv":"multi"},
+{"r":95,"n":"安東軍山","w":"安東軍山","h":3066.5,"ho":3067.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"能高干卓萬山塊","pk":"","g":5,"a":["安東郡山","安東群山"],"ll":[23.87271,121.26611],"lv":"multi"},
+{"r":96,"n":"羊頭山","w":"羊頭山","h":3032.8,"ho":3033.0,"c":["花蓮縣"],"rg":"中央山脈","ms":"南湖山塊","pk":"太魯閣","g":3,"a":[],"ll":[24.20869,121.37973],"lv":"multi"},
+{"r":97,"n":"駒盆山","w":"駒盆山","h":3027.0,"ho":3163.0,"c":["南投縣"],"rg":"中央山脈","ms":"關山山塊","pk":"玉山","g":5,"a":["盆駒山"],"ll":[23.54838,121.03249],"lv":"multi"},
+{"r":98,"n":"布拉克桑山","w":"布拉克桑山","h":3020.9,"ho":3036.0,"c":["花蓮縣","臺東縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":5,"a":[],"ll":[23.23312,121.07871],"lv":"multi"},
+{"r":99,"n":"六順山","w":"六順山","h":3009.1,"ho":3106.0,"c":["南投縣","花蓮縣"],"rg":"中央山脈","ms":"關山山塊","pk":"","g":4,"a":[],"ll":[23.72451,121.23957],"lv":"multi"},
+{"r":100,"n":"鹿山","w":"鹿山 (台灣)","h":2981.4,"ho":3043.0,"c":["高雄市"],"rg":"玉山山脈","ms":"玉山山塊","pk":"玉山","g":5,"a":[],"ll":[23.45063,120.98862],"lv":"multi"}
+];
+var SEGS = [
+{"id":"聖稜線（O型）","days":"5","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=636","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf","https://zh.wikipedia.org/wiki/聖稜線"],"peaks":[{"n":"桃山","v":"multi"},{"n":"喀拉業山","v":"multi"},{"n":"池有山","v":"multi"},{"n":"品田山","v":"multi"},{"n":"雪山北峰","v":"multi"},{"n":"雪山","v":"multi"},{"n":"雪山東峰","v":"multi"}]},
+{"id":"聖稜線（I型）","days":"6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=719","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf","https://zh.wikipedia.org/wiki/聖稜線"],"peaks":[{"n":"雪山","v":"multi"},{"n":"雪山北峰","v":"multi"},{"n":"大霸尖山","v":"multi"},{"n":"伊澤山","v":"multi"},{"n":"雪山東峰","v":"multi"},{"n":"小霸尖山","v":"optional"},{"n":"加利山","v":"optional"}]},
+{"id":"大霸群峰","days":"3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=242","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf"],"peaks":[{"n":"大霸尖山","v":"multi"},{"n":"小霸尖山","v":"multi"},{"n":"伊澤山","v":"multi"},{"n":"加利山","v":"multi"}]},
+{"id":"武陵四秀","days":"3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=540","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf","https://zh.wikipedia.org/wiki/聖稜線"],"peaks":[{"n":"品田山","v":"multi"},{"n":"池有山","v":"multi"},{"n":"桃山","v":"multi"},{"n":"喀拉業山","v":"multi"}]},
+{"id":"秀霸線","days":"4","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=637","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf","https://zh.wikipedia.org/wiki/聖稜線"],"peaks":[{"n":"池有山","v":"multi"},{"n":"品田山","v":"multi"},{"n":"大霸尖山","v":"multi"},{"n":"小霸尖山","v":"single"},{"n":"伊澤山","v":"single"},{"n":"加利山","v":"single"},{"n":"桃山","v":"optional"},{"n":"喀拉業山","v":"optional"}]},
+{"id":"雪山主東","days":"3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=431","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf"],"peaks":[{"n":"雪山","v":"multi"},{"n":"雪山東峰","v":"multi"}]},
+{"id":"志佳陽大山","days":"1–2","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=531","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf"],"peaks":[{"n":"志佳陽大山","v":"multi"},{"n":"雪山","v":"optional"}]},
+{"id":"雪山西稜","days":"6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=641","https://www.edh.tw/lohas/article/31120/3","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf"],"peaks":[{"n":"雪山","v":"multi"},{"n":"雪山東峰","v":"multi"},{"n":"火石山","v":"multi"},{"n":"頭鷹山","v":"multi"},{"n":"大雪山","v":"multi"},{"n":"中雪山","v":"multi"}]},
+{"id":"大小劍","days":"4","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=689","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf"],"peaks":[{"n":"大劍山","v":"multi"},{"n":"佳陽山","v":"multi"},{"n":"劍山","v":"multi"}]},
+{"id":"雪劍線","days":"5","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=640","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_雪霸國家公園步道系統分級結果.pdf"],"peaks":[{"n":"雪山","v":"multi"},{"n":"大劍山","v":"multi"},{"n":"佳陽山","v":"multi"},{"n":"劍山","v":"multi"},{"n":"雪山東峰","v":"single"}]},
+{"id":"白姑大山","days":"2","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=653","https://xaioyue.com/baigudashan/"],"peaks":[{"n":"白姑大山","v":"multi"}]},
+{"id":"南湖群峰","days":"4","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=547","https://travel.yam.com/article/113815","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf"],"peaks":[{"n":"審馬陣山","v":"multi"},{"n":"南湖北山","v":"multi"},{"n":"南湖大山","v":"multi"},{"n":"南湖大山東峰","v":"multi"},{"n":"南湖大山南峰","v":"multi"},{"n":"巴巴山","v":"multi"},{"n":"馬比杉山","v":"optional"}]},
+{"id":"北一段","days":"6–7","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=646","https://zh.wikipedia.org/wiki/中央山脈大縱走","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf","https://travel.yam.com/article/113815"],"peaks":[{"n":"審馬陣山","v":"multi"},{"n":"南湖北山","v":"multi"},{"n":"南湖大山東峰","v":"multi"},{"n":"南湖大山","v":"multi"},{"n":"南湖大山南峰","v":"multi"},{"n":"巴巴山","v":"multi"},{"n":"中央尖山","v":"multi"},{"n":"馬比杉山","v":"optional"}]},
+{"id":"北二段","days":"5","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=666","https://www.edh.tw/lohas/article/31120/3","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf","https://zh.wikipedia.org/wiki/中央山脈大縱走"],"peaks":[{"n":"閂山","v":"multi"},{"n":"鈴鳴山","v":"multi"},{"n":"無明山","v":"multi"},{"n":"甘薯峰","v":"multi"}]},
+{"id":"畢羊縱走","days":"2–3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=655","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf"],"peaks":[{"n":"畢祿山","v":"multi"},{"n":"羊頭山","v":"multi"}]},
+{"id":"合歡群峰","days":"1–2","note":"","src":["https://hiking.biji.co/index.php?q=review&act=info&review_id=18622","https://zh.wikipedia.org/wiki/中央山脈大縱走"],"peaks":[{"n":"合歡山","v":"multi"},{"n":"合歡山東峰","v":"multi"},{"n":"石門山","v":"multi"},{"n":"北合歡山","v":"multi"}]},
+{"id":"合歡北西","days":"1–2","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=536","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf"],"peaks":[{"n":"北合歡山","v":"multi"},{"n":"西合歡山","v":"multi"}]},
+{"id":"奇萊主北","days":"2–3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=542","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf"],"peaks":[{"n":"奇萊北峰","v":"multi"},{"n":"奇萊主山","v":"multi"}]},
+{"id":"奇萊南華","days":"2–3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=430","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf","https://zh.wikipedia.org/wiki/中央山脈大縱走"],"peaks":[{"n":"奇萊南峰","v":"multi"},{"n":"南華山","v":"multi"}]},
+{"id":"奇萊連峰","days":"3–5","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=644","https://zh.wikipedia.org/wiki/中央山脈大縱走"],"peaks":[{"n":"奇萊北峰","v":"multi"},{"n":"奇萊主山","v":"multi"},{"n":"奇萊南峰","v":"multi"},{"n":"南華山","v":"multi"}]},
+{"id":"屏風山","days":"2","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=656","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf"],"peaks":[{"n":"屏風山","v":"multi"}]},
+{"id":"奇萊東稜","days":"6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=643","http://web.symtake.com.tw/mountain/documents/%E7%99%BE%E5%B2%B3%EF%BC%9A%E5%A5%87%E8%90%8A%E6%9D%B1%E7%A8%9C%E3%80%81%E5%A5%87%E8%90%8A%E4%B8%BB%E5%B1%B12004-9-6~12.pdf","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_太魯閣國家公園步道系統分級結果.pdf"],"peaks":[{"n":"奇萊北峰","v":"multi"},{"n":"磐石山","v":"multi"},{"n":"太魯閣大山","v":"multi"},{"n":"立霧主山","v":"multi"},{"n":"帕托魯山","v":"multi"},{"n":"奇萊主山","v":"optional"}]},
+{"id":"能高安東軍","days":"5–6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=652","https://zh.wikipedia.org/wiki/中央山脈大縱走"],"peaks":[{"n":"能高山","v":"multi"},{"n":"能高山南峰","v":"multi"},{"n":"光頭山","v":"multi"},{"n":"白石山","v":"multi"},{"n":"安東軍山","v":"multi"}]},
+{"id":"干卓萬","days":"4–6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=881","https://ellenloveslife.com/taiwan-kanopan-trekking-preparation/","https://www.resilientoutdoor.com/pages/ganzuowan"],"peaks":[{"n":"干卓萬山","v":"multi"},{"n":"牧山","v":"multi"},{"n":"萬東山西峰","v":"multi"},{"n":"卓社大山","v":"multi"}]},
+{"id":"郡大西巒","days":"2","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=500","https://impoca.com/jyunda/","https://hiking.biji.co/index.php?q=trail&act=detail&id=617","https://impoca.com/hsiluantashan/"],"peaks":[{"n":"郡大山","v":"multi"},{"n":"西巒大山","v":"multi"}]},
+{"id":"六順山（七彩湖）","days":"2–4","note":"","src":["https://travel.yam.com/article/122223","https://chenwinter.com/qicai-lake/"],"peaks":[{"n":"六順山","v":"multi"}]},
+{"id":"南三段（丹大東郡橫斷）","days":"8–10","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=667","https://impoca.com/south3/"],"peaks":[{"n":"丹大山","v":"multi"},{"n":"內嶺爾山","v":"multi"},{"n":"義西請馬至山","v":"multi"},{"n":"東郡大山","v":"multi"},{"n":"東巒大山","v":"multi"},{"n":"無雙山","v":"multi"}]},
+{"id":"玉山前五峰","days":"3","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=591","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_玉山國家公園步道系統分級結果.pdf","https://www.ysnp.gov.tw/StaticPage/Trails"],"peaks":[{"n":"玉山","v":"multi"},{"n":"玉山東峰","v":"multi"},{"n":"玉山北峰","v":"multi"},{"n":"玉山西峰","v":"multi"},{"n":"玉山前峰","v":"multi"}]},
+{"id":"玉山後四峰","days":"4","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=590","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_玉山國家公園步道系統分級結果.pdf","https://www.ysnp.gov.tw/StaticPage/Trails"],"peaks":[{"n":"玉山南峰","v":"multi"},{"n":"東小南山","v":"multi"},{"n":"南玉山","v":"multi"},{"n":"鹿山","v":"multi"}]},
+{"id":"玉山群峰","days":"5","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=621","https://www.ysnp.gov.tw/StaticPage/Mountain"],"peaks":[{"n":"玉山","v":"multi"},{"n":"玉山東峰","v":"multi"},{"n":"玉山北峰","v":"multi"},{"n":"玉山南峰","v":"multi"},{"n":"南玉山","v":"multi"},{"n":"東小南山","v":"multi"},{"n":"鹿山","v":"multi"},{"n":"玉山西峰","v":"multi"},{"n":"玉山前峰","v":"multi"}]},
+{"id":"八大秀","days":"4","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=623","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_玉山國家公園步道系統分級結果.pdf","https://www.ysnp.gov.tw/StaticPage/Trails"],"peaks":[{"n":"八通關山","v":"multi"},{"n":"大水窟山","v":"multi"},{"n":"秀姑巒山","v":"multi"}]},
+{"id":"馬博橫斷","days":"8","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=625","https://www.ysnp.gov.tw/StaticPage/Mountain","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_玉山國家公園步道系統分級結果.pdf"],"peaks":[{"n":"秀姑巒山","v":"multi"},{"n":"馬博拉斯山","v":"multi"},{"n":"駒盆山","v":"multi"},{"n":"馬利加南山","v":"multi"},{"n":"馬西山","v":"multi"},{"n":"喀西帕南山","v":"multi"},{"n":"八通關山","v":"optional"}]},
+{"id":"南二段","days":"8","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=632","https://zh.wikipedia.org/wiki/中央山脈大縱走","https://www.ysnp.gov.tw/StaticPage/Mountain","https://www.edh.tw/lohas/article/31120/3","https://smiletaiwan.cw.com.tw/article/5501"],"peaks":[{"n":"向陽山","v":"multi"},{"n":"三叉山","v":"multi"},{"n":"南雙頭山","v":"multi"},{"n":"雲峰","v":"multi"},{"n":"轆轆山","v":"multi"},{"n":"塔芬山","v":"multi"},{"n":"達芬尖山","v":"multi"},{"n":"大水窟山","v":"multi"},{"n":"八通關山","v":"multi"},{"n":"秀姑巒山","v":"optional"}]},
+{"id":"新康橫斷","days":"5–6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=631","https://www.markchoo.com.tw/mark/3059","https://www.ysnp.gov.tw/Trail/ba81933a-a5e2-4ac7-8aa8-d3930c1ec395?Tab=1"],"peaks":[{"n":"新康山","v":"multi"},{"n":"布拉克桑山","v":"multi"},{"n":"向陽山","v":"optional"},{"n":"三叉山","v":"optional"}]},
+{"id":"南一段","days":"5–6","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=630","https://zh.wikipedia.org/wiki/中央山脈大縱走"],"peaks":[{"n":"關山","v":"multi"},{"n":"海諾南山","v":"multi"},{"n":"小關山","v":"multi"},{"n":"卑南主山","v":"multi"},{"n":"庫哈諾辛山","v":"optional"}]},
+{"id":"南橫三星","days":"1–2","note":"","src":["https://www.ysnp.gov.tw/StaticPage/Mountain","https://zh.wikipedia.org/wiki/中央山脈大縱走","https://travel.yam.com/article/134972","https://recreation.forest.gov.tw/Files/News/File/20211007003_file_玉山國家公園步道系統分級結果.pdf"],"peaks":[{"n":"塔關山","v":"multi"},{"n":"關山嶺山","v":"multi"},{"n":"庫哈諾辛山","v":"multi"},{"n":"關山","v":"optional"}]},
+{"id":"北大武山","days":"2","note":"","src":["https://hiking.biji.co/index.php?q=trail&act=detail&id=338","https://leftgoodplanet.com/beidawu-mountain/"],"peaks":[{"n":"北大武山","v":"multi"}]}
+];
+var TITLES = [{"id":"五嶽","peaks":["玉山","雪山","秀姑巒山","南湖大山","北大武山"],"note":"五嶽另有舊版（1966 年五岳俱樂部）以大霸尖山取代秀姑巒山，這裡依主流版計算。"},{"id":"三尖","peaks":["中央尖山","大霸尖山","達芬尖山"]},{"id":"一奇","peaks":["奇萊北峰"]},{"id":"十峻","peaks":["玉山東峰","玉山南峰","馬博拉斯山","關山","奇萊北峰","大劍山","品田山","無明山","能高山南峰","新康山"]},{"id":"十崇","peaks":["南湖北山","大雪山","三叉山","東郡大山","馬西山","北合歡山","奇萊南峰","卑南主山","太魯閣大山","內嶺爾山"]},{"id":"八秀","peaks":["玉山北峰","向陽山","東巒大山","志佳陽大山","桃山","郡大山","鈴鳴山","閂山"]}];
+var GRADES = {"1":{"short":"半天到 1 天","text":"步道設施良好，坡度平緩，一般行程約半天至 1 天以內。"},"2":{"short":"1 天內","text":"步道設施良好但坡度稍有起伏，或氣候變化較大而有潛在風險，一般行程約 1 天內可完成。"},"3":{"short":"1 到 3 天","text":"位處較偏遠山區，路徑尚稱清晰，但部分坡度升降較大、氣候變化大，一般行程約 1 至 3 天。"},"4":{"short":"3 到 5 天","text":"位處偏遠山區，路徑尚稱清晰但部分地形較崎嶇，一般行程約 3 至 5 天，或 3 天內但有困難地形。"},"5":{"short":"3 到 5 天以上","text":"位處偏遠山區，路徑較為原始，地形、氣候變化大，一般行程約 3 至 5 天或以上，須有渡過困難地形準備。"}};
+var TOPO = {"css":"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css","js":"https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js","tiles":"https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png","cssSri":"sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==","jsSri":"sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==","subdomains":"abc","maxZoom":17,"attribution":"Map data: &copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors | DEM: <a href=\"https://www2.jpl.nasa.gov/srtm/\">SRTM</a> | Map style: &copy; <a href=\"https://opentopomap.org\">OpenTopoMap</a> (<a href=\"https://creativecommons.org/licenses/by-sa/3.0/\">CC-BY-SA</a>)"};
+var SOURCES = [{"n":"維基百科「台灣百岳」","u":"https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E7%81%A3%E7%99%BE%E5%B2%B3","d":"名單、名次（上河文化 2021）、新舊高度、山脈山塊、國家公園、難度分級、名峰稱號"},{"n":"英文維基百科 100 Peaks of Taiwan","u":"https://en.wikipedia.org/wiki/100_Peaks_of_Taiwan","d":"名峰稱號交叉比對"},{"n":"國家公園步道系統分級","u":"https://hike.taiwan.gov.tw/images/%E5%9C%8B%E5%AE%B6%E5%85%AC%E5%9C%92%E6%AD%A5%E9%81%93%E7%B3%BB%E7%B5%B1%E5%88%86%E7%B4%9A%E6%9A%A8%E5%80%8B%E4%BA%BA%E5%8F%8A%E5%9C%98%E9%AB%94%E8%A3%9D%E5%82%99%E6%AA%A2%E6%9F%A5%E8%A1%A8.pdf","d":"0–6 級的定義"},{"n":"健行筆記路線頁","u":"https://hiking.biji.co/","d":"路線段包含哪些山與天數（每段的其他來源列在「整段勾」裡）"},{"n":"OpenStreetMap","u":"https://www.openstreetmap.org/copyright","d":"山頂座標（與維基百科各山條目比對）"},{"n":"Natural Earth","u":"https://www.naturalearthdata.com/","d":"示意圖的台灣海岸線（公有領域）"},{"n":"OpenTopoMap","u":"https://opentopomap.org/about","d":"地形圖底圖（CC-BY-SA）"}];
+var TW_PATH = "M204.5 44.2L196.1 54.7L194.4 63.2L195.7 71.9L195.2 78.0L196.5 80.4L202.0 82.5L202.0 83.2L197.8 84.0L199.4 88.4L199.1 90.6L196.7 91.9L197.7 96.0L191.6 101.4L191.7 105.3L189.4 112.5L190.9 115.1L183.9 122.9L183.2 125.1L179.7 127.9L177.5 134.9L174.0 140.8L176.3 147.6L174.4 151.2L167.1 183.2L165.3 187.0L159.2 221.9L153.8 231.7L152.9 243.8L151.0 247.6L147.5 250.6L144.6 257.0L142.7 264.4L138.2 271.1L131.5 277.2L131.5 281.7L130.2 284.3L126.5 288.4L120.3 292.6L115.1 297.7L111.2 305.9L106.9 312.2L104.3 323.4L100.0 332.2L99.4 338.4L99.8 364.2L98.2 369.4L95.4 371.8L95.9 381.0L94.1 378.3L88.4 374.9L85.3 374.2L85.2 376.7L84.3 377.7L81.6 376.1L82.0 372.5L79.7 367.9L79.8 361.7L81.2 357.9L73.5 337.8L68.3 329.1L63.0 325.4L62.4 323.4L52.3 317.1L49.0 316.9L44.0 312.9L39.3 306.3L44.2 312.3L43.6 309.4L42.1 306.6L35.2 299.4L34.6 297.5L35.9 294.2L35.3 291.9L30.6 282.8L30.9 277.6L28.1 272.7L26.9 264.9L24.7 262.0L26.5 260.7L27.5 258.4L27.1 256.3L24.7 256.0L23.1 259.0L21.8 259.0L21.2 254.5L19.6 253.8L18.7 254.6L16.9 256.0L15.8 255.0L16.2 251.5L20.0 250.3L20.4 249.1L16.2 247.6L16.2 246.8L19.3 246.8L16.2 243.1L16.5 241.6L19.1 239.7L18.2 237.0L21.3 228.1L22.9 227.2L21.5 226.3L22.1 224.7L25.4 224.2L25.1 223.0L22.5 223.4L23.5 219.9L27.0 219.8L23.9 212.7L24.7 210.5L23.5 210.0L26.3 205.5L22.9 205.7L22.9 202.3L24.6 200.4L24.8 189.3L27.6 182.6L29.5 174.2L32.6 169.4L34.7 167.8L36.4 162.7L40.0 159.0L45.9 145.1L49.5 142.3L50.2 140.1L52.2 138.6L53.2 132.4L60.5 123.8L62.4 116.6L66.0 110.4L67.1 106.6L76.3 95.8L81.8 82.2L84.4 81.4L89.5 75.7L94.5 75.6L94.1 73.5L96.6 70.7L97.6 67.8L99.0 67.1L102.9 58.9L102.2 56.7L104.6 51.4L107.4 49.2L108.4 45.3L115.4 35.5L118.2 33.1L125.3 30.8L130.2 27.6L145.8 24.2L150.7 21.2L154.1 21.5L156.0 24.2L157.3 23.6L152.5 18.5L152.8 17.5L159.1 9.7L167.1 6.9L171.3 7.4L173.1 8.7L178.3 16.9L181.9 16.5L181.1 18.9L183.9 21.4L204.4 26.9L203.9 31.4L205.8 36.3L210.7 36.4L214.6 38.5L204.5 44.2Z";
+/*DATA-END*/
+
+/* ---------- helpers ---------- */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function fmtDate(s) { if (!s) return ''; var p = s.split('-'); return p[0] + '/' + +p[1] + '/' + +p[2]; }
+function fmtH(h) { return Math.round(h).toLocaleString('en-US'); }
+function okDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s || ''); }
+
+var BY = {};
+PEAKS.forEach(function (p) { BY[p.n] = p; p.segs = []; p.titles = []; });
+SEGS.forEach(function (s) {
+  s.peaks.forEach(function (m) { if (BY[m.n]) BY[m.n].segs.push({ s: s.id, v: m.v }); });
+});
+TITLES.forEach(function (t) { t.peaks.forEach(function (n) { if (BY[n]) BY[n].titles.push(t.id); }); });
+var RANGES = ['中央山脈', '雪山山脈', '玉山山脈'];
+var PARKS = ['玉山', '太魯閣', '雪霸', ''];
+function parkName(k) { return k ? k + '國家公園' : '不在國家公園內'; }
+function segCore(s) { return s.peaks.filter(function (m) { return m.v !== 'optional'; }); }
+
+/* ---------- storage ---------- */
+var KEY = 'baiyue-v1', PKEY = 'baiyue-prefs-v1';
+var canStore = (function () { try { localStorage.setItem('__by', '1'); localStorage.removeItem('__by'); return true; } catch (e) { return false; } })();
+var S = { done: {} };
+var P = { view: 'list', group: 'rank', st: 'all' };
+var loadedCount = 0, lastSaved = '', saveFailed = false, persistAsked = false;
+try {
+  var raw = canStore && localStorage.getItem(KEY);
+  if (raw) { var o = JSON.parse(raw); if (o && o.done) S.done = o.done; }
+  var pr = canStore && localStorage.getItem(PKEY);
+  if (pr) { var po = JSON.parse(pr); if (po) { for (var k in P) if (po[k] != null) P[k] = po[k]; } }
+} catch (e) {}
+Object.keys(S.done).forEach(function (n) { if (!BY[n]) delete S.done[n]; });
+loadedCount = Object.keys(S.done).length;
+
+function save() {
+  if (!canStore) { paintStore(); return; }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(S));
+    var d = new Date(); lastSaved = pad(d.getHours()) + ':' + pad(d.getMinutes()); saveFailed = false;
+    if (!persistAsked && navigator.storage && navigator.storage.persist) { persistAsked = true; navigator.storage.persist().catch(function () {}); }
+  } catch (e) { saveFailed = true; }
+  paintStore();
+}
+function savePrefs() { try { if (canStore) localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {} }
+function paintStore() {
+  var el = $('#store');
+  if (!canStore) { el.textContent = '這個瀏覽器不讓網頁存資料（可能是無痕模式或 App 內預覽），關掉頁面後勾選會消失。'; el.className = 'store bad'; return; }
+  if (saveFailed) { el.textContent = '剛才沒存成功，請先匯出進度備份。'; el.className = 'store bad'; return; }
+  el.className = 'store';
+  if (lastSaved) el.textContent = lastSaved + ' 已自動存到這台裝置。換手機前請先匯出。';
+  else if (loadedCount) el.textContent = '已載入這台裝置上次的進度（' + loadedCount + ' 座）。';
+  else el.textContent = '勾選會自動存在這台裝置的瀏覽器裡。換手機前請先匯出。';
+}
+
+/* ---------- derived ---------- */
+function isDone(n) { return !!S.done[n]; }
+function countDone(names) { var c = 0; names.forEach(function (n) { if (S.done[n]) c++; }); return c; }
+function namesWhere(f) { return PEAKS.filter(f).map(function (p) { return p.n; }); }
+
+/* ---------- overview ---------- */
+var CIRC = 2 * Math.PI * 52;
+function barHTML(label, sub, d, t, attrs) {
+  var full = t > 0 && d === t;
+  var tag = attrs ? 'button' : 'div';
+  return '<' + tag + ' class="bar-row' + (full ? ' full' : '') + '"' + (attrs ? ' type="button" ' + attrs : '') + '>' +
+    '<span class="lb">' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+    '<span class="ct n"><b>' + d + '</b> / ' + t + '</span>' +
+    '<span class="meter" aria-hidden="true"><i style="width:' + (t ? (100 * d / t).toFixed(1) : 0) + '%"></i></span>' +
+    '</' + tag + '>';
+}
+function medal(d, t) {
+  var frac = t ? d / t : 0, r = 23, c = 2 * Math.PI * r;
+  return '<svg class="medal" viewBox="0 0 52 52" aria-hidden="true"><circle class="rim" cx="26" cy="26" r="23"/>' +
+    '<path class="mt" d="M12 35l10-14 5 7 4-5 9 12z"/>' +
+    (frac > 0 && frac < 1 ? '<circle class="arc" cx="26" cy="26" r="' + r + '" stroke-dasharray="' + (c * frac).toFixed(2) + ' ' + c.toFixed(2) + '" transform="rotate(-90 26 26)"/>' : '') +
+    '</svg>';
+}
+var segsOpen = false;
+function renderOverview() {
+  var done = Object.keys(S.done).length;
+  $('#ringBar').setAttribute('stroke-dashoffset', (CIRC * (1 - done / 100)).toFixed(2));
+  $('#ringNum').textContent = done;
+  $('#ring').setAttribute('aria-label', '已登 ' + done + ' 座，共 100 座');
+  $('#kLeft').textContent = 100 - done;
+  var y = String(new Date().getFullYear());
+  $('#kYearLabel').textContent = y + ' 年';
+  $('#kYear').textContent = Object.keys(S.done).filter(function (n) { return (S.done[n].d || '').slice(0, 4) === y; }).length;
+  var top = PEAKS.filter(function (p) { return S.done[p.n]; }).sort(function (a, b) { return b.h - a.h; })[0];
+  $('#kTop').innerHTML = top ? '<span class="n">' + fmtH(top.h) + '</span><small>' + esc(top.n) + '</small>' : '—';
+  var rec = Object.keys(S.done).filter(function (n) { return S.done[n].d; }).sort(function (a, b) {
+    var A = S.done[a], B = S.done[b];
+    if (A.d !== B.d) return A.d < B.d ? 1 : -1;
+    return (B.t || 0) - (A.t || 0);
+  });
+  $('#kLast').innerHTML = rec.length ? '<span class="n">' + fmtDate(S.done[rec[0]].d) + '</span>' : '—';
+
+  var rh = RANGES.map(function (r) { var ns = namesWhere(function (p) { return p.rg === r; }); return barHTML(r, '', countDone(ns), ns.length, 'data-only="range|' + r + '"'); }).join('');
+  $('#ranges').innerHTML = rh;
+  $('#mapRanges').innerHTML = RANGES.map(function (r) { var ns = namesWhere(function (p) { return p.rg === r; }); return barHTML(r, '', countDone(ns), ns.length); }).join('');
+
+  $('#badges').innerHTML = TITLES.map(function (t) {
+    var d = countDone(t.peaks), n = t.peaks.length, lit = d === n;
+    return '<button class="badge' + (lit ? ' lit' : '') + '" type="button" data-only="title|' + t.id + '" aria-label="' + esc(t.id) + '，' + d + ' / ' + n + (lit ? '，已全部登頂' : '') + '">' +
+      medal(d, n) + '<span class="bn">' + esc(t.id) + '</span><span class="bc n">' + (lit ? '完登' : d + ' / ' + n) + '</span></button>';
+  }).join('');
+  $('#badgeNote').textContent = TITLES.filter(function (t) { return t.note; }).map(function (t) { return t.note; }).join(' ');
+
+  $('#recent').innerHTML = rec.length ? rec.slice(0, 5).map(function (n) {
+    return '<li><button type="button" data-open="' + esc(n) + '"><span class="rn">' + esc(n) + '</span><span class="rd">' + fmtDate(S.done[n].d) + '</span></button></li>';
+  }).join('') : '<li><p class="empty">還沒有紀錄。在下面的清單按右邊的圓圈打勾。</p></li>';
+
+  $('#parks').innerHTML = PARKS.map(function (k) { var ns = namesWhere(function (p) { return p.pk === k; }); return barHTML(parkName(k), '', countDone(ns), ns.length, 'data-only="park|' + k + '"'); }).join('');
+  var gs = Object.keys(GRADES).map(Number).filter(function (g) { return PEAKS.some(function (p) { return p.g === g; }); });
+  $('#grades').innerHTML = gs.map(function (g) { var ns = namesWhere(function (p) { return p.g === g; }); return barHTML(g + ' 級', GRADES[g].short, countDone(ns), ns.length, 'data-only="grade|' + g + '"'); }).join('');
+
+  var segRows = SEGS.map(function (s, i) {
+    var core = segCore(s).map(function (m) { return m.n; });
+    var d = countDone(core), t = core.length;
+    return '<div class="seg-row"' + (!segsOpen && i >= 8 ? ' hidden' : '') + '>' +
+      barHTML(s.id, s.days ? s.days + ' 天' : '', d, t, 'data-only="seg|' + s.id + '"') +
+      '<button class="seg-tick" type="button" data-segtick="' + esc(s.id) + '"' + (d === t ? ' disabled' : '') + '>' + (d === t ? '已完成' : '整段勾') + '</button></div>';
+  }).join('');
+  $('#segs').innerHTML = segRows;
+  $('#segMore').hidden = SEGS.length <= 8;
+  $('#segMore').textContent = segsOpen ? '收起' : '顯示全部 ' + SEGS.length + ' 段';
+  $('#segMore').setAttribute('aria-expanded', segsOpen);
+}
+
+/* ---------- list ---------- */
+var F = { q: '', only: null };
+function matchQ(p, q) {
+  if (!q) return true;
+  var hay = [p.n, p.ms, p.rg, parkName(p.pk)].concat(p.a, p.c, p.titles, p.segs.map(function (s) { return s.s; })).join(' ');
+  return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+}
+function onlyTest(p) {
+  if (!F.only) return true;
+  var k = F.only.k, v = F.only.v;
+  if (k === 'range') return p.rg === v;
+  if (k === 'park') return p.pk === v;
+  if (k === 'grade') return String(p.g) === String(v);
+  if (k === 'title') return p.titles.indexOf(v) >= 0;
+  if (k === 'seg') return p.segs.some(function (s) { return s.s === v; });
+  return true;
+}
+function onlyLabel() {
+  if (!F.only) return '';
+  var k = F.only.k, v = F.only.v;
+  return k === 'park' ? parkName(v) : k === 'grade' ? v + ' 級' : v;
+}
+function rowHTML(p, extra) {
+  var r = S.done[p.n];
+  var meta = [p.ms || p.rg, p.pk ? p.pk + '國家公園' : '', p.g + ' 級'].filter(Boolean).join(' · ');
+  if (extra) meta = extra + ' · ' + meta;
+  return '<li class="row' + (r ? ' is-done' : '') + '">' +
+    '<button class="row-main" type="button" data-open="' + esc(p.n) + '">' +
+      '<span class="rk">' + p.r + '</span>' +
+      '<span class="nm">' + esc(p.n) + (p.a.length ? '<small>' + esc(p.a[0]) + '</small>' : '') + '</span>' +
+      '<span class="ht">' + fmtH(p.h) + '<small>m</small></span>' +
+      '<span class="meta">' + (r && r.d ? '<span class="dt">' + fmtDate(r.d) + ' 登頂</span> · ' : '') + esc(meta) + '</span>' +
+    '</button>' +
+    '<button class="chk" type="button" data-tick="' + esc(p.n) + '" aria-pressed="' + (r ? 'true' : 'false') + '" aria-label="' + esc(p.n) + ' 已登頂"><span><svg aria-hidden="true"><use href="#i-check"/></svg></span></button>' +
+  '</li>';
+}
+function renderList() {
+  var q = F.q.trim();
+  var list = PEAKS.filter(function (p) {
+    if (P.st === 'done' && !S.done[p.n]) return false;
+    if (P.st === 'todo' && S.done[p.n]) return false;
+    return onlyTest(p) && matchQ(p, q);
+  });
+  var groups = [];
+  var g = P.group;
+  if (g === 'rank') groups = [{ key: '', label: '', items: list }];
+  else if (g === 'range') groups = RANGES.map(function (r) { return { label: r, all: namesWhere(function (p) { return p.rg === r; }), items: list.filter(function (p) { return p.rg === r; }) }; });
+  else if (g === 'park') groups = PARKS.map(function (k) { return { label: parkName(k), all: namesWhere(function (p) { return p.pk === k; }), items: list.filter(function (p) { return p.pk === k; }) }; });
+  else if (g === 'grade') groups = Object.keys(GRADES).map(Number).map(function (k) { return { label: k + ' 級', sub: GRADES[k].short, all: namesWhere(function (p) { return p.g === k; }), items: list.filter(function (p) { return p.g === k; }) }; });
+  else if (g === 'title') {
+    groups = TITLES.map(function (t) { return { label: t.id, all: t.peaks, items: list.filter(function (p) { return p.titles.indexOf(t.id) >= 0; }) }; });
+    groups.push({ label: '其他', all: namesWhere(function (p) { return !p.titles.length; }), items: list.filter(function (p) { return !p.titles.length; }) });
+  } else if (g === 'seg') {
+    groups = SEGS.map(function (s) {
+      var vmap = {}; s.peaks.forEach(function (m) { vmap[m.n] = m.v; });
+      return { label: s.id, sub: s.days ? s.days + ' 天' : '', all: segCore(s).map(function (m) { return m.n; }), vmap: vmap,
+        items: list.filter(function (p) { return vmap[p.n]; }) };
+    });
+  }
+  var html = groups.filter(function (gr) { return gr.items.length; }).map(function (gr) {
+    var head = gr.label ? '<div class="g-head"><span><b>' + esc(gr.label) + '</b>' + (gr.sub ? '　' + esc(gr.sub) : '') + '</span><span class="n">' + countDone(gr.all) + ' / ' + gr.all.length + '</span></div>' : '';
+    return head + '<ul class="rows">' + gr.items.map(function (p) {
+      var extra = gr.vmap ? (gr.vmap[p.n] === 'optional' ? '順登' : gr.vmap[p.n] === 'single' || gr.vmap[p.n] === 'wiki' ? '歸屬待確認' : '') : '';
+      return rowHTML(p, extra);
+    }).join('') + '</ul>';
+  }).join('');
+  $('#groups').innerHTML = html || '<p class="nohit">沒有符合的山。</p>';
+  $('#countLine').textContent = '顯示 ' + list.length + ' 座';
+  $('#onlyChip').innerHTML = F.only ? '<button class="chip-on" type="button" id="clearOnly" aria-label="取消篩選：' + esc(onlyLabel()) + '">只看 ' + esc(onlyLabel()) + '<svg aria-hidden="true"><use href="#i-x"/></svg></button>' : '';
+  $$('.pills button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.st === P.st); });
+  $('#group').value = P.group;
+}
+
+/* ---------- map sketch ---------- */
+var K = Math.cos(23.7 * Math.PI / 180);
+function proj(lat, lon) { return [(lon - 119.9) * K * 111.32, (25.35 - lat) * 110.57]; }
+var VB = { x: 62, y: 72, w: 126, h: 246 };
+var mapSel = null;
+function renderMap() {
+  var withLL = PEAKS.filter(function (p) { return p.ll; });
+  var dots = withLL.map(function (p) {
+    var xy = proj(p.ll[0], p.ll[1]);
+    p._xy = xy;
+    var d = !!S.done[p.n];
+    return '<circle class="pt' + (d ? ' done' : '') + (mapSel === p.n ? ' sel' : '') + '" cx="' + xy[0].toFixed(2) + '" cy="' + xy[1].toFixed(2) + '" r="' + (d ? 2.3 : 1.9) + '"><title>' + esc(p.n + ' ' + fmtH(p.h) + ' m' + (d ? '，已登' : '')) + '</title></circle>';
+  }).join('');
+  $('#sketch').innerHTML = '<svg id="sk" viewBox="' + [VB.x, VB.y, VB.w, VB.h].join(' ') + '" role="img" aria-label="台灣示意圖，' + withLL.length + ' 座百岳的位置，已登 ' + Object.keys(S.done).length + ' 座">' +
+    '<clipPath id="skClip"><rect x="' + VB.x + '" y="' + VB.y + '" width="' + VB.w + '" height="' + VB.h + '" rx="3"/></clipPath>' +
+    '<g clip-path="url(#skClip)"><rect class="sea" x="' + VB.x + '" y="' + VB.y + '" width="' + VB.w + '" height="' + VB.h + '"/>' +
+    '<path class="land" d="' + TW_PATH + '"/>' + dots + '</g></svg>';
+  var miss = PEAKS.length - withLL.length;
+  $('#mapMissing').textContent = miss ? miss + ' 座座標待確認，沒有畫上' : '';
+}
+function nearestPeak(evt) {
+  var svg = $('#sk'); if (!svg) return null;
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  var m = svg.getScreenCTM(); if (!m) return null;
+  var p = pt.matrixTransform(m.inverse());
+  var best = null, bd = Infinity;
+  PEAKS.forEach(function (q) { if (!q._xy) return; var dx = q._xy[0] - p.x, dy = q._xy[1] - p.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = q; } });
+  var scale = svg.getBoundingClientRect().width / VB.w;
+  return best && Math.sqrt(bd) * scale < 28 ? best : null;
+}
+
+/* ---------- topo map (Leaflet, on demand) ---------- */
+var topo = null, topoMarkers = {};
+function loadCSS(href, sri) { return new Promise(function (res, rej) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.crossOrigin = 'anonymous'; if (sri) l.integrity = sri; l.onload = res; l.onerror = rej; document.head.appendChild(l); }); }
+function loadJS(src, sri) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.crossOrigin = 'anonymous'; if (sri) s.integrity = sri; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+function markerStyle(d) {
+  var cs = getComputedStyle(document.documentElement);
+  return d ? { radius: 7, color: '#ffffff', weight: 2, fillColor: cs.getPropertyValue('--acc').trim() || '#0b7550', fillOpacity: 1 }
+           : { radius: 6, color: '#3d4842', weight: 2, fillColor: '#ffffff', fillOpacity: 1 };
+}
+function openTopo() {
+  var btn = $('#topoBtn');
+  if (topo) { $('#topoPanel').hidden = false; topo.invalidateSize(); $('#topoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  btn.disabled = true; btn.textContent = '載入中…';
+  Promise.all([loadCSS(TOPO.css, TOPO.cssSri), loadJS(TOPO.js, TOPO.jsSri)]).then(function () {
+    $('#topoPanel').hidden = false;
+    topo = L.map('topo', { scrollWheelZoom: true }).setView([23.7, 121.1], 9);
+    L.tileLayer(TOPO.tiles, { maxZoom: TOPO.maxZoom, subdomains: TOPO.subdomains, attribution: TOPO.attribution }).addTo(topo);
+    PEAKS.forEach(function (p) {
+      if (!p.ll) return;
+      var m = L.circleMarker(p.ll, markerStyle(!!S.done[p.n])).addTo(topo);
+      var box = document.createElement('div'); box.className = 'pop';
+      box.innerHTML = '<b>' + esc(p.n) + '</b><br><span class="n">' + p.h + ' m</span><br>';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = '看詳情';
+      b.addEventListener('click', function () { openSheet(p.n); });
+      box.appendChild(b);
+      m.bindPopup(box);
+      m.bindTooltip(p.n, { direction: 'top', offset: [0, -6] });
+      topoMarkers[p.n] = m;
+    });
+    btn.disabled = false; btn.textContent = '跳到地形圖';
+    $('#topoPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }).catch(function () {
+    btn.disabled = false; btn.textContent = '載入失敗，再試一次';
+  });
+}
+function paintTopo() {
+  if (!topo) return;
+  Object.keys(topoMarkers).forEach(function (n) { topoMarkers[n].setStyle(markerStyle(!!S.done[n])); });
+}
+
+/* ---------- detail sheet ---------- */
+var sheetFor = null;
+function linkList(p) {
+  var L1 = [
+    ['健行筆記', 'https://www.google.com/search?q=' + encodeURIComponent('site:hiking.biji.co ' + p.n)],
+    ['維基百科', 'https://zh.wikipedia.org/zh-tw/' + encodeURIComponent((p.w || p.n).replace(/ /g, '_'))],
+    ['登山申請', 'https://hike.taiwan.gov.tw/'],
+    ['Google 地圖', p.ll ? 'https://www.google.com/maps/search/?api=1&query=' + p.ll[0] + ',' + p.ll[1] : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.n)]
+  ];
+  return L1.map(function (l) { return '<a href="' + esc(l[1]) + '" target="_blank" rel="noopener">' + esc(l[0]) + '<svg aria-hidden="true"><use href="#i-out"/></svg></a>'; }).join('');
+}
+function segTag(s) {
+  var q = s.v === 'single' || s.v === 'wiki';
+  var label = s.v === 'optional' ? '（順登）' : '';
+  return '<button class="tag' + (q ? ' unsure' : '') + '" type="button" data-only="seg|' + esc(s.s) + '">' + esc(s.s) + label + (q ? '<span class="q">待確認</span>' : '') + '</button>';
+}
+function openSheet(n) {
+  var p = BY[n]; if (!p) return;
+  sheetFor = n;
+  mapSel = n;
+  var r = S.done[n];
+  var gd = GRADES[p.g];
+  var html =
+    '<div class="dlg-h"><div><h2 id="sheetTitle">' + esc(p.n) + '</h2>' +
+      '<p>' + (p.a.length ? '別名 ' + esc(p.a.join('、')) + ' · ' : '') + esc(p.c.join('、')) + '</p></div>' +
+      '<button class="iconbtn" type="button" data-close aria-label="關閉"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+    '<div class="dlg-b">' +
+      '<dl class="stats">' +
+        '<div class="stat"><dt>海拔</dt><dd>' + p.h + '<small>m</small></dd></div>' +
+        '<div class="stat"><dt>百岳名次</dt><dd>' + p.r + '</dd></div>' +
+        '<div class="stat"><dt>難度</dt><dd>' + p.g + '<small>級</small></dd></div>' +
+      '</dl>' +
+      '<div class="rec">' +
+        '<div class="rec-top"><b>' + (r ? '已登頂' : '還沒登頂') + '</b>' +
+          '<button class="toggle" type="button" id="recToggle" aria-pressed="' + (r ? 'true' : 'false') + '"><svg aria-hidden="true" style="stroke:currentColor"><use href="#i-check"/></svg>' + (r ? '已登頂' : '標成已登頂') + '</button></div>' +
+        (r ? '<label class="field">登頂日期<input type="date" id="recDate" value="' + esc(r.d || '') + '" max="' + today() + '"></label>' +
+             '<label class="field">備註<input type="text" id="recNote" maxlength="120" value="' + esc(r.n || '') + '" placeholder="例如：和誰一起、走哪條路"></label>' : '') +
+      '</div>' +
+      '<dl class="kv">' +
+        '<dt>山脈</dt><dd>' + esc(p.rg) + (p.ms ? ' · ' + esc(p.ms) : '') + '</dd>' +
+        '<dt>國家公園</dt><dd>' + esc(parkName(p.pk)) + '</dd>' +
+        '<dt>難度</dt><dd>' + p.g + ' 級 · ' + esc(gd.short) + '<span class="gdef">' + esc(gd.text) + '（分級取自維基百科整理）</span></dd>' +
+        (p.titles.length ? '<dt>名峰</dt><dd class="tags">' + p.titles.map(function (t) { return '<button class="tag title" type="button" data-only="title|' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</dd>' : '') +
+        '<dt>路線段</dt><dd class="tags">' + (p.segs.length ? p.segs.map(segTag).join('') : '—') + '</dd>' +
+        '<dt>舊測高</dt><dd><span class="n">' + p.ho + '</span> m（1956 年地形圖）</dd>' +
+        '<dt>座標</dt><dd>' + (p.ll ? '<span class="n">' + p.ll[0].toFixed(5) + ', ' + p.ll[1].toFixed(5) + '</span>' + (p.lv === 'single' ? '（單一來源，待確認）' : '') : '待確認') + '</dd>' +
+      '</dl>' +
+      '<div class="links">' + linkList(p) + '</div>' +
+    '</div>';
+  $('#sheetBody').innerHTML = html;
+  var dlg = $('#sheet');
+  if (!dlg.open) dlg.showModal();
+  if ($('#mapView').hidden === false) renderMap();
+}
+function refreshSheet() { if ($('#sheet').open && sheetFor) { var keep = document.activeElement && document.activeElement.id; openSheet(sheetFor); if (keep && $('#' + keep)) $('#' + keep).focus(); } }
+
+/* ---------- ticking ---------- */
+var undoSnap = null, toastTimer = 0;
+function snapshot() { return JSON.parse(JSON.stringify(S.done)); }
+function toast(msg, snap) {
+  undoSnap = snap || null;
+  $('#toastMsg').textContent = msg;
+  $('#toastUndo').hidden = !snap;
+  $('#toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 8000);
+}
+function hideToast() { $('#toast').classList.remove('on'); undoSnap = null; }
+function changed() { save(); renderAll(); }
+function tick(n, opener) {
+  if (S.done[n]) { askUntick(n, opener); return; }
+  var snap = snapshot();
+  S.done[n] = { d: today(), n: '', t: Date.now() };
+  changed();
+  toast(n + ' 已登頂（' + fmtDate(today()) + '）', snap);
+}
+function askUntick(n, opener) {
+  var r = S.done[n];
+  $('#askBody').innerHTML =
+    '<div class="dlg-h"><div><h2 id="askTitle">取消 ' + esc(n) + ' 的登頂紀錄？</h2>' +
+    '<p>' + (r && r.d ? '登頂日期 ' + fmtDate(r.d) : '') + (r && r.n ? (r.d ? '和' : '') + '備註' : '') + (r && (r.d || r.n) ? '會一起刪除。' : '') + '</p></div></div>' +
+    '<div class="dlg-f"><button class="btn" type="button" data-close>不要</button><button class="btn danger" type="button" id="askYes">刪除紀錄</button></div>';
+  var dlg = $('#askDlg');
+  dlg.showModal();
+  $('#askYes').onclick = function () {
+    var snap = snapshot();
+    delete S.done[n];
+    dlg.close();
+    changed();
+    toast('已取消 ' + n + ' 的紀錄', snap);
+    if (opener && document.contains(opener)) opener.focus();
+  };
+}
+
+/* ---------- segment tick ---------- */
+var HOSTS = [['hiking.biji.co', '健行筆記'], ['ysnp.gov.tw', '玉山國家公園'], ['spnp.gov.tw', '雪霸國家公園'], ['taroko.gov.tw', '太魯閣國家公園'], ['wikipedia.org', '維基百科'], ['hike.taiwan.gov.tw', '登山申請網'], ['recreation.forest.gov.tw', '台灣山林悠遊網'], ['travel.yam.com', '蕃薯藤旅遊'], ['edh.tw', '戶外生活'], ['smiletaiwan.cw.com.tw', '微笑台灣']];
+function hostName(u) {
+  var h = ''; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return '來源'; }
+  for (var i = 0; i < HOSTS.length; i++) if (h.indexOf(HOSTS[i][0]) >= 0) return HOSTS[i][1];
+  return h;
+}
+function srcLinks(urls) {
+  var seen = {};
+  return urls.map(function (u) {
+    var n = hostName(u); seen[n] = (seen[n] || 0) + 1;
+    return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(n) + (seen[n] > 1 ? ' ' + seen[n] : '') + '</a>';
+  }).join('、');
+}
+function openSegTick(id) {
+  var s = SEGS.filter(function (x) { return x.id === id; })[0]; if (!s) return;
+  var rows = s.peaks.map(function (m) {
+    var done = !!S.done[m.n];
+    var why = done ? '已登 ' + fmtDate(S.done[m.n].d) : m.v === 'optional' ? '順登，預設不勾' : (m.v === 'single' || m.v === 'wiki') ? '歸屬待確認' : '';
+    return '<li><label><input type="checkbox" name="p" value="' + esc(m.n) + '"' + (done ? ' checked disabled' : m.v === 'optional' ? '' : ' checked') + '>' +
+      '<span>' + esc(m.n) + '</span><span class="why' + ((m.v === 'single' || m.v === 'wiki') && !done ? ' q' : '') + '">' + esc(why) + '</span></label></li>';
+  }).join('');
+  $('#segForm').innerHTML =
+    '<div class="dlg-h"><div><h2 id="segTitle">整段勾：' + esc(s.id) + '</h2><p>' + (s.days ? '一般 ' + esc(s.days) + ' 天 · ' : '') + '勾起來的山都填同一天</p></div>' +
+      '<button class="iconbtn" type="button" data-close aria-label="關閉"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+    '<div class="dlg-b"><label class="field">登頂日期<input type="date" id="segDate" value="' + today() + '" max="' + today() + '" required></label>' +
+      '<ul class="pick">' + rows + '</ul>' + (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') + (s.src && s.src.length ? '<p class="note">歸屬來源：' + srcLinks(s.src) + '</p>' : '') + '</div>' +
+    '<div class="dlg-f"><button class="btn" type="button" data-close>取消</button><button class="btn primary" type="submit" id="segGo" value="go">勾選</button></div>';
+  var upd = function () {
+    var c = $$('#segForm input[name=p]:checked:not(:disabled)').length;
+    $('#segGo').textContent = '勾選 ' + c + ' 座'; $('#segGo').disabled = c === 0;
+  };
+  $$('#segForm input[name=p]').forEach(function (i) { i.addEventListener('change', upd); });
+  upd();
+  $('#segDlg').showModal();
+}
+$('#segForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = $('#segDate').value;
+  if (!okDate(d)) { $('#segDate').focus(); return; }
+  var picks = $$('#segForm input[name=p]:checked:not(:disabled)').map(function (i) { return i.value; });
+  if (!picks.length) return;
+  var snap = snapshot();
+  var now = Date.now();
+  picks.forEach(function (n, i) { if (!S.done[n]) S.done[n] = { d: d, n: '', t: now + i }; });
+  $('#segDlg').close();
+  changed();
+  toast('已勾 ' + picks.length + ' 座（' + fmtDate(d) + '）', snap);
+});
+
+/* ---------- export / import ---------- */
+function openIO(mode) {
+  var data = JSON.stringify({ app: 'baiyue', v: 1, done: S.done });
+  $('#ioBody').innerHTML = mode === 'exp'
+    ? '<div class="dlg-h"><div><h2 id="ioTitle">匯出進度</h2><p>把這串文字存起來（例如傳給自己），在另一台裝置按「匯入進度」貼上。</p></div><button class="iconbtn" type="button" data-close aria-label="關閉"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+      '<div class="dlg-b"><label class="field">進度資料<textarea id="ioText" readonly>' + esc(data) + '</textarea></label></div>' +
+      '<div class="dlg-f"><button class="btn primary" type="button" id="ioCopy">複製</button></div>'
+    : '<div class="dlg-h"><div><h2 id="ioTitle">匯入進度</h2><p>貼上匯出的文字。匯入會<b>取代</b>這台裝置目前的紀錄。</p></div><button class="iconbtn" type="button" data-close aria-label="關閉"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>' +
+      '<div class="dlg-b"><label class="field">進度資料<textarea id="ioText" placeholder=\'{"app":"baiyue",...}\'></textarea></label><p class="store" id="ioMsg"></p></div>' +
+      '<div class="dlg-f"><button class="btn" type="button" data-close>取消</button><button class="btn primary" type="button" id="ioGo">匯入並取代</button></div>';
+  $('#ioDlg').showModal();
+  if (mode === 'exp') {
+    $('#ioCopy').onclick = function () {
+      var t = $('#ioText'); t.select();
+      var ok = function () { $('#ioCopy').textContent = '已複製'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(ok, function () { document.execCommand('copy'); ok(); });
+      else { document.execCommand('copy'); ok(); }
+    };
+  } else {
+    $('#ioGo').onclick = function () {
+      var msg = $('#ioMsg');
+      try {
+        var o = JSON.parse($('#ioText').value.trim());
+        if (!o || o.app !== 'baiyue' || !o.done || typeof o.done !== 'object' || Array.isArray(o.done)) throw new Error('format');
+        var next = {}, skipped = 0;
+        Object.keys(o.done).forEach(function (n) {
+          var r = o.done[n];
+          if (!BY[n] || !r) { skipped++; return; }
+          next[n] = { d: okDate(r.d) ? r.d : '', n: typeof r.n === 'string' ? r.n.slice(0, 120) : '' };
+          if (typeof r.t === 'number') next[n].t = r.t;
+        });
+        if (!Object.keys(next).length && Object.keys(o.done).length) throw new Error('none');
+        var snap = snapshot();
+        S.done = next;
+        $('#ioDlg').close();
+        changed();
+        toast('已匯入 ' + Object.keys(next).length + ' 座' + (skipped ? '（略過 ' + skipped + ' 筆不認得的）' : ''), snap);
+      } catch (e) {
+        msg.className = 'store bad';
+        msg.textContent = e.message === 'none' ? '裡面沒有認得的百岳紀錄，沒有匯入，原本的紀錄不變。' : '看不懂這串文字，請確認是從「匯出進度」複製的完整內容。';
+      }
+    };
+  }
+}
+
+/* ---------- views / theme ---------- */
+function setView(v) {
+  P.view = v; savePrefs();
+  var map = v === 'map';
+  $('#tabList').setAttribute('aria-selected', !map);
+  $('#tabMap').setAttribute('aria-selected', map);
+  $('#listView').hidden = map;
+  $('#mapView').hidden = !map;
+  if (map) { renderMap(); if (topo) setTimeout(function () { topo.invalidateSize(); }, 0); }
+}
+var THEMES = ['auto', 'light', 'dark'];
+var THEME_LABEL = { auto: '跟隨系統', light: '淺色', dark: '深色' };
+var THEME_ICON = { auto: 'i-auto', light: 'i-sun', dark: 'i-moon' };
+function curTheme() { return document.documentElement.dataset.theme || 'auto'; }
+function paintTheme() {
+  var t = curTheme();
+  $('#themeBtn').setAttribute('aria-label', '主題：' + THEME_LABEL[t] + '（按一下切換）');
+  $('#themeBtn use').setAttribute('href', '#' + THEME_ICON[t]);
+}
+$('#themeBtn').addEventListener('click', function () {
+  var t = THEMES[(THEMES.indexOf(curTheme()) + 1) % 3];
+  if (t === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t;
+  try { if (t === 'auto') localStorage.removeItem('baiyue-theme'); else localStorage.setItem('baiyue-theme', t); } catch (e) {}
+  paintTheme(); paintTopo();
+});
+
+function renderAll() {
+  renderOverview(); renderList();
+  if (!$('#mapView').hidden) renderMap();
+  paintTopo(); refreshSheet();
+}
+function setOnly(k, v) {
+  F.only = { k: k, v: v };
+  if (P.st === 'done') P.st = 'all';
+  setView('list');
+  renderList();
+  var l = $('#list');
+  l.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('[data-tick],[data-open],[data-only],[data-segtick],[data-close],#clearOnly,#segMore');
+  if (!t) return;
+  if (t.hasAttribute('data-close')) { var d = t.closest('dialog'); if (d) d.close(); return; }
+  if (t.id === 'clearOnly') { F.only = null; renderList(); $('#q').focus(); return; }
+  if (t.id === 'segMore') { segsOpen = !segsOpen; renderOverview(); return; }
+  if (t.dataset.tick != null) { tick(t.dataset.tick, t); return; }
+  if (t.dataset.open != null) { openSheet(t.dataset.open); return; }
+  if (t.dataset.segtick != null) { openSegTick(t.dataset.segtick); return; }
+  if (t.dataset.only != null) {
+    var i = t.dataset.only.indexOf('|');
+    var dlg = t.closest('dialog'); if (dlg) dlg.close();
+    setOnly(t.dataset.only.slice(0, i), t.dataset.only.slice(i + 1));
+  }
+});
+$('#sheet').addEventListener('click', function (e) {
+  if (e.target.id === 'recToggle' || e.target.closest('#recToggle')) {
+    var n = sheetFor;
+    if (S.done[n]) askUntick(n, $('#recToggle'));
+    else { var snap = snapshot(); S.done[n] = { d: today(), n: '', t: Date.now() }; changed(); toast(n + ' 已登頂（' + fmtDate(today()) + '）', snap); var f = $('#recDate'); if (f) f.focus(); }
+  }
+});
+$('#sheet').addEventListener('change', function (e) {
+  var n = sheetFor; if (!S.done[n]) return;
+  if (e.target.id === 'recDate') { if (okDate(e.target.value) && e.target.value <= today()) { S.done[n].d = e.target.value; save(); renderOverview(); renderList(); } else { var bad = e.target.value; e.target.value = S.done[n].d || ''; toast(bad ? '登頂日期不能晚於今天' : '登頂日期不能空白'); } }
+  if (e.target.id === 'recNote') { S.done[n].n = e.target.value.slice(0, 120); save(); }
+});
+$$('dialog').forEach(function (d) {
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+});
+$('#sheet').addEventListener('close', function () {
+  sheetFor = null;
+  if (!$('#mapView').hidden) { mapSel = null; renderMap(); }
+});
+$('#toastUndo').addEventListener('click', function () {
+  if (!undoSnap) return;
+  S.done = undoSnap; hideToast(); changed();
+});
+$('#toastX').addEventListener('click', hideToast);
+$('#q').addEventListener('input', function (e) { F.q = e.target.value; renderList(); });
+$$('.pills button').forEach(function (b) { b.addEventListener('click', function () { P.st = b.dataset.st; savePrefs(); renderList(); }); });
+$('#group').addEventListener('change', function (e) { P.group = e.target.value; savePrefs(); renderList(); });
+function tabTo(v) { if (P.view === v) return; setView(v); window.scrollTo(0, 0); }
+$('#tabList').addEventListener('click', function () { tabTo('list'); });
+$('#tabMap').addEventListener('click', function () { tabTo('map'); });
+$('.views-in').addEventListener('keydown', function (e) {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  var nx = P.view === 'map' ? 'list' : 'map'; tabTo(nx); $(nx === 'map' ? '#tabMap' : '#tabList').focus();
+});
+$('#sketch').addEventListener('click', function (e) { var p = nearestPeak(e); if (p) openSheet(p.n); });
+$('#topoBtn').addEventListener('click', openTopo);
+$('#expBtn').addEventListener('click', function () { openIO('exp'); });
+$('#impBtn').addEventListener('click', function () { openIO('imp'); });
+
+function syncBar() { document.documentElement.style.setProperty('--bar-h', $('#appbar').offsetHeight + 'px'); }
+window.addEventListener('resize', syncBar);
+window.addEventListener('pageshow', function (e) { if (e.persisted) renderAll(); });
+
+/* ---------- sources ---------- */
+$('#asof').textContent = '整理於 ' + ASOF;
+$('#srcBody').innerHTML = '<p style="margin:0">' + esc(SRC_NOTE) + '</p><ul>' + SOURCES.map(function (s) {
+  return '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.n) + '</a>' + (s.d ? '：' + esc(s.d) : '') + '</li>';
+}).join('') + '</ul>';
+
+/* ---------- boot ---------- */
+syncBar();
+paintTheme();
+paintStore();
+renderOverview();
+renderList();
+setView(P.view === 'map' ? 'map' : 'list');
+window.__baiyue = { S: S, PEAKS: PEAKS, SEGS: SEGS, TITLES: TITLES, BY: BY, renderAll: renderAll, tick: tick };
+})();
+</script>
+</body>
+</html>

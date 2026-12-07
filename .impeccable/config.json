@@ -116,6 +116,24 @@
         ],
         "createdAt": "2026-10-27T06:40:38.291Z",
         "reason": "static pass pairs dark-mode text tokens with light backgrounds; rendered contrast measured in both schemes, minimum 4.66:1"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "barlow semi condensed",
+        "files": [
+          "baiyue.html"
+        ],
+        "createdAt": "2026-12-07T09:58:55.250Z",
+        "reason": "baiyue.html is its own world (PRODUCT.md 'Taiwan 100 Peaks checklist', clean sports-app direction the owner chose 2026-12-07): condensed tabular numerals for heights, counts and dates; DESIGN.md covers the trip booklet only"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "menlo",
+        "files": [
+          "baiyue.html"
+        ],
+        "createdAt": "2026-12-07T09:58:55.258Z",
+        "reason": "baiyue.html: monospace stack only for the export/import JSON textarea; DESIGN.md covers the trip booklet only"
       }
     ]
   }
