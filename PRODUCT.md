@@ -8,11 +8,11 @@
 
 **Users.** The owner (Traditional Chinese, Taiwan), on phone and desktop about equally, opening the hub to jump into one of their tools. The hub link is also shared with friends, who should understand what each tool is from its entry alone.
 
-**Purpose.** The front door to seventeen single-file tools. Success: the owner finds and opens any tool in a couple of seconds, and a friend can tell what each one does and pick one that interests them.
+**Purpose.** The front door to nineteen single-file tools. Success: the owner finds and opens any tool in a couple of seconds, and a friend can tell what each one does and pick one that interests them.
 
 **Content (confirmed grouping, in this order).**
 - 旅行: 關東秋季紅葉巡航 (`trip.html`), 東京近郊即時影像 (`livecam.html`)
-- 遊戲: 快艇骰子 (`yacht.html`), 21點實戰牌桌 (`blackjack-game.html`), 21點機率決策挑戰 (`blackjack.html`), 羊蹄山戰鬼 收集清單 (`yotei.html`), 塔麻可吉樂園攻略 (`tamagotchi.html`), 電子雞飼養箱 (`pet-tank.html`), GTA VI 攻略清單 (`gta6.html`)
+- 遊戲: 快艇骰子 (`yacht.html`), 21點實戰牌桌 (`blackjack-game.html`), 21點機率決策挑戰 (`blackjack.html`), 羊蹄山戰鬼 收集清單 (`yotei.html`), 塔麻可吉樂園攻略 (`tamagotchi.html`), 電子雞飼養箱 (`pet-tank.html`), GTA VI 攻略清單 (`gta6.html`), 轉刀球 (`orbit-blades.html`)
 - 運動: NBA 拍賣選秀板 (`nba-auction.html`), 高爾夫球軌跡追蹤 (`golf.html`), 運彩投注紀錄 (`betting.html`), 台灣百岳攀登清單 (`baiyue.html`)
 - 理財與筆記: 投資作戰表 (`invest.html`), 國會交易日報 (`congress-trades.html`), Dyson 選購比對 (`dyson.html`), Usage Dashboard (`usage.html`)
 
@@ -40,6 +40,14 @@
 **The trainer (`blackjack.html`, 21點機率決策挑戰).** The same device, as a drill page: a 10 / 20 / 50 / 100-question challenge of random hands (including insurance questions) graded against the same strategy tables, with score, streak and accuracy, a four-part explanation after each answer, next-card bust odds, a per-situation Monte Carlo EV comparison (1,000 / 4,000 / 10,000 runs), the strategy chart and rules leaflet, and an end-of-round summary. Nothing is saved.
 
 **Evidence on hand.** The rule texts, paytables and strategy tables already in the two pages. Chips are virtual; nothing may suggest real-money play, a real casino brand or invented odds.
+
+## Orbit blades · 轉刀球 (`orbit-blades.html`)
+
+**Users.** The owner, mostly one-handed on a phone; friends through the hub.
+
+**Purpose.** A game that plays like the one in a screen recording the owner supplied on 2026-12-26 (a playable ad for "Ball of Ages"): one drag moves the ball, the blades circling it do the fighting, eating makes it grow. The recording is the reference for look, pace and rules; the name, logo, ball names and all sprites are this site's own, and the original's must not be copied in.
+
+**Capabilities that must survive any redesign.** Floating drag stick, mouse and arrow / WASD keys; rings of 4 / 6 / 8 / 10 … blades turning against each other; HP shown as the fill of the ball; the gold food ring; +1 BLADE / MAX HP / SIZE callouts with a kill combo; a full ring brings NEW CHALLENGERS and pulls the camera back; red arrows for bigger balls off screen; EATEN! and a result card; pause, mute, best result kept on the device. Endless, no ads, no accounts, works offline.
 
 ## Live cameras · 東京近郊即時影像 (`livecam.html`)
 
