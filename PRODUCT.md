@@ -49,6 +49,8 @@
 
 **Capabilities that must survive any redesign.** Floating drag stick, mouse and arrow / WASD keys; rings of 4 / 6 / 8 / 10 … blades turning against each other; HP shown as the fill of the ball; the gold food ring; +1 BLADE / MAX HP / SIZE callouts with a kill combo; a full ring brings NEW CHALLENGERS and pulls the camera back; red arrows for bigger balls off screen; EATEN! and a result card; pause, mute, best result kept on the device. Endless, no ads, no accounts, works offline.
 
+**Two modes, chosen on the start card (2026-12-27).** 經典 is the first version; the owner likes it, so its rules and pace stay as they were. 升級路線 answers "it levels too fast": slower levels, tougher balls, and at every level the game stops, gives one blade and offers one card from each route (刀刃 attack, 身體 survival, 節奏 tempo), with a breakthrough card at the 4th and 8th pick of a route. Every route must stay playable on its own. Each mode keeps its own best result.
+
 ## Live cameras · 東京近郊即時影像 (`livecam.html`)
 
 **Users.** The two travellers of the trip, on phone and desktop about equally, and equally before the trip (at home, looking at the places) and during it (on the road in Kanto). Linked from the hub and from `trip.html`.
