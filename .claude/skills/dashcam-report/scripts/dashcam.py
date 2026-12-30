@@ -4,7 +4,7 @@ dashcam.py — 行車紀錄器檢舉素材工具（給 .claude/skills/dashcam-re
 
     python dashcam.py scan  <影片資料夾>                       列出所有影片、拍攝時間、剩幾天可檢舉
     python dashcam.py find  <資料夾> 14:32 [--date 2026-12-30]  哪一支影片拍到這個時刻、在第幾秒
-    python dashcam.py sheet <資料夾> <影片> [--from 0 --to 60 --every 1]   縮圖總表（給 Claude 看片）
+    python dashcam.py sheet <資料夾> [影片] [--from 0 --to 60 --every 1]   縮圖總表（給 Claude 看片）
     python dashcam.py look  <資料夾> <影片> --at 41.5 [--box .4,.5,.2,.2] [--n 9 --step .1]  看單格／放大車牌
     python dashcam.py build <資料夾>                           依 cases.json 剪片、截圖、寫檢舉內容、產生總覽.html
 
@@ -136,8 +136,11 @@ class Lib:
 
     def __init__(self, root, out=None):
         self.root = Path(root).expanduser().resolve()
+        self.only = None
+        if self.root.is_file():                     # 直接給一支影片：只處理它
+            self.only, self.root = self.root, self.root.parent
         if not self.root.is_dir():
-            die(f'不是資料夾：{self.root}')
+            die(f'找不到：{self.root}')
         self.out = Path(out).expanduser().resolve() if out else self.root / OUT_NAME
         self.work = self.out / '_工作檔'
         self.index = self.work / 'index.json'
@@ -145,7 +148,7 @@ class Lib:
     def scan(self, shift):
         self.work.mkdir(parents=True, exist_ok=True)
         rows, bad = [], []
-        for p in sorted(self.root.rglob('*')):
+        for p in [self.only] if self.only else sorted(self.root.rglob('*')):
             if p.suffix.lower() not in VIDEO_EXT or not p.is_file() or p.name.startswith('.'):
                 continue
             if self.out in p.parents or OUT_NAME in p.parts:
@@ -266,20 +269,34 @@ def cmd_find(a):
 
 def cmd_sheet(a):
     lib = Lib(a.folder, a.out)
-    r = lib.get(a.file)
+    if a.file:
+        return sheets(lib, lib.get(a.file), a)
+    # 沒指定影片：全部看。後鏡頭略過；逾期的略過（全部都逾期就照看）
+    rows = [r for r in lib.rows() if r['ch'] not in ('R', 'B', 'I')] or lib.rows()
+    live = [r for r in rows if days_left(datetime.fromisoformat(r['start']).date()) >= 0] or rows
+    for r in sorted(live, key=lambda r: not r['event']):
+        print(f"\n{r['file']}  {mmss(r['dur'])}")
+        sheets(lib, r, a)
+    if len(live) < len(rows):
+        print(f'\n略過 {len(rows) - len(live)} 支已超過 7 日的影片')
+
+
+def sheets(lib, r, a):
     t0, t1 = secs(a.start), min(secs(a.end), r['dur']) if a.end is not None else r['dur']
     if t1 <= t0:
         die('--to 要大於 --from，且在影片長度內')
     w = a.width
     h = even(w * r['h'] / r['w'])
     base = datetime.fromisoformat(r['start'])
-    ims = grab(lib.path(r), t0, t1 - t0, f"select='gte(t,selected_n*{a.every})',scale={w}:{h}", (w, h))
     per = a.cols * a.rows
-    for k in range(0, len(ims), per):
-        part = ims[k:k + per]
-        ts = [t0 + (k + i) * a.every for i in range(len(part))]
+    while t0 < t1:                                  # 一張一張做，長影片才不會吃光記憶體
+        ims = grab(lib.path(r), t0, min(per * a.every, t1 - t0), f"select='gte(t,selected_n*{a.every})',scale={w}:{h}", (w, h))[:per]
+        if not ims:
+            break
+        ts = [t0 + i * a.every for i in range(len(ims))]
         labels = [f'{t:.1f}s   {base + timedelta(seconds=int(t)):%H:%M:%S}' for t in ts]
-        print(tile(part, labels, a.cols, lib.work / 'sheets' / f'{tag(r)}_{ts[0]:06.1f}.jpg'), f'（{ts[0]:.1f}–{ts[-1]:.1f} 秒）')
+        print(tile(ims, labels, a.cols, lib.work / 'sheets' / f'{tag(r)}_{t0:06.1f}.jpg'), f'（{ts[0]:.1f}–{ts[-1]:.1f} 秒）')
+        t0 += per * a.every
 
 
 def cmd_look(a):
@@ -483,7 +500,7 @@ def build_case(lib, c, seen):
         shots.append(p)
     used = sum(p.stat().st_size for p in shots) / 1e6
     limit = min(site.get('file_mb', site.get('total_mb', d['file_mb'])), total - used) * 0.98
-    clip = folder / '違規影片.mp4'
+    clip = folder / f'{name}.mp4'
     how = cut(lib, segs, clip, bool(c.get('keep_audio')), limit, bool(c.get('h264')))
     if '重新壓縮（' in how and float(re.search(r'約 ([\d.]+)', how)[1]) < 4 and row['h'] >= 1080:
         warn.append('壓縮後畫質偏低，縮短片段會更清楚')
@@ -508,7 +525,7 @@ def build_case(lib, c, seen):
     (folder / '檢舉內容.txt').write_text(text, encoding='utf-8')
     res = {'id': c['id'], 'folder': name, 'fields': fields, 'city': c.get('city'), 'deadline': str(deadline(when.date())),
            'stop': stop, 'warn': warn, 'confirmed': bool(c.get('confirmed')), 'how': how, 'gps': gps, 'site': site,
-           'clip_mb': round(clip.stat().st_size / 1e6, 1), 'shots': [p.name for p in shots],
+           'clip': clip.name, 'clip_mb': round(clip.stat().st_size / 1e6, 1), 'shots': [p.name for p in shots],
            'sources': [{'file': r['file'], 'from': round(a, 2), 'to': round(b, 2), 'sha256': sha(lib.path(r))} for r, a, b in segs],
            'clip_sha256': sha(clip)}
     (folder / 'case.json').write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding='utf-8')
@@ -571,7 +588,7 @@ def overview(done, failed):
         shots = ''.join(f'<a href="{d}/{quote(s)}" target="_blank"><img src="{d}/{quote(s)}" alt="{e(s)}" loading="lazy"></a>' for s in r['shots'])
         cards += f'''<article data-key="{e(r['clip_sha256'][:16])}"><header><h2>{e(r['id'])}　{e(r['fields']['車牌號碼'] or '車牌未定')}　{e(r['fields']['違規項目'])}</h2>
 <p><span class="st {state[0]}">{state[1]}</span> 最後送件日 <b data-due="{r['deadline']}">{r['deadline']}</b></p></header>
-<div class="cols"><div><video controls preload="metadata" src="{d}/{quote('違規影片.mp4')}"></video><div class="shots">{shots}</div>
+<div class="cols"><div><video controls preload="metadata" src="{d}/{quote(r['clip'])}"></video><div class="shots">{shots}</div>
 <p class="how">{e(r['how'])}，{r['clip_mb']} MB</p></div>
 <div><dl>{rows}</dl>{f'<ul>{notes}</ul>' if notes else ''}<p class="links">{links}</p>
 <label><input type="checkbox"> 已送出</label></div></div></article>'''
@@ -618,7 +635,7 @@ def main():
 
     def add(name, fn, *pos):
         p = sub.add_parser(name)
-        p.add_argument('folder', help='影片資料夾')
+        p.add_argument('folder', help='影片資料夾，或單一影片')
         for x in pos:
             p.add_argument(x)
         p.add_argument('--out', help=f'輸出資料夾（預設：影片資料夾裡的「{OUT_NAME}」）')
@@ -628,7 +645,8 @@ def main():
     p.add_argument('--shift', type=float, default=0, help='檔名時間和畫面時間差幾秒（畫面 − 檔名）')
     p = add('find', cmd_find, 'time')
     p.add_argument('--date', help='YYYY-MM-DD')
-    p = add('sheet', cmd_sheet, 'file')
+    p = add('sheet', cmd_sheet)
+    p.add_argument('file', nargs='?', help='不給就全部前鏡頭影片')
     p.add_argument('--from', dest='start', default=0)
     p.add_argument('--to', dest='end')
     p.add_argument('--every', type=float, default=1.0, help='每幾秒一格（預設 1）')

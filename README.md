@@ -38,15 +38,11 @@ python3 golf-tracer.py IMG_4086.mov --impact 101 --tee 905,1358 --dry-run # 只�
 
 ## 行車紀錄器檢舉（Claude Code 技能）
 
-把一個資料夾的行車紀錄器影片交給 Claude Code：找出違規時刻、讀車牌、剪出違規前後的片段、截圖、寫好違規事實，做成可以逐件核對的 `總覽.html`。剪片在自己的電腦上做，原始檔不更動；Claude 看的縮圖和車牌放大圖會傳給 Claude 判讀。送出前由你核對，驗證碼和送出鍵由你按。
+丟影片給 Claude Code，說「幫我抓違規」，它會自己看片、找違規、讀車牌、把每一件剪成檢舉用的短片，中途不問問題。
 
-```bash
-pip install pillow imageio-ffmpeg
-```
+> 幫我抓違規 D:\DCIM\Movie
 
-在這個 repo 裡開 Claude Code（或把 `.claude/skills/dashcam-report` 複製到 `~/.claude/skills/`），然後說：
-
-> 用 dashcam-report 處理 D:\DCIM\Movie，今天下午 2:32 左右有一台白車闖紅燈
+給資料夾或單一影片都可以；記得大概時間就一起說，會更快更準。在這個 repo 裡開 Claude Code 即可（或把 `.claude/skills/dashcam-report` 複製到 `~/.claude/skills/`，在哪裡都能用）。剪片在自己的電腦上做，原始檔不更動；Claude 看的縮圖和車牌放大圖會傳給 Claude 判讀。要送件時再核對車牌、時間、地點，驗證碼和送出鍵由你按。
 
 說明與規則在 `.claude/skills/dashcam-report/SKILL.md`；可檢舉項目與各縣市上傳上限在同資料夾的 `scripts/rules.json`。
 
