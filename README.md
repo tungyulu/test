@@ -36,6 +36,20 @@ python3 golf-tracer.py IMG_4086.mov --impact 101 --tee 905,1358 --dry-run # 只�
 
 只能畫方向與軌跡，量不出球速；要量球速請用 `golf.html` 搭配正面 240 fps 慢動作影片。
 
+## 行車紀錄器檢舉（Claude Code 技能）
+
+把一個資料夾的行車紀錄器影片交給 Claude Code：找出違規時刻、讀車牌、剪出違規前後的片段、截圖、寫好違規事實，做成可以逐件核對的 `總覽.html`。剪片在自己的電腦上做，原始檔不更動；Claude 看的縮圖和車牌放大圖會傳給 Claude 判讀。送出前由你核對，驗證碼和送出鍵由你按。
+
+```bash
+pip install pillow imageio-ffmpeg
+```
+
+在這個 repo 裡開 Claude Code（或把 `.claude/skills/dashcam-report` 複製到 `~/.claude/skills/`），然後說：
+
+> 用 dashcam-report 處理 D:\DCIM\Movie，今天下午 2:32 左右有一台白車闖紅燈
+
+說明與規則在 `.claude/skills/dashcam-report/SKILL.md`；可檢舉項目與各縣市上傳上限在同資料夾的 `scripts/rules.json`。
+
 ## usage-dashboard.js
 
 終端機版的額度儀表板（Node 18+，零相依）：

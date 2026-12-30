@@ -7,3 +7,6 @@ Thumbs.db
 
 # impeccable review captures (regenerated per review)
 .impeccable/review/
+
+# dashcam-report 的輸出（車牌、影片，不可進公開 repo）
+檢舉輸出/
